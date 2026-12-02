@@ -13,6 +13,7 @@ SECTION = {
     "AP-012": "agi", "AP-013": "agi", "AP-015": "agi",
     "AP-016": "agi", "AP-017": "agi", "AP-018": "research", "AP-019": "research", "AP-020": "scaling",
     "AP-006": "worldmodels", "AP-007": "worldmodels",
+    "AP-021": "research", "AP-022": "research", "AP-023": "agi", "AP-024": "math", "AP-025": "math",
 }
 FIELDS = ["id", "section", "person", "affiliation", "category", "theme", "claim", "quote",
           "resolution_criteria", "date_made", "date_precision", "resolve_by", "stated_confidence", "confidence_short",

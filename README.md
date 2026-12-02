@@ -2,19 +2,30 @@
 
 A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders and independent researchers. Every row links to the original blog post, essay, transcript or report where the claim was made, and is graded after its deadline.
 
-*Last updated Dec 2, 2026.* [Scoreboard](#scoreboard) · [Pending](#pending-predictions) · [Resolved](#resolved-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
+*Last updated Dec 2, 2026.* [Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
 
 ## Scoreboard
 
 | Total tracked | ⏳ Pending | ✅ Hit | ❌ Miss | 🟡 Partial |
 |:-:|:-:|:-:|:-:|:-:|
-| **20** | **17** | **1** | **2** | **0** |
+| **25** | **21** | **1** | **2** | **1** |
 
 | Who | Total | Pending | Hit | Miss | Partial |
 |---|:-:|:-:|:-:|:-:|:-:|
-| Neolab founders | 9 | 8 | 0 | 1 | 0 |
+| Neolab founders | 14 | 12 | 0 | 1 | 1 |
 | Frontier-lab leaders | 7 | 5 | 1 | 1 | 0 |
 | Independent researchers | 4 | 4 | 0 | 0 | 0 |
+
+## Resolved predictions
+
+Most recently due first. Grades are judgment calls; the note for each is in [Full details](#full-details).
+
+| Resolves by | Person (Lab) | Prediction | Theme | Confidence | Status |
+|---|---|---|---|---|---|
+| Sep 30, 2026 | Sam Altman (OpenAI) | [OpenAI has an automated AI research intern, running on hundreds of thousands of GPUs, by September 2026.](https://x.com/sama/status/1983584366547829073) | Automated AI research | — | ✅ Hit |
+| Jun 30, 2026 | Jeff Dean (Discovery Loop) | [An AI system operating 24/7 at the level of a junior engineer is probably possible within about a year of May 2025.](https://sequoiacap.com/podcast/training-data-jeff-dean) | Automated software engineering | probably | 🟡 Partial |
+| Mar 31, 2026 | Misha Laskin (Reflection AI) | [Reflection releases its first frontier open-weight language model in early 2026 (aimed at the Oct 2025 $2B raise).](https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/) | Open frontier models | — | ❌ Miss |
+| Sep 10, 2025 | Dario Amodei (Anthropic) | [AI will be writing 90% of code within three to six months of March 2025, and essentially all code within twelve months.](https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic) | AI-written code | — | ❌ Miss |
 
 ## Pending predictions
 
@@ -27,9 +38,12 @@ Sorted by resolve-by date, nearest first. Click a prediction to open its primary
 | Dec 31, 2027 | Cong Lu (Recursive) | [An open-weight model small enough to run on a 48 GB laptop matches GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of 2027.](https://www.conglu.co.uk/blog/millennium-prize-laptop/) | Local / small-model capability | ~55% | ⏳ Pending |
 | Dec 31, 2027 | Leopold Aschenbrenner (Independent) | [By 2027, models will be able to do the work of an AI researcher or engineer ('AGI by 2027 is strikingly plausible').](https://situational-awareness.ai/from-gpt-4-to-agi/) | Automated AI research | — | ⏳ Pending |
 | Dec 31, 2027 | Gary Marcus (Independent) | [By the end of 2027, AI systems will not be able to perform 8 of 10 listed AGI-flavored tasks. Marcus stakes $2,000 against Brundage's $20,000.](https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027) | AGI-flavored task benchmark | — | ⏳ Pending |
+| Dec 31, 2027 | Jeff Dean (Discovery Loop) | [In 2027, ML systems will improve themselves through fully automated problem decomposition and tight automatic experiment loops, and the same approach will spread to other science and engineering fields with measurable goals.](https://www.ycrootaccess.com/p/jeff-dean-the-1-rule-for-building) | Automated AI research | — | ⏳ Pending |
 | Mar 31, 2028 | Sam Altman (OpenAI) | [OpenAI builds a fully automated AI researcher by March 2028.](https://openai.com/index/research-acceleration-view-inside-openai/) | Automated AI research | — | ⏳ Pending |
 | Sep 11, 2028 | John Schulman (Thinking Machines Lab) | [AI researchers get roughly a 10x productivity uplift within about two years of Sep 2026.](https://www.dwarkesh.com/p/john-beren-charlie) | Automated AI research | — | ⏳ Pending |
 | Dec 31, 2028 | Shane Legg (Google DeepMind) | [50% chance of AGI by 2028. AGI is defined as meeting human performance across the full breadth of cognitive tasks.](https://www.dwarkesh.com/p/shane-legg) | AGI timeline | 50% | ⏳ Pending |
+| Dec 31, 2028 | Vlad Tenev (Harmonic) | [A Millennium Prize problem is solved by a human and AI together by 2028 (fully AI by about 2029; Navier–Stokes possibly in 2026, Riemann hypothesis in 2029).](https://sequoiacap.com/podcast/training-data-harmonic) | AI mathematics | — | ⏳ Pending |
+| Dec 31, 2028 | Tudor Achim (Harmonic) | [The first Millennium Prize problem will be solved with AI by 2028, possibly in 2027.](https://summation.buzzsprout.com/1783651/episodes/18896375-vlad-tenev-and-tudor-achim-on-mathematical-superintelligence-why-math-is-harder-than-code-for-llms-and-the-end-of-buggy-software) | AI mathematics | definitely | ⏳ Pending |
 | Feb 13, 2029 | Dario Amodei (Anthropic) | [A 'country of geniuses in a data center' arrives within about 1-2 years (maybe 1-3) of Feb 2026, a ~50/50 call; he puts 90% on it within 10 years.](https://www.dwarkesh.com/p/dario-amodei-2) | AGI timeline | ~50% (1-2 yrs); 90% (10 yrs) | ⏳ Pending |
 | Jan 1, 2030 | Brendan Halstead (AI Futures Project) | [60% chance of an 'Automated Coder' by Jan 2030 and 80% by Jan 2035.](https://blog.aifutures.org/p/q25-2026-timelines-update-uplift) | Automated coding | 60% (2030); 80% (2035) | ⏳ Pending |
 | Jan 23, 2030 | Yann LeCun (AMI Labs) | [Within about five years of Jan 2025, autoregressive LLMs will no longer be the central component of AI systems, replaced by world-model architectures.](https://www.weforum.org/podcasts/agenda-dialogues/episodes/debating-technology/) | Post-LLM architectures | — | ⏳ Pending |
@@ -37,18 +51,9 @@ Sorted by resolve-by date, nearest first. Click a prediction to open its primary
 | Sep 12, 2030 | Sergey Levine (Physical Intelligence) | [Robots can fully autonomously run a household by about 2030 (median estimate, 5 years from Sep 2025).](https://www.dwarkesh.com/p/sergey-levine) | Robotics | ~50% (median) | ⏳ Pending |
 | Dec 31, 2030 | Demis Hassabis (Google DeepMind) | [50% chance of a system that exhibits all human cognitive capabilities by the end of the decade (Hassabis said in Jan 2026 he is on the same timeline). In May 2026 he put it at 2030 plus or minus a year.](https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/) | AGI timeline | 50% | ⏳ Pending |
 | Dec 31, 2030 | David Owen (Epoch AI) | [If scaling persists, frontier training clusters in 2030 will cost over $100B and support training runs of about 10^29 FLOP.](https://epoch.ai/publications/what-will-ai-look-like-in-2030) | Compute scaling to 2030 | — | ⏳ Pending |
+| Dec 31, 2030 | Jeff Clune (Recursive) | [30% chance that by 2030 AI does more than 50% of the economically valuable work humans were paid for in 2023.](https://www.talkrl.com/episodes/jeff-clune/transcript) | AGI timelines | 30% | ⏳ Pending |
 | Mar 31, 2032 | Cong Lu (Recursive) | [A Millennium Prize-scale AI math search (equivalent to OpenAI's ~130B-token Navier-Stokes swarm) can run on a ~$2,300, 48 GB laptop in about one month by early 2032.](https://www.conglu.co.uk/blog/millennium-prize-laptop/) | Compute democratization | 80% CI 2030-2035 | ⏳ Pending |
 | Oct 17, 2035 | Andrej Karpathy (Eureka Labs) | [AI agents that work like an employee or intern you would hire (continual learning, multimodality, computer use) take about a decade, i.e. roughly 2035.](https://www.dwarkesh.com/p/andrej-karpathy) | AI agents as coworkers | — | ⏳ Pending |
-
-## Resolved predictions
-
-Most recently due first. Grades are judgment calls; the note for each is in [Full details](#full-details).
-
-| Resolves by | Person (Lab) | Prediction | Theme | Confidence | Status |
-|---|---|---|---|---|---|
-| Sep 30, 2026 | Sam Altman (OpenAI) | [OpenAI has an automated AI research intern, running on hundreds of thousands of GPUs, by September 2026.](https://x.com/sama/status/1983584366547829073) | Automated AI research | — | ✅ Hit |
-| Mar 31, 2026 | Misha Laskin (Reflection AI) | [Reflection releases its first frontier open-weight language model in early 2026 (aimed at the Oct 2025 $2B raise).](https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/) | Open frontier models | — | ❌ Miss |
-| Sep 10, 2025 | Dario Amodei (Anthropic) | [AI will be writing 90% of code within three to six months of March 2025, and essentially all code within twelve months.](https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic) | AI-written code | — | ❌ Miss |
 
 ## Forecaster tally
 
@@ -56,6 +61,7 @@ Most recently due first. Grades are judgment calls; the note for each is in [Ful
 |---|---|:-:|:-:|:-:|:-:|:-:|
 | Dario Amodei | Anthropic | 3 | 2 | 0 | 1 | 0 |
 | Cong Lu | Recursive | 3 | 3 | 0 | 0 | 0 |
+| Jeff Dean | Discovery Loop | 2 | 1 | 0 | 0 | 1 |
 | Sam Altman | OpenAI | 2 | 1 | 1 | 0 | 0 |
 | John Schulman | Thinking Machines Lab | 2 | 2 | 0 | 0 | 0 |
 | Misha Laskin | Reflection AI | 1 | 0 | 0 | 1 | 0 |
@@ -64,9 +70,12 @@ Most recently due first. Grades are judgment calls; the note for each is in [Ful
 | David Owen | Epoch AI | 1 | 1 | 0 | 0 | 0 |
 | Demis Hassabis | Google DeepMind | 1 | 1 | 0 | 0 | 0 |
 | Gary Marcus | Independent | 1 | 1 | 0 | 0 | 0 |
+| Jeff Clune | Recursive | 1 | 1 | 0 | 0 | 0 |
 | Leopold Aschenbrenner | Independent | 1 | 1 | 0 | 0 | 0 |
 | Sergey Levine | Physical Intelligence | 1 | 1 | 0 | 0 | 0 |
 | Shane Legg | Google DeepMind | 1 | 1 | 0 | 0 | 0 |
+| Tudor Achim | Harmonic | 1 | 1 | 0 | 0 | 0 |
+| Vlad Tenev | Harmonic | 1 | 1 | 0 | 0 | 0 |
 | Yann LeCun | AMI Labs | 1 | 1 | 0 | 0 | 0 |
 
 ## Full details
@@ -200,6 +209,22 @@ Made Aug 16, 2026 · resolves by Jan 1, 2030 · stated confidence: 60% by Jan 20
 </details>
 
 <details>
+<summary><b>AP-022</b> · Jeff Dean: In 2027, ML systems will improve themselves through fully automated problem decomposition and tight automatic experiment loops, and the same approach will spread to other science and engineering fields with measurable goals.</summary>
+
+**Jeff Dean**, Discovery Loop (co-founder and CEO)  
+Made Jul 30, 2026 · resolves by Dec 31, 2027 · stated confidence: none stated (his 'bold prediction' for 2027) · ⏳ Pending
+
+> I think you will see a lot more automation of ML systems themselves — basically getting ML systems to improve their capabilities by running lots of experiments, breaking things down into subproblems, running those subproblems in a tight automatic experimentation loop, putting the results together, and being able to get some improved system out from that fully automated problem decomposition and automated experimentation.
+
+**Resolution criteria:** HIT if, by 2027-12-31, a lab publicly documents an ML system that was improved by an automated loop that broke the goal into subproblems, ran the experiments and merged the results, with little human help, plus at least one use of the same loop in a non-ML science or engineering field. It is a 'more automation' trend call, so grading is interpretive.
+
+**Status:** Not yet resolved. Discovery Loop, which Dean co-founded in 2026, is building toward this kind of automated research loop.
+
+**Source:** [Jeff Dean: The 1% Rule for Building in AI (Y Combinator, interview with Diana Hu)](https://www.ycrootaccess.com/p/jeff-dean-the-1-rule-for-building) (Interview on Y Combinator's own site (quote checked against a full transcript))
+
+</details>
+
+<details>
 <summary><b>AP-011</b> · Dario Amodei: Within roughly 6-12 months of Jan 2026, models will do most, maybe all, of what software engineers do end to end.</summary>
 
 **Dario Amodei**, Anthropic (CEO)  
@@ -264,6 +289,24 @@ Made Oct 17, 2025 · resolves by Oct 17, 2035 · stated confidence: none stated 
 **Status:** Long-horizon. Not yet resolved; Karpathy calls his decade an intuition and says the problems are tractable but difficult.
 
 **Source:** [Andrej Karpathy: AGI is still a decade away (Dwarkesh Podcast, host's published transcript)](https://www.dwarkesh.com/p/andrej-karpathy) (Podcast transcript (host's published transcript))
+
+</details>
+
+<details>
+<summary><b>AP-021</b> · Jeff Dean: An AI system operating 24/7 at the level of a junior engineer is probably possible within about a year of May 2025.</summary>
+
+**Jeff Dean**, Discovery Loop (co-founder and CEO); said this as Google's chief scientist  
+Made May 2025 · resolves by Jun 30, 2026 · stated confidence: 'probably' · 🟡 Partial
+
+> Not that far. ... Every year in AI seems like a dog seven or something. I will claim that's probably possible in the next year-ish.
+
+**Resolution criteria:** HIT if, by about mid-2026, agents can do the work of a junior software engineer around the clock (long-running coding, testing and debugging with light supervision). 'Year-ish' and 'junior engineer' are loose, so grading is interpretive.
+
+**Status:** On 2026-07-30 Dean said that, depending on the definition of junior engineer, the call 'seems pretty spot on', and that progress on long-running agentic coding tasks was faster than he expected. That is his own grade, and there is no agreed test for 'junior engineer', so it is marked partial rather than hit.
+
+**Source:** [Google's Jeff Dean on the Coming Era of Virtual Engineers (Sequoia Training Data, live at AI Ascent 2025)](https://sequoiacap.com/podcast/training-data-jeff-dean) (Official podcast transcript (live Q&A answer))
+  
+**Resolution source:** https://www.ycrootaccess.com/p/jeff-dean-the-1-rule-for-building
 
 </details>
 
@@ -384,6 +427,62 @@ Made Oct 26, 2023 · resolves by Dec 31, 2028 · stated confidence: 50% · ⏳ P
 **Status:** Same estimate he gave in 2011. Legg says he will not be surprised if it slips into 2029.
 
 **Source:** [Shane Legg (DeepMind Founder) - 2028 AGI, superhuman alignment, new architectures (Dwarkesh Podcast)](https://www.dwarkesh.com/p/shane-legg) (Podcast transcript (host's published transcript))
+
+</details>
+
+<details>
+<summary><b>AP-023</b> · Jeff Clune: 30% chance that by 2030 AI does more than 50% of the economically valuable work humans were paid for in 2023.</summary>
+
+**Jeff Clune**, Recursive (co-founder); said this as a UBC professor and DeepMind senior research advisor  
+Made Mar 27, 2023 · resolves by Dec 31, 2030 · stated confidence: 30% · ⏳ Pending
+
+> I heard you once predicted a 30% chance of AGI by 2030. ... I still think that's possible. If anything, I might be a little bit more aggressive now, but I think right now I'll stick with it. ... if you define it like I have is something like ... AI doing 50% of the work that got paid for in 2023, that definition, it probably will be something that will hit, I say 2030.
+
+**Resolution criteria:** HIT if, by 2030-12-31, a credible economic study shows AI systems performing more than 50% of the work humans were paid for in 2023. As a 30% call, a miss is the expected outcome; it is scored for calibration.
+
+**Status:** Not yet resolved. First made at the December 2022 AGI Debate and restated in this March 2023 interview.
+
+**Source:** [TalkRL podcast transcript: Jeff Clune (E41)](https://www.talkrl.com/episodes/jeff-clune/transcript) (Official podcast transcript)
+
+</details>
+
+### AI for Mathematics
+
+*Dated calls on AI solving open problems and Millennium Prize problems.*
+
+<details>
+<summary><b>AP-025</b> · Tudor Achim: The first Millennium Prize problem will be solved with AI by 2028, possibly in 2027.</summary>
+
+**Tudor Achim**, Harmonic (co-founder and CEO)  
+Made Mar 24, 2026 · resolves by Dec 31, 2028 · stated confidence: 'definitely' by 2028 · ⏳ Pending
+
+> [I] think definitely by 2028, we'll have it, possibly 2027.
+
+**Resolution criteria:** HIT if, by 2028-12-31, the Clay Mathematics Institute recognizes (or the math community broadly accepts) a solution to a Millennium Prize problem that AI substantially produced. A self-announced proof alone does not count.
+
+**Status:** Not yet resolved. Achim repeated 'Millennium Prize, 2028' as Harmonic's five-year vision in October 2026. The September 2026 OpenAI Navier–Stokes claim has not been recognized by the Clay Institute.
+
+**Source:** [Vlad Tenev and Tudor Achim on mathematical superintelligence (Summation with Auren Hoffman)](https://summation.buzzsprout.com/1783651/episodes/18896375-vlad-tenev-and-tudor-achim-on-mathematical-superintelligence-why-math-is-harder-than-code-for-llms-and-the-end-of-buggy-software) (Podcast episode (quote taken from a third-party transcript at about 16:00))
+  
+**Resolution source:** https://www.claymath.org/news/navier-stokes-announcement/
+
+</details>
+
+<details>
+<summary><b>AP-024</b> · Vlad Tenev: A Millennium Prize problem is solved by a human and AI together by 2028 (fully AI by about 2029; Navier–Stokes possibly in 2026, Riemann hypothesis in 2029).</summary>
+
+**Vlad Tenev**, Harmonic (co-founder; also Robinhood CEO)  
+Made Sep 24, 2024 · resolves by Dec 31, 2028 · stated confidence: none stated (lightning-round guess) · ⏳ Pending
+
+> Hybrid, I could see 2028. ... Navier–Stokes might be 2026. Riemann hypothesis, I'll give you 2029.
+
+**Resolution criteria:** HIT if, by 2028-12-31, the Clay Mathematics Institute recognizes (or the math community broadly accepts) a solution to a Millennium Prize problem in which AI did a significant share of the work. A self-announced proof alone does not count.
+
+**Status:** Not yet resolved. OpenAI announced an AI proof for Navier–Stokes in September 2026, but the Clay Institute still lists the problem as active and mathematicians have questioned whether the Lean proof matches the written one.
+
+**Source:** [Why Vlad Tenev and Tudor Achim of Harmonic Think AI Is About to Change Math (Sequoia Training Data)](https://sequoiacap.com/podcast/training-data-harmonic) (Official podcast transcript (lightning round))
+  
+**Resolution source:** https://www.claymath.org/news/navier-stokes-announcement/
 
 </details>
 

@@ -17,6 +17,8 @@ SECTIONS = [
      "AI-written code, software-engineering automation, agents and automated AI researchers."),
     ("agi", "AGI / Transformative AI Timelines",
      "Dated probability estimates and public bets on general capability."),
+    ("math", "AI for Mathematics",
+     "Dated calls on AI solving open problems and Millennium Prize problems."),
     ("worldmodels", "World Models, Robotics & New Paradigms",
      "Architectural shifts beyond autoregressive LLMs, and embodied AI."),
 ]
@@ -117,7 +119,7 @@ def render(data):
            "independent researchers. Every row links to the original blog post, essay, transcript or report where the "
            "claim was made, and is graded after its deadline.", "",
            f"*Last updated {fmt(data['as_of'])}.* "
-           "[Scoreboard](#scoreboard) · [Pending](#pending-predictions) · [Resolved](#resolved-predictions) · "
+           "[Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · "
            "[Forecaster tally](#forecaster-tally) · [Full details](#full-details) · "
            "[Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)", "",
            "## Scoreboard", "",
@@ -128,12 +130,12 @@ def render(data):
         sub = [p for p in preds if p["category"] == key]
         k = count(sub)
         out.append(f"| {title} | {len(sub)} | {k['pending']} | {k['hit']} | {k['miss']} | {k['partial']} |")
-    out += ["", "## Pending predictions", "",
-            "Sorted by resolve-by date, nearest first. Click a prediction to open its primary source.", ""]
-    out += table_rows(pending)
     out += ["", "## Resolved predictions", "",
             "Most recently due first. Grades are judgment calls; the note for each is in [Full details](#full-details).", ""]
     out += table_rows(resolved) if resolved else ["*Nothing resolved yet.*"]
+    out += ["", "## Pending predictions", "",
+            "Sorted by resolve-by date, nearest first. Click a prediction to open its primary source.", ""]
+    out += table_rows(pending)
     # forecaster tally
     groups = OrderedDict()
     for p in preds:
