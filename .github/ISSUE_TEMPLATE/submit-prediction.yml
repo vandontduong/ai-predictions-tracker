@@ -1,0 +1,76 @@
+name: Submit a prediction
+description: Propose a dated, falsifiable AI prediction with a public primary source.
+title: "[Prediction] <person>: <short claim>"
+labels: ["new-prediction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. Entries need a named person, a verbatim quote, a public primary source, a concrete resolution condition and a target date. Vague claims ("AGI soon") and second-hand paraphrases are not accepted.
+  - type: input
+    id: person
+    attributes:
+      label: Person
+      description: Who made the prediction?
+      placeholder: Jane Doe
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation
+      description: Lab or organization at the time of the claim.
+      placeholder: Example Labs (co-founder)
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim
+      description: One sentence summary of what is predicted.
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Verbatim quote
+      description: Exact words from the primary source.
+    validations:
+      required: true
+  - type: input
+    id: date_made
+    attributes:
+      label: Date made
+      description: When the prediction was published (YYYY-MM-DD, or YYYY-MM if only the month is known).
+      placeholder: "2026-11-15"
+    validations:
+      required: true
+  - type: input
+    id: resolve_by
+    attributes:
+      label: Resolve by
+      description: Deadline for the prediction (YYYY-MM-DD).
+      placeholder: "2028-12-31"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary source URL
+      description: The author's own post, official transcript, paper or recording. Press reports are accepted only if no primary source exists.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: resolution_criteria
+    attributes:
+      label: Resolution criteria
+      description: What observable evidence would make this a hit or a miss?
+    validations:
+      required: true
+  - type: input
+    id: confidence
+    attributes:
+      label: Stated confidence (optional)
+      description: Only if the author gave one.
+      placeholder: "~60%"

@@ -1,205 +1,450 @@
 # AI Predictions Tracker
 
-A curated, community-maintainable list of **dated, falsifiable predictions** about AI progress made by neolab founders, frontier-lab leaders and independent researchers, each linked to the original blog post, essay, interview or talk where it was made.
+A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders and independent researchers. Every row links to the original blog post, essay, transcript or report where the claim was made, and is graded after its deadline.
 
-*Last updated Dec 2, 2026.*
+*Last updated Dec 2, 2026.* [Scoreboard](#scoreboard) · [Pending](#pending-predictions) · [Resolved](#resolved-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
 
-### Scoreboard
+## Scoreboard
 
-15 predictions tracked: **12 pending**, **1 hit**, **2 miss**, **0 partial**.
+| Total tracked | ⏳ Pending | ✅ Hit | ❌ Miss | 🟡 Partial |
+|:-:|:-:|:-:|:-:|:-:|
+| **20** | **17** | **1** | **2** | **0** |
 
-**Next deadlines**
+| Who | Total | Pending | Hit | Miss | Partial |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Neolab founders | 9 | 8 | 0 | 1 | 0 |
+| Frontier-lab leaders | 7 | 5 | 1 | 1 | 0 |
+| Independent researchers | 4 | 4 | 0 | 0 | 0 |
 
-| Resolves by | Person | Prediction | Confidence |
-|---|---|---|---|
-| Jan 31, 2027 | Dario Amodei | Within roughly 6-12 months of Jan 2026, models will do most, maybe all, of what software engineers do end to end. | none stated ('we might be') |
-| May 31, 2027 | Cong Lu | An open-weight model (any size) matches OpenAI's GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of May 2027. | ~60% |
-| Dec 31, 2027 | Cong Lu | An open-weight model small enough to run on a 48 GB laptop matches GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of 2027. | ~55% |
-| Dec 31, 2027 | Leopold Aschenbrenner | By 2027, models will be able to do the work of an AI researcher or engineer ('AGI by 2027 is strikingly plausible'). | none stated ('strikingly plausible') |
-| Dec 31, 2027 | Gary Marcus (bet with Miles Brundage) | By the end of 2027, AI systems will not be able to perform 8 of 10 listed AGI-flavored tasks. Marcus stakes $2,000 against Brundage's $20,000. | none stated (the 10:1 odds reflect Brundage's confidence, not Marcus's) |
+## Pending predictions
 
-### Categories
+Sorted by resolve-by date, nearest first. Click a prediction to open its primary source.
 
-[Capability Density & Local Research](#capability-density--local-research)  
-[Autonomous AI Research & Coding](#autonomous-ai-research--coding)  
-[AGI / Transformative AI Timelines](#agi--transformative-ai-timelines)  
-[World Models, Robotics & New Paradigms](#world-models-robotics--new-paradigms)  
-[Resolved predictions](#resolved-predictions)  
-[Methodology](#methodology)  
-[How to contribute](#how-to-contribute)
+| Resolves by | Person (Lab) | Prediction | Theme | Confidence | Status |
+|---|---|---|---|---|---|
+| Jan 31, 2027 | Dario Amodei (Anthropic) | [Within roughly 6-12 months of Jan 2026, models will do most, maybe all, of what software engineers do end to end.](https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/) | Software-engineering automation | — | ⏳ Pending |
+| May 31, 2027 | Cong Lu (Recursive) | [An open-weight model (any size) matches OpenAI's GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of May 2027.](https://www.conglu.co.uk/blog/millennium-prize-laptop/) | Open-weight catch-up | ~60% | ⏳ Pending |
+| Dec 31, 2027 | Cong Lu (Recursive) | [An open-weight model small enough to run on a 48 GB laptop matches GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of 2027.](https://www.conglu.co.uk/blog/millennium-prize-laptop/) | Local / small-model capability | ~55% | ⏳ Pending |
+| Dec 31, 2027 | Leopold Aschenbrenner (Independent) | [By 2027, models will be able to do the work of an AI researcher or engineer ('AGI by 2027 is strikingly plausible').](https://situational-awareness.ai/from-gpt-4-to-agi/) | Automated AI research | — | ⏳ Pending |
+| Dec 31, 2027 | Gary Marcus (Independent) | [By the end of 2027, AI systems will not be able to perform 8 of 10 listed AGI-flavored tasks. Marcus stakes $2,000 against Brundage's $20,000.](https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027) | AGI-flavored task benchmark | — | ⏳ Pending |
+| Mar 31, 2028 | Sam Altman (OpenAI) | [OpenAI builds a fully automated AI researcher by March 2028.](https://openai.com/index/research-acceleration-view-inside-openai/) | Automated AI research | — | ⏳ Pending |
+| Sep 11, 2028 | John Schulman (Thinking Machines Lab) | [AI researchers get roughly a 10x productivity uplift within about two years of Sep 2026.](https://www.dwarkesh.com/p/john-beren-charlie) | Automated AI research | — | ⏳ Pending |
+| Dec 31, 2028 | Shane Legg (Google DeepMind) | [50% chance of AGI by 2028. AGI is defined as meeting human performance across the full breadth of cognitive tasks.](https://www.dwarkesh.com/p/shane-legg) | AGI timeline | 50% | ⏳ Pending |
+| Feb 13, 2029 | Dario Amodei (Anthropic) | [A 'country of geniuses in a data center' arrives within about 1-2 years (maybe 1-3) of Feb 2026, a ~50/50 call; he puts 90% on it within 10 years.](https://www.dwarkesh.com/p/dario-amodei-2) | AGI timeline | ~50% (1-2 yrs); 90% (10 yrs) | ⏳ Pending |
+| Jan 1, 2030 | Brendan Halstead (AI Futures Project) | [60% chance of an 'Automated Coder' by Jan 2030 and 80% by Jan 2035.](https://blog.aifutures.org/p/q25-2026-timelines-update-uplift) | Automated coding | 60% (2030); 80% (2035) | ⏳ Pending |
+| Jan 23, 2030 | Yann LeCun (AMI Labs) | [Within about five years of Jan 2025, autoregressive LLMs will no longer be the central component of AI systems, replaced by world-model architectures.](https://www.weforum.org/podcasts/agenda-dialogues/episodes/debating-technology/) | Post-LLM architectures | — | ⏳ Pending |
+| Sep 11, 2030 | John Schulman (Thinking Machines Lab) | [An AI that dominates top human experts across every kind of computer-based work, including tasks that take a human three years, arrives in 3-4 years from Sep 2026.](https://www.dwarkesh.com/p/john-beren-charlie) | Automated cognitive work | — | ⏳ Pending |
+| Sep 12, 2030 | Sergey Levine (Physical Intelligence) | [Robots can fully autonomously run a household by about 2030 (median estimate, 5 years from Sep 2025).](https://www.dwarkesh.com/p/sergey-levine) | Robotics | ~50% (median) | ⏳ Pending |
+| Dec 31, 2030 | Demis Hassabis (Google DeepMind) | [50% chance of a system that exhibits all human cognitive capabilities by the end of the decade (Hassabis said in Jan 2026 he is on the same timeline). In May 2026 he put it at 2030 plus or minus a year.](https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/) | AGI timeline | 50% | ⏳ Pending |
+| Dec 31, 2030 | David Owen (Epoch AI) | [If scaling persists, frontier training clusters in 2030 will cost over $100B and support training runs of about 10^29 FLOP.](https://epoch.ai/publications/what-will-ai-look-like-in-2030) | Compute scaling to 2030 | — | ⏳ Pending |
+| Mar 31, 2032 | Cong Lu (Recursive) | [A Millennium Prize-scale AI math search (equivalent to OpenAI's ~130B-token Navier-Stokes swarm) can run on a ~$2,300, 48 GB laptop in about one month by early 2032.](https://www.conglu.co.uk/blog/millennium-prize-laptop/) | Compute democratization | 80% CI 2030-2035 | ⏳ Pending |
+| Oct 17, 2035 | Andrej Karpathy (Eureka Labs) | [AI agents that work like an employee or intern you would hire (continual learning, multimodality, computer use) take about a decade, i.e. roughly 2035.](https://www.dwarkesh.com/p/andrej-karpathy) | AI agents as coworkers | — | ⏳ Pending |
+
+## Resolved predictions
+
+Most recently due first. Grades are judgment calls; the note for each is in [Full details](#full-details).
+
+| Resolves by | Person (Lab) | Prediction | Theme | Confidence | Status |
+|---|---|---|---|---|---|
+| Sep 30, 2026 | Sam Altman (OpenAI) | [OpenAI has an automated AI research intern, running on hundreds of thousands of GPUs, by September 2026.](https://x.com/sama/status/1983584366547829073) | Automated AI research | — | ✅ Hit |
+| Mar 31, 2026 | Misha Laskin (Reflection AI) | [Reflection releases its first frontier open-weight language model in early 2026 (aimed at the Oct 2025 $2B raise).](https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/) | Open frontier models | — | ❌ Miss |
+| Sep 10, 2025 | Dario Amodei (Anthropic) | [AI will be writing 90% of code within three to six months of March 2025, and essentially all code within twelve months.](https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic) | AI-written code | — | ❌ Miss |
+
+## Forecaster tally
+
+| Person | Lab | Tracked | Pending | Hit | Miss | Partial |
+|---|---|:-:|:-:|:-:|:-:|:-:|
+| Dario Amodei | Anthropic | 3 | 2 | 0 | 1 | 0 |
+| Cong Lu | Recursive | 3 | 3 | 0 | 0 | 0 |
+| Sam Altman | OpenAI | 2 | 1 | 1 | 0 | 0 |
+| John Schulman | Thinking Machines Lab | 2 | 2 | 0 | 0 | 0 |
+| Misha Laskin | Reflection AI | 1 | 0 | 0 | 1 | 0 |
+| Andrej Karpathy | Eureka Labs | 1 | 1 | 0 | 0 | 0 |
+| Brendan Halstead | AI Futures Project | 1 | 1 | 0 | 0 | 0 |
+| David Owen | Epoch AI | 1 | 1 | 0 | 0 | 0 |
+| Demis Hassabis | Google DeepMind | 1 | 1 | 0 | 0 | 0 |
+| Gary Marcus | Independent | 1 | 1 | 0 | 0 | 0 |
+| Leopold Aschenbrenner | Independent | 1 | 1 | 0 | 0 | 0 |
+| Sergey Levine | Physical Intelligence | 1 | 1 | 0 | 0 | 0 |
+| Shane Legg | Google DeepMind | 1 | 1 | 0 | 0 | 0 |
+| Yann LeCun | AMI Labs | 1 | 1 | 0 | 0 | 0 |
+
+## Full details
+
+Verbatim quotes, resolution criteria and status notes. Expand any prediction. Grouped by theme; newest first within each group.
 
 ### Capability Density & Local Research
 
 *Open-weight catch-up, small-model capability and compute democratization.*
 
-**An open-weight model (any size) matches OpenAI's GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of May 2027.**  
-Cong Lu, Recursive (founding team member; personal blog post, not company-official).  
-*Made Nov 2026 · resolves by May 31, 2027 · stated confidence: ~60% · ⏳ Pending*  
-> End of May 2027: an open-weight model matches GPT-6.2 Astra on that index (~60% chance).  
-*Resolution:* HIT if, on or before 2027-05-31, Epoch AI's Capabilities Index lists an open-weight model scoring at or above GPT-6.2 Astra's score. MISS otherwise.  
-*Status:* Not yet resolved; Lu expects an open model to match OpenAI's in spring 2027.  
-[[Author's own blog post: Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)](https://www.conglu.co.uk/blog/millennium-prize-laptop/)]
+<details>
+<summary><b>AP-001</b> · Cong Lu: An open-weight model (any size) matches OpenAI's GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of May 2027.</summary>
 
-**An open-weight model small enough to run on a 48 GB laptop matches GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of 2027.**  
-Cong Lu, Recursive (founding team member; personal blog post, not company-official).  
-*Made Nov 2026 · resolves by Dec 31, 2027 · stated confidence: ~55% · ⏳ Pending*  
-> End of 2027: an open-weight model small enough to run on a 48 GB laptop matches it too (~55% chance).  
-*Resolution:* HIT if, on or before 2027-12-31, Epoch AI's Capabilities Index lists an open-weight model that fits in 48 GB of memory (as released or quantized) and scores at or above GPT-6.2 Astra. MISS otherwise.  
-*Status:* Not yet resolved. Lu's own appendix notes small open models (40B and under) lagged closed ones by 9-12 months in 2026, the widest gap he cites.  
-[[Author's own blog post: Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)](https://www.conglu.co.uk/blog/millennium-prize-laptop/)]
+**Cong Lu**, Recursive (founding team member; personal blog post, not company-official)  
+Made Nov 2026 · resolves by May 31, 2027 · stated confidence: ~60% · ⏳ Pending
 
-**A Millennium Prize-scale AI math search (equivalent to OpenAI's ~130B-token Navier-Stokes swarm) can run on a ~$2,300, 48 GB laptop in about one month by early 2032.**  
-Cong Lu, Recursive (founding team member; personal blog post, not company-official).  
-*Made Nov 2026 · resolves by Mar 31, 2032 · stated confidence: 80% CI: early 2030 to late 2035 (median early 2032) · ⏳ Pending*  
-> A laptop, around early 2032. Picture a ~$2,300 Mac mini or M5 Pro laptop with 48 GB of memory ... left running for a month. My 80% range runs from early 2030 to late 2035.  
-*Resolution:* HIT if, by the 2032-03-31 median date, a comparable search (~130B output tokens at frontier-swarm quality) is publicly demonstrated on a ~$2,300-class 48 GB laptop in about a month. The 80% window runs 2030-01-01 to 2035-12-31. Needs a judgment call on quality parity.  
-*Status:* Long-horizon. Pooled from four models (compute density, METR time horizon, past milestones, Epoch price decline); Lu calls it very speculative.  
-[[Author's own blog post: Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)](https://www.conglu.co.uk/blog/millennium-prize-laptop/)]
+> End of May 2027: an open-weight model matches GPT-6.2 Astra on that index (~60% chance).
+
+**Resolution criteria:** HIT if, on or before 2027-05-31, Epoch AI's Capabilities Index lists an open-weight model scoring at or above GPT-6.2 Astra's score. MISS otherwise.
+
+**Status:** Not yet resolved; Lu expects an open model to match OpenAI's in spring 2027.
+
+**Source:** [Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)](https://www.conglu.co.uk/blog/millennium-prize-laptop/) (Author's own blog post)
+
+</details>
+
+<details>
+<summary><b>AP-002</b> · Cong Lu: An open-weight model small enough to run on a 48 GB laptop matches GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of 2027.</summary>
+
+**Cong Lu**, Recursive (founding team member; personal blog post, not company-official)  
+Made Nov 2026 · resolves by Dec 31, 2027 · stated confidence: ~55% · ⏳ Pending
+
+> End of 2027: an open-weight model small enough to run on a 48 GB laptop matches it too (~55% chance).
+
+**Resolution criteria:** HIT if, on or before 2027-12-31, Epoch AI's Capabilities Index lists an open-weight model that fits in 48 GB of memory (as released or quantized) and scores at or above GPT-6.2 Astra. MISS otherwise.
+
+**Status:** Not yet resolved. Lu's own appendix notes small open models (40B and under) lagged closed ones by 9-12 months in 2026, the widest gap he cites.
+
+**Source:** [Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)](https://www.conglu.co.uk/blog/millennium-prize-laptop/) (Author's own blog post)
+
+</details>
+
+<details>
+<summary><b>AP-003</b> · Cong Lu: A Millennium Prize-scale AI math search (equivalent to OpenAI's ~130B-token Navier-Stokes swarm) can run on a ~$2,300, 48 GB laptop in about one month by early 2032.</summary>
+
+**Cong Lu**, Recursive (founding team member; personal blog post, not company-official)  
+Made Nov 2026 · resolves by Mar 31, 2032 · stated confidence: 80% CI: early 2030 to late 2035 (median early 2032) · ⏳ Pending
+
+> A laptop, around early 2032. Picture a ~$2,300 Mac mini or M5 Pro laptop with 48 GB of memory ... left running for a month. My 80% range runs from early 2030 to late 2035.
+
+**Resolution criteria:** HIT if, by the 2032-03-31 median date, a comparable search (~130B output tokens at frontier-swarm quality) is publicly demonstrated on a ~$2,300-class 48 GB laptop in about a month. The 80% window runs 2030-01-01 to 2035-12-31. Needs a judgment call on quality parity.
+
+**Status:** Long-horizon. Pooled from four models (compute density, METR time horizon, past milestones, Epoch price decline); Lu calls it very speculative.
+
+**Source:** [Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)](https://www.conglu.co.uk/blog/millennium-prize-laptop/) (Author's own blog post)
+
+</details>
+
+<details>
+<summary><b>AP-005</b> · Misha Laskin: Reflection releases its first frontier open-weight language model in early 2026 (aimed at the Oct 2025 $2B raise).</summary>
+
+**Misha Laskin**, Reflection AI (co-founder and CEO)  
+Made Oct 9, 2025 · resolves by Mar 31, 2026 · stated confidence: none stated (stated target) · ❌ Miss
+
+> (TechCrunch's wording, from its interview with Laskin) the first of which the company is aiming to release early next year.
+
+**Resolution criteria:** HIT if the first Reflection frontier model (weights) is publicly released by 2026-03-31 (the reading of 'early next year'). Still a MISS under a generous 2026-06-30 cutoff.
+
+**Status:** Beam was previewed on 2026-10-05 and its weights were released on 2026-10-16 under Apache 2.0, about 6.5 months after the target. Reflection says its next model is already in training.
+
+**Source:** [Reflection AI raises $2B to be America's open frontier AI lab (TechCrunch)](https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/) (Press report of an interview (the target date is TechCrunch's wording, not a direct quote). Reflection's own announcement post (reflection.ai/blog/building-frontier-open-intelligencence) gives no release date, so TechCrunch remains the best available source.)
+  
+**Resolution source:** https://reflection.ai/blog/beam-is-available
+
+</details>
+
+### Compute, Scaling & Benchmarks
+
+*Trend-based forecasts of compute, cost and benchmark progress.*
+
+<details>
+<summary><b>AP-020</b> · David Owen: If scaling persists, frontier training clusters in 2030 will cost over $100B and support training runs of about 10^29 FLOP.</summary>
+
+**David Owen**, Epoch AI (report commissioned by Google DeepMind)  
+Made Sep 16, 2025 · resolves by Dec 31, 2030 · stated confidence: none stated ('scaling is likely to continue to 2030') · ⏳ Pending
+
+> On current trends, the clusters used for training frontier AI would cost over $100B by 2030. Such clusters could support training runs of about 10^29 FLOP.
+
+**Resolution criteria:** HIT if, by 2030-12-31, a frontier AI training cluster costing over $100B is publicly reported, or Epoch AI's data shows a training run of about 10^29 FLOP (within roughly an order of magnitude). It is a conditional trend extrapolation ('likely to continue'), not a point bet, so grading is interpretive.
+
+**Status:** Not yet resolved. The report says the investments are daunting but surmountable and that power is unlikely to be a bottleneck before 2028.
+
+**Source:** [What will AI look like in 2030? (David Owen, Epoch AI)](https://epoch.ai/publications/what-will-ai-look-like-in-2030) (Research report summary on the author's institute site)
+
+</details>
 
 ### Autonomous AI Research & Coding
 
-*AI-written code, software-engineering automation and automated AI researchers.*
+*AI-written code, software-engineering automation, agents and automated AI researchers.*
 
-**AI researchers get roughly a 10x productivity uplift within about two years of Sep 2026.**  
-John Schulman, Thinking Machines Lab (chief scientist).  
-*Made Sep 11, 2026 · resolves by Sep 11, 2028 · stated confidence: none stated (point estimate) · ⏳ Pending*  
-> I would say two years. (answering Dwarkesh Patel on when AI researchers get ~10x uplift)  
-*Resolution:* HIT if, by 2028-09-11, credible lab-reported or independent measurement shows about 10x uplift in AI-research productivity from AI tools. Schulman declined to give a single scalar for productivity overall, and the '10x' framing was restated by the host, so grading is interpretive.  
-*Status:* OpenAI reported on 2026-09-06 that its models complete over a third of day-long research tasks unaided, but there is no 10x measurement yet.  
-[[Podcast transcript (host's published transcript): AI researchers debate how close we are to recursive self-improvement (Dwarkesh Podcast, with Schulman, Millidge, O'Neill)](https://www.dwarkesh.com/p/john-beren-charlie)]
+<details>
+<summary><b>AP-004</b> · John Schulman: AI researchers get roughly a 10x productivity uplift within about two years of Sep 2026.</summary>
 
-**Within roughly 6-12 months of Jan 2026, models will do most, maybe all, of what software engineers do end to end.**  
-Dario Amodei, Anthropic (CEO).  
-*Made Jan 2026 · resolves by Jan 31, 2027 · stated confidence: none stated ('we might be') · ⏳ Pending*  
-> I think, I don't know, we might be six to 12 months away from when the model is doing most, maybe all of what SWEs do end to end.  
-*Resolution:* HIT if, by 2027-01-31, a deployed model is credibly shown doing most of what a software engineer does end to end. 'Most' is vague, so grading is interpretive. Hedged ('might be').  
-*Status:* Amodei says Anthropic engineers already let the model write the code and edit it.  
-[[Event transcript (WEF, auto-generated): The day after AGI: Amodei and Hassabis at Davos 2026 (WEF Radio Davos transcript, speech-recognition generated)](https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/)]
+**John Schulman**, Thinking Machines Lab (chief scientist)  
+Made Sep 11, 2026 · resolves by Sep 11, 2028 · stated confidence: none stated (point estimate) · ⏳ Pending
 
-**OpenAI builds a fully automated AI researcher by March 2028.**  
-Sam Altman (with Jakub Pachocki), OpenAI (CEO; chief scientist).  
-*Made Oct 28, 2025 · resolves by Mar 31, 2028 · stated confidence: none stated ('may totally fail') · ⏳ Pending*  
-> We are making strong progress toward creating an automated AI researcher by March of 2028. (OpenAI, 2026-09-06)  
-*Resolution:* HIT if, by 2028-03-31, OpenAI credibly reports a system that autonomously delivers on larger research projects. Pachocki described the target as a 'system capable of autonomously delivering on larger research projects'. Self-reported.  
-*Status:* OpenAI reaffirmed the date on 2026-09-06 ('strong progress'). The Oct 2025 TechCrunch report describes it as a fully automated 'legitimate AI researcher'.  
-[[Company blog post: Research acceleration: The view inside OpenAI (OpenAI, Sep 6 2026) - restates the Oct 2025 goal](https://openai.com/index/research-acceleration-view-inside-openai/)] [[resolution source](https://openai.com/index/research-acceleration-view-inside-openai/)]
+> I would say two years. (answering Dwarkesh Patel on when AI researchers get ~10x uplift)
 
-**By 2027, models will be able to do the work of an AI researcher or engineer ('AGI by 2027 is strikingly plausible').**  
-Leopold Aschenbrenner, Independent (author of Situational Awareness, June 2024; investor).  
-*Made Jun 2024 · resolves by Dec 31, 2027 · stated confidence: none stated ('strikingly plausible') · ⏳ Pending*  
-> it is strikingly plausible that by 2027, models will be able to do the work of an AI researcher/engineer.  
-*Resolution:* HIT if, by 2027-12-31, a model can fully do the job of an AI researcher or engineer (his definition: could fully automate his or his friends' jobs). Hedged ('strikingly plausible'), no probability. Source is the public June 2024 essay only.  
-*Status:* No fully automated AI researcher is publicly shown yet. OpenAI targets March 2028 (AP-009).  
-[[Public essay (situational-awareness.ai): Situational Awareness: I. From GPT-4 to AGI: Counting the OOMs (June 2024)](https://situational-awareness.ai/from-gpt-4-to-agi/)]
+**Resolution criteria:** HIT if, by 2028-09-11, credible lab-reported or independent measurement shows about 10x uplift in AI-research productivity from AI tools. Schulman declined to give a single scalar for productivity overall, and the '10x' framing was restated by the host, so grading is interpretive.
+
+**Status:** OpenAI reported on 2026-09-06 that its models complete over a third of day-long research tasks unaided, but there is no 10x measurement yet.
+
+**Source:** [AI researchers debate how close we are to recursive self-improvement (Dwarkesh Podcast, with Schulman, Millidge, O'Neill)](https://www.dwarkesh.com/p/john-beren-charlie) (Podcast transcript (host's published transcript))
+
+</details>
+
+<details>
+<summary><b>AP-019</b> · Brendan Halstead: 60% chance of an 'Automated Coder' by Jan 2030 and 80% by Jan 2035.</summary>
+
+**Brendan Halstead**, AI Futures Project  
+Made Aug 16, 2026 · resolves by Jan 1, 2030 · stated confidence: 60% by Jan 2030; 80% by Jan 2035 (Halstead's all-things-considered view) · ⏳ Pending
+
+> Overall, the model's 70% on AC by Jan 2030 and nearly 90% by Jan 2035 feels too confident, so I reduce these to 60% and 80%.
+
+**Resolution criteria:** HIT if, by 2030-01-01, an Automated Coder exists, defined by the authors as 'an AI for which the leading AI company would rather fire its human software engineers than forego AI usage for coding'. The 80% tranche resolves 2035-01-01. Interpretive: depends on company behavior, not a benchmark.
+
+**Status:** Not yet resolved. The post's model gives 70% and nearly 90% for the same dates; Halstead lowered them for unknown unknowns. Co-authors Kokotajlo and Lifland give their own medians, which are in charts not quoted here.
+
+**Source:** [Q2.5 2026 Timelines Update: Uplift and Revenue (AI Futures Project; Lifland, Kokotajlo, Halstead)](https://blog.aifutures.org/p/q25-2026-timelines-update-uplift) (Author's own blog post)
+
+</details>
+
+<details>
+<summary><b>AP-011</b> · Dario Amodei: Within roughly 6-12 months of Jan 2026, models will do most, maybe all, of what software engineers do end to end.</summary>
+
+**Dario Amodei**, Anthropic (CEO)  
+Made Jan 2026 · resolves by Jan 31, 2027 · stated confidence: none stated ('we might be') · ⏳ Pending
+
+> I think, I don't know, we might be six to 12 months away from when the model is doing most, maybe all of what SWEs do end to end.
+
+**Resolution criteria:** HIT if, by 2027-01-31, a deployed model is credibly shown doing most of what a software engineer does end to end. 'Most' is vague, so grading is interpretive. Hedged ('might be').
+
+**Status:** Amodei says Anthropic engineers already let the model write the code and edit it.
+
+**Source:** [The day after AGI: Amodei and Hassabis at Davos 2026 (WEF Radio Davos transcript, speech-recognition generated)](https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/) (Event transcript (WEF, auto-generated))
+
+</details>
+
+<details>
+<summary><b>AP-008</b> · Sam Altman: OpenAI has an automated AI research intern, running on hundreds of thousands of GPUs, by September 2026.</summary>
+
+**Sam Altman**, OpenAI (CEO)  
+Made Oct 28, 2025 · resolves by Sep 30, 2026 · stated confidence: none stated ('may totally fail') · ✅ Hit
+
+> We have set internal goals of having an automated AI research intern by September of 2026 running on hundreds of thousands of GPUs ... We may totally fail at this goal.
+
+**Resolution criteria:** HIT if OpenAI credibly reports a system that carries out well-defined research tasks under human direction by 2026-09-30. Self-reported, so no independent verification.
+
+**Status:** OpenAI said on 2026-09-06 it had reached the goal, and Altman repeated it at DevDay on 2026-09-29. Self-reported and defined as a supervised system; OpenAI says humans still set research priorities.
+
+**Source:** [Sam Altman on X (OpenAI's own page links this post as the goal's announcement); quote text also confirmed via OpenAI's Sep 2026 post](https://x.com/sama/status/1983584366547829073) (Official X post (page itself not fetched; text confirmed through OpenAI's blog and a repost))
+  
+**Resolution source:** https://openai.com/index/research-acceleration-view-inside-openai/
+
+</details>
+
+<details>
+<summary><b>AP-009</b> · Sam Altman: OpenAI builds a fully automated AI researcher by March 2028.</summary>
+
+**Sam Altman**, OpenAI (CEO; chief scientist)  
+Made Oct 28, 2025 · resolves by Mar 31, 2028 · stated confidence: none stated ('may totally fail') · ⏳ Pending
+
+> We are making strong progress toward creating an automated AI researcher by March of 2028. (OpenAI, 2026-09-06)
+
+**Resolution criteria:** HIT if, by 2028-03-31, OpenAI credibly reports a system that autonomously delivers on larger research projects. Pachocki described the target as a 'system capable of autonomously delivering on larger research projects'. Self-reported.
+
+**Status:** OpenAI reaffirmed the date on 2026-09-06 ('strong progress'). The Oct 2025 TechCrunch report describes it as a fully automated 'legitimate AI researcher'.
+
+**Source:** [Research acceleration: The view inside OpenAI (OpenAI, Sep 6 2026) - restates the Oct 2025 goal](https://openai.com/index/research-acceleration-view-inside-openai/) (Company blog post)
+  
+**Resolution source:** https://openai.com/index/research-acceleration-view-inside-openai/
+
+</details>
+
+<details>
+<summary><b>AP-018</b> · Andrej Karpathy: AI agents that work like an employee or intern you would hire (continual learning, multimodality, computer use) take about a decade, i.e. roughly 2035.</summary>
+
+**Andrej Karpathy**, Eureka Labs (founder) when he said this; joined Anthropic in May 2026  
+Made Oct 17, 2025 · resolves by Oct 17, 2035 · stated confidence: none stated ('about a decade', an intuition) · ⏳ Pending
+
+> You should think of it almost like an employee or an intern that you would hire to work with you... They don't have continual learning. You can't just tell them something and they'll remember it. They're cognitively lacking and it's just not working. It will take about a decade to work through all of those issues.
+
+**Resolution criteria:** HIT if, by 2035-10-17, AI agents are widely preferred over hiring a human employee or intern for knowledge-work tasks, including continual learning, multimodality and computer use. Karpathy calls his decade an intuition from ~15 years of watching predictions, so grading is interpretive.
+
+**Status:** Long-horizon. Not yet resolved; Karpathy calls his decade an intuition and says the problems are tractable but difficult.
+
+**Source:** [Andrej Karpathy: AGI is still a decade away (Dwarkesh Podcast, host's published transcript)](https://www.dwarkesh.com/p/andrej-karpathy) (Podcast transcript (host's published transcript))
+
+</details>
+
+<details>
+<summary><b>AP-010</b> · Dario Amodei: AI will be writing 90% of code within three to six months of March 2025, and essentially all code within twelve months.</summary>
+
+**Dario Amodei**, Anthropic (CEO)  
+Made Mar 10, 2025 · resolves by Sep 10, 2025 · stated confidence: none stated ('I think') · ❌ Miss
+
+> I think we'll be there in three to six months - where AI is writing 90 percent of the code. And then in twelve months, we may be in a world where AI is writing essentially all of the code.
+
+**Resolution criteria:** HIT if, by about 2025-09-10, credible industry-wide measures show AI producing roughly 90% of code written. Anthropic-only figures do not count.
+
+**Status:** Industry-wide figures were far lower in Sep 2025 (Microsoft ~20-30%, Google ~30% in Apr 2025). Anthropic later said Claude writes ~90% of code for most of its teams, but that is one company and disputed. Graders split between wrong and partly right.
+
+**Source:** [CEO Speaker Series with Dario Amodei of Anthropic (Council on Foreign Relations)](https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic) (Event transcript (CFR))
+  
+**Resolution source:** https://www.itpro.com/technology/artificial-intelligence/anthropic-ceo-dario-amodei-ai-generated-code
+
+</details>
+
+<details>
+<summary><b>AP-014</b> · Leopold Aschenbrenner: By 2027, models will be able to do the work of an AI researcher or engineer ('AGI by 2027 is strikingly plausible').</summary>
+
+**Leopold Aschenbrenner**, Independent (author of Situational Awareness, June 2024; investor)  
+Made Jun 2024 · resolves by Dec 31, 2027 · stated confidence: none stated ('strikingly plausible') · ⏳ Pending
+
+> it is strikingly plausible that by 2027, models will be able to do the work of an AI researcher/engineer.
+
+**Resolution criteria:** HIT if, by 2027-12-31, a model can fully do the job of an AI researcher or engineer (his definition: could fully automate his or his friends' jobs). Hedged ('strikingly plausible'), no probability. Source is the public June 2024 essay only.
+
+**Status:** No fully automated AI researcher is publicly shown yet. OpenAI targets March 2028 (AP-009).
+
+**Source:** [Situational Awareness: I. From GPT-4 to AGI: Counting the OOMs (June 2024)](https://situational-awareness.ai/from-gpt-4-to-agi/) (Public essay (situational-awareness.ai))
+
+</details>
 
 ### AGI / Transformative AI Timelines
 
 *Dated probability estimates and public bets on general capability.*
 
-**50% chance of a system that exhibits all human cognitive capabilities by the end of the decade (Hassabis said in Jan 2026 he is on the same timeline). In May 2026 he put it at 2030 plus or minus a year.**  
-Demis Hassabis, Google DeepMind (co-founder and CEO).  
-*Made Jan 2026 · resolves by Dec 31, 2030 · stated confidence: 50% by end of decade (2030 plus or minus a year as of May 2026) · ⏳ Pending*  
-> Yeah, look, I think I'm still on the same kind of timeline. (Davos, Jan 2026, replying to a question about his 50%-by-end-of-decade estimate)  
-*Resolution:* HIT if, by 2030-12-31, a system shows all the cognitive capabilities humans have, including inventing new hypotheses and theories (his stated bar). His May 2026 window runs 2029-2031. Needs a judgment call.  
-*Status:* In May 2026 he said progress is 'according to plan' and his confidence interval has narrowed. He names missing memory, long-term reasoning and planning.  
-[[Event transcript (WEF, auto-generated): The day after AGI: Amodei and Hassabis at Davos 2026 (WEF Radio Davos transcript)](https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/)] [[resolution source](https://www.youtube.com/watch?v=4tVCHeAv0D4)]
+<details>
+<summary><b>AP-017</b> · John Schulman: An AI that dominates top human experts across every kind of computer-based work, including tasks that take a human three years, arrives in 3-4 years from Sep 2026.</summary>
 
-**By the end of 2027, AI systems will not be able to perform 8 of 10 listed AGI-flavored tasks. Marcus stakes $2,000 against Brundage's $20,000.**  
-Gary Marcus (bet with Miles Brundage), Independent (author and cognitive scientist); counterparty is an independent AI policy researcher.  
-*Made Dec 30, 2024 · resolves by Dec 31, 2027 · stated confidence: none stated (the 10:1 odds reflect Brundage's confidence, not Marcus's) · ⏳ Pending*  
-> If there exist AI systems that can perform 8 of the 10 tasks below by the end of 2027, as determined by our panel of judges, Gary will donate $2,000 to a charity of Miles' choice; if AI can do fewer than 8, Miles will donate $20,000 to a charity of Gary's choice.  
-*Resolution:* A mutually agreed judge panel decides after 2027-12-31 whether AI can perform 8 of 10 tasks (e.g. follow a new movie, reliably write bug-free code of more than 10,000 lines, convert 3 proofs to symbolic form). Marcus wins if fewer than 8. Feasibility at modest cost counts (the post cites ~$1M compute plus ~10 person-weeks per task).  
-*Status:* Unresolved. The panel's ruling may come months after the deadline. A third-party tracker (naysayers.charliedeck.com) reports Marcus conceded in Sep 2026 that autoformalization and possibly reliable coding may now be within reach; not independently checked.  
-[[Bet terms posted by both parties: Where will AI be at the end of 2027? A bet (Gary Marcus and Miles Brundage)](https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027)]
+**John Schulman**, Thinking Machines Lab (chief scientist)  
+Made Sep 11, 2026 · resolves by Sep 11, 2030 · stated confidence: none stated (range estimate: 3-4 years) · ⏳ Pending
 
-**50% chance of AGI by 2028. AGI is defined as meeting human performance across the full breadth of cognitive tasks.**  
-Shane Legg, Google DeepMind (co-founder and chief AGI scientist).  
-*Made Oct 26, 2023 · resolves by Dec 31, 2028 · stated confidence: 50% · ⏳ Pending*  
-> I think there's a 50% chance that we have AGI by 2028. Now, it's just a 50% chance.  
-*Resolution:* HIT if, by 2028-12-31, an AI system matches human performance across a broad suite of cognitive tasks, and with real effort no human-level task can be found where it falls short (Legg's own test in the same interview). Needs a judgment call.  
-*Status:* Same estimate he gave in 2011. Legg says he will not be surprised if it slips into 2029.  
-[[Podcast transcript (host's published transcript): Shane Legg (DeepMind Founder) - 2028 AGI, superhuman alignment, new architectures (Dwarkesh Podcast)](https://www.dwarkesh.com/p/shane-legg)]
+> I would say 3-4 years. (answering Dwarkesh Patel's final rapid-fire question: 'An AI which dominates top human experts across every single field of work that can be done over a computer... if it takes three years or something, the AI will still do better than humans.')
+
+**Resolution criteria:** HIT if, by 2030-09-11 (the 4-year end of his range), an AI system is credibly shown to outperform top human experts across essentially all computer-based work, including multi-year projects. The host framed the question and the co-guest called it 'basically just ASI', so grading is interpretive.
+
+**Status:** Not yet resolved. Schulman adds that physical and 3D work such as mechanical engineering may take longer.
+
+**Source:** [AI researchers debate how close we are to recursive self-improvement (Dwarkesh Podcast, with Schulman, Millidge, O'Neill)](https://www.dwarkesh.com/p/john-beren-charlie) (Podcast transcript (host's published transcript))
+
+</details>
+
+<details>
+<summary><b>AP-016</b> · Dario Amodei: A 'country of geniuses in a data center' arrives within about 1-2 years (maybe 1-3) of Feb 2026, a ~50/50 call; he puts 90% on it within 10 years.</summary>
+
+**Dario Amodei**, Anthropic (CEO)  
+Made Feb 13, 2026 · resolves by Feb 13, 2029 · stated confidence: ~50% for 1-2 (maybe 1-3) years; 90% (in another passage, 95-99%) within 10 years · ⏳ Pending
+
+> My picture for that, if you made me guess, is one to two years, maybe one to three years. It's really hard to tell. I have a strong view—99%, 95%—that all this will happen in 10 years. I think that's just a super safe bet. I have a hunch—this is more like a 50/50 thing—that it's going to be more like one to two, maybe more like one to three.
+
+**Resolution criteria:** HIT if, by 2029-02-13 (the outer 3-year bound; the 1-2 year window ends 2028-02-13), models are publicly shown to match 'a country of geniuses in a data center', which Amodei illustrates as not preferring a human editor of six months over an AI that has worked with you for six months. Separate 90% claim: by 2036-02-13. Interpretive: no benchmark is specified.
+
+**Status:** Not yet resolved. Amodei separately says coding specifically will be there in 1-2 years (see AP-011).
+
+**Source:** [Dario Amodei: "We are near the end of the exponential" (Dwarkesh Podcast, host's published transcript)](https://www.dwarkesh.com/p/dario-amodei-2) (Podcast transcript (host's published transcript))
+
+</details>
+
+<details>
+<summary><b>AP-013</b> · Demis Hassabis: 50% chance of a system that exhibits all human cognitive capabilities by the end of the decade (Hassabis said in Jan 2026 he is on the same timeline). In May 2026 he put it at 2030 plus or minus a year.</summary>
+
+**Demis Hassabis**, Google DeepMind (co-founder and CEO)  
+Made Jan 2026 · resolves by Dec 31, 2030 · stated confidence: 50% by end of decade (2030 plus or minus a year as of May 2026) · ⏳ Pending
+
+> Yeah, look, I think I'm still on the same kind of timeline. (Davos, Jan 2026, replying to a question about his 50%-by-end-of-decade estimate)
+
+**Resolution criteria:** HIT if, by 2030-12-31, a system shows all the cognitive capabilities humans have, including inventing new hypotheses and theories (his stated bar). His May 2026 window runs 2029-2031. Needs a judgment call.
+
+**Status:** In May 2026 he said progress is 'according to plan' and his confidence interval has narrowed. He names missing memory, long-term reasoning and planning.
+
+**Source:** [The day after AGI: Amodei and Hassabis at Davos 2026 (WEF Radio Davos transcript)](https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/) (Event transcript (WEF, auto-generated))
+  
+**Resolution source:** https://www.youtube.com/watch?v=4tVCHeAv0D4
+
+</details>
+
+<details>
+<summary><b>AP-015</b> · Gary Marcus: By the end of 2027, AI systems will not be able to perform 8 of 10 listed AGI-flavored tasks. Marcus stakes $2,000 against Brundage's $20,000.</summary>
+
+**Gary Marcus**, Independent (author and cognitive scientist); counterparty is an independent AI policy researcher  
+Made Dec 30, 2024 · resolves by Dec 31, 2027 · stated confidence: none stated (the 10:1 odds reflect Brundage's confidence, not Marcus's) · ⏳ Pending
+
+> If there exist AI systems that can perform 8 of the 10 tasks below by the end of 2027, as determined by our panel of judges, Gary will donate $2,000 to a charity of Miles' choice; if AI can do fewer than 8, Miles will donate $20,000 to a charity of Gary's choice.
+
+**Resolution criteria:** A mutually agreed judge panel decides after 2027-12-31 whether AI can perform 8 of 10 tasks (e.g. follow a new movie, reliably write bug-free code of more than 10,000 lines, convert 3 proofs to symbolic form). Marcus wins if fewer than 8. Feasibility at modest cost counts (the post cites ~$1M compute plus ~10 person-weeks per task).
+
+**Status:** Unresolved. The panel's ruling may come months after the deadline. A third-party tracker (naysayers.charliedeck.com) reports Marcus conceded in Sep 2026 that autoformalization and possibly reliable coding may now be within reach; not independently checked.
+
+**Source:** [Where will AI be at the end of 2027? A bet (Gary Marcus and Miles Brundage)](https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027) (Bet terms posted by both parties)
+
+</details>
+
+<details>
+<summary><b>AP-012</b> · Shane Legg: 50% chance of AGI by 2028. AGI is defined as meeting human performance across the full breadth of cognitive tasks.</summary>
+
+**Shane Legg**, Google DeepMind (co-founder and chief AGI scientist)  
+Made Oct 26, 2023 · resolves by Dec 31, 2028 · stated confidence: 50% · ⏳ Pending
+
+> I think there's a 50% chance that we have AGI by 2028. Now, it's just a 50% chance.
+
+**Resolution criteria:** HIT if, by 2028-12-31, an AI system matches human performance across a broad suite of cognitive tasks, and with real effort no human-level task can be found where it falls short (Legg's own test in the same interview). Needs a judgment call.
+
+**Status:** Same estimate he gave in 2011. Legg says he will not be surprised if it slips into 2029.
+
+**Source:** [Shane Legg (DeepMind Founder) - 2028 AGI, superhuman alignment, new architectures (Dwarkesh Podcast)](https://www.dwarkesh.com/p/shane-legg) (Podcast transcript (host's published transcript))
+
+</details>
 
 ### World Models, Robotics & New Paradigms
 
 *Architectural shifts beyond autoregressive LLMs, and embodied AI.*
 
-**Robots can fully autonomously run a household by about 2030 (median estimate, 5 years from Sep 2025).**  
-Sergey Levine, Physical Intelligence (co-founder).  
-*Made Sep 12, 2025 · resolves by Sep 12, 2030 · stated confidence: ~50% (stated as median) · ⏳ Pending*  
-> I think five is a good median.  
-*Resolution:* HIT if, by 2030-09-12, a general-purpose robot is shown fully autonomously running a household (the host's framing; Levine's median, so a 50/50 call). Grading needs a judgment call on 'fully autonomous'.  
-*Status:* Long-horizon. Physical Intelligence's pi0.5 handles simple cleaning tasks in unseen homes, but not at consumer-grade reliability.  
-[[Podcast transcript (host's published transcript): Fully autonomous robots are much closer than you think - Sergey Levine (Dwarkesh Podcast)](https://www.dwarkesh.com/p/sergey-levine)]
+<details>
+<summary><b>AP-006</b> · Sergey Levine: Robots can fully autonomously run a household by about 2030 (median estimate, 5 years from Sep 2025).</summary>
 
-**Within about five years of Jan 2025, autoregressive LLMs will no longer be the central component of AI systems, replaced by world-model architectures.**  
-Yann LeCun, AMI Labs (co-founder; at Meta when he said this).  
-*Made Jan 23, 2025 · resolves by Jan 23, 2030 · stated confidence: none stated ('probably three to five years') · ⏳ Pending*  
-> I think within five years, nobody in their right mind would use them anymore, at least not as the central component of an AI system.  
-*Resolution:* HIT if, by 2030-01-23, leading deployed AI systems are no longer built around autoregressive LLMs as their central component. Hyperbolic phrasing, so grading is interpretive.  
-*Status:* LLMs still dominate as of Dec 2026. LeCun's AMI Labs raised ~$1B in Mar 2026 to pursue the world-model path.  
-[[Press report quoting a public talk (not a transcript): Meta's Yann LeCun predicts 'new paradigm of AI architectures' within 5 years (TechCrunch, Davos 'Debating Technology' session)](https://techcrunch.com/2025/01/23/metas-yann-lecun-predicts-a-new-ai-architectures-paradigm-within-5-years-and-decade-of-robotics/)]
+**Sergey Levine**, Physical Intelligence (co-founder)  
+Made Sep 12, 2025 · resolves by Sep 12, 2030 · stated confidence: ~50% (stated as median) · ⏳ Pending
 
-### Resolved predictions
+> I think five is a good median.
 
-Graded predictions, most recently due first. Grades are judgment calls; each carries a short note explaining the call so you can disagree with it.
+**Resolution criteria:** HIT if, by 2030-09-12, a general-purpose robot is shown fully autonomously running a household (the host's framing; Levine's median, so a 50/50 call). Grading needs a judgment call on 'fully autonomous'.
 
-**OpenAI has an automated AI research intern, running on hundreds of thousands of GPUs, by September 2026.**  
-Sam Altman, OpenAI (CEO).  
-*Made Oct 28, 2025 · resolves by Sep 30, 2026 · stated confidence: none stated ('may totally fail') · ✅ Hit*  
-> We have set internal goals of having an automated AI research intern by September of 2026 running on hundreds of thousands of GPUs ... We may totally fail at this goal.  
-*Resolution:* HIT if OpenAI credibly reports a system that carries out well-defined research tasks under human direction by 2026-09-30. Self-reported, so no independent verification.  
-*Status:* OpenAI said on 2026-09-06 it had reached the goal, and Altman repeated it at DevDay on 2026-09-29. Self-reported and defined as a supervised system; OpenAI says humans still set research priorities.  
-[[Official X post (page itself not fetched; text confirmed through OpenAI's blog and a repost): Sam Altman on X (OpenAI's own page links this post as the goal's announcement); quote text also confirmed via OpenAI's Sep 2026 post](https://x.com/sama/status/1983584366547829073)] [[resolution source](https://openai.com/index/research-acceleration-view-inside-openai/)]
+**Status:** Long-horizon. Physical Intelligence's pi0.5 handles simple cleaning tasks in unseen homes, but not at consumer-grade reliability.
 
-**Reflection releases its first frontier open-weight language model in early 2026 (aimed at the Oct 2025 $2B raise).**  
-Misha Laskin, Reflection AI (co-founder and CEO).  
-*Made Oct 9, 2025 · resolves by Mar 31, 2026 · stated confidence: none stated (stated target) · ❌ Miss*  
-> (TechCrunch's wording, from its interview with Laskin) the first of which the company is aiming to release early next year.  
-*Resolution:* HIT if the first Reflection frontier model (weights) is publicly released by 2026-03-31 (the reading of 'early next year'). Still a MISS under a generous 2026-06-30 cutoff.  
-*Status:* Beam was previewed on 2026-10-05 and its weights were released on 2026-10-16 under Apache 2.0, about 6.5 months after the target. Reflection says its next model is already in training.  
-[[Press report of an interview (the target date is TechCrunch's wording, not a direct quote): Reflection AI raises $2B to be America's open frontier AI lab (TechCrunch)](https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/)] [[resolution source](https://reflection.ai/blog/beam-is-available)]
+**Source:** [Fully autonomous robots are much closer than you think - Sergey Levine (Dwarkesh Podcast)](https://www.dwarkesh.com/p/sergey-levine) (Podcast transcript (host's published transcript))
 
-**AI will be writing 90% of code within three to six months of March 2025, and essentially all code within twelve months.**  
-Dario Amodei, Anthropic (CEO).  
-*Made Mar 10, 2025 · resolves by Sep 10, 2025 · stated confidence: none stated ('I think') · ❌ Miss*  
-> I think we'll be there in three to six months - where AI is writing 90 percent of the code. And then in twelve months, we may be in a world where AI is writing essentially all of the code.  
-*Resolution:* HIT if, by about 2025-09-10, credible industry-wide measures show AI producing roughly 90% of code written. Anthropic-only figures do not count.  
-*Status:* Industry-wide figures were far lower in Sep 2025 (Microsoft ~20-30%, Google ~30% in Apr 2025). Anthropic later said Claude writes ~90% of code for most of its teams, but that is one company and disputed. Graders split between wrong and partly right.  
-[[Event transcript (CFR): CEO Speaker Series with Dario Amodei of Anthropic (Council on Foreign Relations)](https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic)] [[resolution source](https://www.itpro.com/technology/artificial-intelligence/anthropic-ceo-dario-amodei-ai-generated-code)]
+</details>
 
-### Background & inclusion criteria
+<details>
+<summary><b>AP-007</b> · Yann LeCun: Within about five years of Jan 2025, autoregressive LLMs will no longer be the central component of AI systems, replaced by world-model architectures.</summary>
 
-AI forecasts are everywhere, but they are rarely written down in a form that can be graded. This list keeps only claims that someone can later score as a hit or a miss, so it works as a calibration scoreboard rather than a collection of quotes. Within each category, entries are listed newest first by the date made; resolved items move to [Resolved predictions](#resolved-predictions).
+**Yann LeCun**, AMI Labs (co-founder; at Meta when he said this)  
+Made Jan 23, 2025 · resolves by Jan 23, 2030 · stated confidence: none stated ('probably three to five years') · ⏳ Pending
 
-An entry must have:
+> I think the shelf life of the current paradigm, large language model, is fairly short, probably three to five years. I think within five years, nobody in their right mind would use them anymore. It is not as kind of the central component of any AI system.
 
-1. **A named person or lab** speaking publicly, with a public primary source (their own blog, essay, paper, official post, or a recorded interview/transcript).
-2. **A concrete resolution condition**: something an outside observer can check.
+**Resolution criteria:** HIT if, by 2030-01-23, leading deployed AI systems are no longer built around autoregressive LLMs as their central component. Hyperbolic phrasing, so grading is interpretive.
+
+**Status:** LLMs still dominate as of Dec 2026. LeCun's AMI Labs raised ~$1B in Mar 2026 to pursue the world-model path.
+
+**Source:** [Debating Technology (World Economic Forum Annual Meeting 2025, official session transcript; LeCun with Dava Newman and Ina Turpen Fried)](https://www.weforum.org/podcasts/agenda-dialogues/episodes/debating-technology/) (Official WEF session transcript (upgraded from the TechCrunch report, which is the same talk))
+
+</details>
+
+## Inclusion criteria & methodology
+
+AI forecasts are everywhere but rarely written in a form that can be graded. This list keeps only claims that someone can later score as a hit or a miss. An entry must have:
+
+1. **A named person or lab** speaking publicly, with a public primary source (their own blog, essay, paper, official post, or a recorded interview or transcript). Where only a press report exists, the entry says so.
+2. **A concrete resolution condition** that an outside observer can check.
 3. **A target date or window**, stated by the author or clearly implied by their wording.
 4. **A verbatim quote** and an honest note on whether a confidence level was stated.
 
-Vague claims ("AGI soon"), second-hand paraphrases and non-public material are not included. Entries are never edited after the fact to look better; resolved items keep the original wording.
+Vague claims ("AGI soon"), second-hand paraphrases and non-public material are not included. Resolved items keep their original wording. `Resolves by` is the author's date, or the end of the window they described. Items are reviewed monthly after their deadline; a grade carries a linked source wherever one exists, and self-reported milestones are flagged as such. Data lives in [`data/predictions.json`](data/predictions.json); this README is generated from it by [`scripts/render_readme.py`](scripts/render_readme.py).
 
-### Methodology
+## How to contribute
 
-- **Sources:** primary only. Where a quote comes from a podcast or interview, the link goes to the recording or its transcript.
-- **Dates:** `date made` is when the claim was published; `resolve by` is the author's date, or the end of the window they described. Month-only dates are shown as months.
-- **Grading:** items are reviewed monthly after their deadline. A grade needs a linked public source wherever one exists; self-reported milestones are flagged as such.
-- **Confidence:** only stated when the author gave one. Point estimates and "median" claims are noted as such.
-- **Data:** everything is in [`data/predictions.json`](data/predictions.json); this README is generated from it by [`scripts/render_readme.py`](scripts/render_readme.py).
-
-### How to contribute
-
-Pull requests and issues are welcome. To add a prediction, append an object to `data/predictions.json` (copy an existing entry for the schema), then run:
+Open a [prediction submission issue](../../issues/new?template=submit-prediction.yml), or send a pull request that appends an object to `data/predictions.json` (copy an existing entry for the schema) and then runs:
 
 ```bash
 python3 scripts/render_readme.py          # regenerate README.md
 python3 scripts/render_readme.py --check  # validate schema and README freshness
 ```
 
-Please include the exact quote, a link to the primary source, and a resolution condition. To propose a grade, open an issue with the evidence link.
+CI runs the check on every pull request. To propose a grade, open an issue with the evidence link.
 
-### License
+## License
 
 [MIT](LICENSE)
