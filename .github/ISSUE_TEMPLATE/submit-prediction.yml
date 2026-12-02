@@ -23,6 +23,50 @@ body:
       placeholder: Example Labs (co-founder)
     validations:
       required: true
+  - type: input
+    id: affiliation_at_prediction
+    attributes:
+      label: Affiliation when they said it (if different)
+      description: "Leave blank if it is the same as above (for example, said at Meta, now at a new lab)."
+      placeholder: Example Corp (chief scientist)
+  - type: dropdown
+    id: category
+    attributes:
+      label: Group
+      description: Which group the person belongs to.
+      options:
+        - neolab (neolab founder)
+        - frontier-lab (frontier-lab leader)
+        - industry (industry leader)
+        - independent-researcher (independent researcher)
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: Where the prediction belongs in the tracker.
+      options:
+        - density (Capability density & local research)
+        - scaling (Compute, scaling & benchmarks)
+        - research (Autonomous AI research & coding)
+        - agi (AGI / transformative AI timelines)
+        - math (AI for mathematics)
+        - worldmodels (World models, robotics & new paradigms)
+    validations:
+      required: true
+  - type: dropdown
+    id: claim_type
+    attributes:
+      label: Claim type
+      description: "A forecast of what will happen, a stated goal or hope ('we aim to', 'hopefully'), or a claim that holds only under a stated condition."
+      options:
+        - forecast
+        - goal_or_hope
+        - conditional
+        - not sure
+    validations:
+      required: false
   - type: textarea
     id: claim
     attributes:

@@ -1,0 +1,38 @@
+name: Weekly link & deadline check
+
+on:
+  schedule:
+    - cron: "17 15 * * 1"   # Mondays 15:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check links, Wayback snapshots and overdue items
+        id: scan
+        run: |
+          python3 scripts/link_check.py --out report.md | tee scan.log
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          grep -q '^needs_action=true' scan.log && echo "needs_action=true" >> "$GITHUB_OUTPUT" || echo "needs_action=false" >> "$GITHUB_OUTPUT"
+      - name: Open or update the tracking issue
+        if: steps.scan.outputs.needs_action == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "Weekly link & deadline check"
+        run: |
+          num=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+                --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n1)
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md
+          fi
