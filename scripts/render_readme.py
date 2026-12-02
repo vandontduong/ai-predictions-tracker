@@ -23,7 +23,7 @@ SECTIONS = [
      "Architectural shifts beyond autoregressive LLMs, and embodied AI."),
 ]
 CATEGORIES = [("neolab", "Neolab founders"), ("frontier-lab", "Frontier-lab leaders"),
-              ("independent-researcher", "Independent researchers")]
+              ("industry", "Industry leaders"), ("independent-researcher", "Independent researchers")]
 REQUIRED = ["id", "section", "person", "affiliation", "category", "theme", "claim", "quote",
             "resolution_criteria", "date_made", "resolve_by", "status", "source_title", "source_url", "grading_type"]
 STATUSES = ["pending", "hit", "miss", "partial"]
@@ -95,10 +95,10 @@ def validate(preds):
 
 
 def table_rows(items):
-    rows = ["| Resolves by | Person (Lab) | Prediction | Theme | Grading | Confidence | Status |",
-            "|---|---|---|---|---|---|---|"]
+    rows = ["| Made | Resolves by | Person (Lab) | Prediction | Theme | Grading | Confidence | Status |",
+            "|---|---|---|---|---|---|---|---|"]
     for p in items:
-        rows.append(f"| {fmt(p['resolve_by'])} | {esc(base_person(p))} ({esc(lab(p))}) | "
+        rows.append(f"| {fmt(p['date_made'])} | {fmt(p['resolve_by'])} | {esc(base_person(p))} ({esc(lab(p))}) | "
                     f"[{esc(p['claim'])}]({p['source_url']}) | {esc(p['theme'])} | {GRADING[p['grading_type']]} | "
                     f"{esc(conf(p))} | "
                     f"{BADGE[p['status']]} |")
@@ -160,8 +160,8 @@ def render(data):
     out = ["# AI Predictions Tracker", "",
            f"**[📊 Open the interactive dashboard →]({DASHBOARD})** "
            "Filter by person, lab, theme, status and grading type.", "",
-           "A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders and "
-           "independent researchers. Every row links to the original blog post, essay, transcript or report where the "
+           "A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders, industry "
+           "leaders and independent researchers. Every row links to the original blog post, essay, transcript or report where the "
            "claim was made, and is graded after its deadline.", "",
            f"*Last updated {fmt(data['as_of'])}.* "
            "[Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · "
@@ -183,10 +183,13 @@ def render(data):
         k = count(sub)
         out.append(f"| {title} | {len(sub)} | {k['pending']} | {k['hit']} | {k['miss']} | {k['partial']} |")
     out += ["", "## Resolved predictions", "",
-            "Most recently due first. Grades are judgment calls; the note for each is in [Full details](#full-details).", ""]
+            "Most recently due first. *Made* is when the prediction was said or published; *Resolves by* is the grading "
+            "deadline. Grades are judgment calls; the note for each (including the date of any later self-grade) is in "
+            "[Full details](#full-details).", ""]
     out += table_rows(resolved) if resolved else ["*Nothing resolved yet.*"]
     out += ["", "## Pending predictions", "",
-            "Sorted by resolve-by date, nearest first. Click a prediction to open its primary source.", ""]
+            "Sorted by resolve-by date, nearest first. *Made* is when it was said; *Resolves by* is the deadline. "
+            "Click a prediction to open its primary source.", ""]
     out += table_rows(pending)
     # forecaster tally
     groups = OrderedDict()

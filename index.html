@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Predictions Tracker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%232f4b7c%22/%3E%3C/svg%3E">
-<meta name="description" content="A scoreboard of dated, falsifiable AI predictions from neolab founders, frontier-lab leaders and independent researchers, linked to primary sources and graded after their deadlines.">
+<meta name="description" content="A scoreboard of dated, falsifiable AI predictions from neolab founders, frontier-lab leaders, industry leaders and independent researchers, linked to primary sources and graded after their deadlines.">
 <style>
 :root{
   --bg:#f7f5f0;--paper:#fffdf8;--ink:#1d1c1a;--muted:#6b675f;--faint:#9a958b;--line:#e4dfd4;--soft:#efebe2;
@@ -82,6 +82,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
   table.preds tr.row td{border:0;padding:0}
   table.preds tr.row td.claim{grid-column:1/-1;order:-1;margin-bottom:4px}
   table.preds td.hide-sm{display:none}
+  table.preds td.date:not(.hide-sm)::before{content:"Resolves by ";color:var(--muted);font-size:12px}
   .panel dl{grid-template-columns:1fr}
 }
 </style>
@@ -91,7 +92,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
   <header>
     <div>
       <h1>AI Predictions Tracker</h1>
-      <p class="lede">A scoreboard of dated, falsifiable AI predictions from neolab founders, frontier-lab leaders and independent researchers. Every entry links to its primary source and is graded after its deadline.</p>
+      <p class="lede">A scoreboard of dated, falsifiable AI predictions from neolab founders, frontier-lab leaders, industry leaders and independent researchers. Every entry links to its primary source and is graded after its deadline.</p>
       <div class="meta" id="asof">Loading…</div>
     </div>
     <nav class="hlinks" aria-label="Project links">
@@ -117,7 +118,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
         <option value="hit">Hit</option><option value="miss">Miss</option><option value="partial">Partial</option></select></label>
       <label>Group<select id="f-cat">
         <option value="all">All</option><option value="neolab">Neolab</option><option value="frontier-lab">Frontier lab</option>
-        <option value="independent-researcher">Independent</option></select></label>
+        <option value="industry">Industry</option><option value="independent-researcher">Independent</option></select></label>
       <label>Theme<select id="f-sec"><option value="all">All</option></select></label>
       <label>Grading<select id="f-grade">
         <option value="all">All</option><option value="objective">Objective</option><option value="interpretive">Interpretive</option></select></label>
@@ -127,10 +128,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
     </div>
     <div class="count"><span id="count"></span><button class="linkish" id="reset" type="button">Reset filters</button></div>
     <table class="preds">
-      <thead><tr><th style="width:18px"></th><th>Resolves by</th><th>Prediction</th><th>Person · Lab</th><th>Grading</th><th>Confidence</th><th>Status</th></tr></thead>
+      <thead><tr><th style="width:18px"></th><th>Made</th><th>Resolves by</th><th>Prediction</th><th>Person · Lab</th><th>Grading</th><th>Confidence</th><th>Status</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <p class="note">Resolved predictions are listed first, then pending. Click a row for the verbatim quote, resolution criteria, sources, archive snapshot and any live tracker or market.</p>
+    <p class="note"><b>Made</b> is when the prediction was said or published; <b>Resolves by</b> is the grading deadline. Resolved predictions are listed first, then pending. Click a row for the verbatim quote, resolution criteria, sources, archive snapshot and any live tracker or market.</p>
   </section>
 
   <section id="view-tally" role="tabpanel" aria-labelledby="tab-tally" class="hidden">
@@ -157,7 +158,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
   };
   var STATUS = {pending: "Pending", hit: "Hit", miss: "Miss", partial: "Partial"};
   var GRADE = {objective: "Objective", interpretive: "Interpretive"};
-  var CAT = {"neolab": "Neolab", "frontier-lab": "Frontier lab", "independent-researcher": "Independent"};
+  var CAT = {"neolab": "Neolab", "frontier-lab": "Frontier lab", "industry": "Industry", "independent-researcher": "Independent"};
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var DATA = [], open = {};
 
@@ -203,7 +204,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
     var cal = calibration(DATA);
     var cards = [
       ["Total tracked", DATA.length, n(function (p) { return p.category === "neolab"; }) + " neolab · " +
-        n(function (p) { return p.category === "frontier-lab"; }) + " frontier · " + n(function (p) { return p.category === "independent-researcher"; }) + " independent"],
+        n(function (p) { return p.category === "frontier-lab"; }) + " frontier · " + n(function (p) { return p.category === "industry"; }) + " industry · " +
+        n(function (p) { return p.category === "independent-researcher"; }) + " independent"],
       ["Resolved", hit + miss + partial, '<b class="c-hit">' + hit + " hit</b> · " + '<b class="c-miss">' + miss + " miss</b> · " + '<b class="c-partial">' + partial + " partial</b>"],
       ["Pending", pending, "next due " + fmt((DATA.filter(function (p) { return p.status === "pending"; })
         .map(function (p) { return p.resolve_by; }).sort()[0]) || "")],
@@ -240,7 +242,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
   function detail(p) {
     var rows = [
       ["Person", esc(p.person) + " — " + esc(p.affiliation)],
-      ["Made · resolves by", esc(fmt(p.date_made)) + " · " + esc(fmt(p.resolve_by))],
+      ["Made", esc(fmt(p.date_made))],
+      ["Resolves by", esc(fmt(p.resolve_by))],
       ["Theme", esc(p.theme) + (SECTIONS[p.section] ? ' <span class="lab2">(' + esc(SECTIONS[p.section]) + ")</span>" : "")],
       ["Grading type", '<span class="pill g-' + esc(p.grading_type) + '">' + esc(GRADE[p.grading_type] || p.grading_type) + "</span>"],
       ["Stated confidence", esc(p.stated_confidence || "none stated") +
@@ -253,13 +256,14 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
     if (p.archive_url) rows.push(["Archived source", link(p.archive_url, "Wayback Machine snapshot")]);
     if (p.market_url) rows.push(["Live tracker / market", link(p.market_url, p.market_label || p.market_url)]);
     if (p.last_checked) rows.push(["Last checked", esc(fmt(p.last_checked))]);
-    return '<tr class="detail" id="d-' + esc(p.id) + '"><td colspan="7"><div class="panel"><blockquote>“' + esc(p.quote) + '”</blockquote><dl>' +
+    return '<tr class="detail" id="d-' + esc(p.id) + '"><td colspan="8"><div class="panel"><blockquote>“' + esc(p.quote) + '”</blockquote><dl>' +
       rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl></div></td></tr>";
   }
   function row(p) {
     var isOpen = !!open[p.id];
     return '<tr class="row' + (isOpen ? " open" : "") + '" tabindex="0" data-id="' + esc(p.id) + '" aria-expanded="' + isOpen + '">' +
       '<td><span class="chev" aria-hidden="true">›</span></td>' +
+      '<td class="date hide-sm"><span class="lab2">' + esc(fmt(p.date_made)) + "</span></td>" +
       '<td class="date">' + esc(fmt(p.resolve_by)) + "</td>" +
       '<td class="claim">' + esc(p.claim) + "</td>" +
       '<td><div class="who">' + esc(basePerson(p)) + '</div><div class="lab2">' + esc(lab(p)) + (lab(p) === CAT[p.category] ? "" : " · " + esc(CAT[p.category] || "")) + "</div></td>" +
@@ -273,9 +277,9 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
     var resolved = items.filter(function (p) { return p.status !== "pending"; }).sort(cmp);
     var pending = items.filter(function (p) { return p.status === "pending"; }).sort(cmp);
     var html = "";
-    if (resolved.length) html += '<tr class="group"><td colspan="7">Resolved · ' + resolved.length + "</td></tr>" + resolved.map(row).join("");
-    if (pending.length) html += '<tr class="group"><td colspan="7">Pending · ' + pending.length + "</td></tr>" + pending.map(row).join("");
-    $("rows").innerHTML = html || '<tr><td colspan="7" class="empty">No predictions match these filters.</td></tr>';
+    if (resolved.length) html += '<tr class="group"><td colspan="8">Resolved · ' + resolved.length + "</td></tr>" + resolved.map(row).join("");
+    if (pending.length) html += '<tr class="group"><td colspan="8">Pending · ' + pending.length + "</td></tr>" + pending.map(row).join("");
+    $("rows").innerHTML = html || '<tr><td colspan="8" class="empty">No predictions match these filters.</td></tr>';
     $("count").textContent = "Showing " + items.length + " of " + DATA.length + " predictions";
   }
   function renderTally() {
