@@ -193,11 +193,11 @@ Dario Amodei, Anthropic (CEO).
 - **Dates:** `date made` is when the claim was published; `resolve by` is the author's date, or the end of the window they described. Month-only dates are shown as months.
 - **Grading:** items are reviewed monthly after their deadline. A grade needs a linked public source wherever one exists; self-reported milestones are flagged as such.
 - **Confidence:** only stated when the author gave one. Point estimates and "median" claims are noted as such.
-- **Data:** everything is in [`predictions.json`](predictions.json); this README is generated from it by [`scripts/render_readme.py`](scripts/render_readme.py).
+- **Data:** everything is in [`data/predictions.json`](data/predictions.json); this README is generated from it by [`scripts/render_readme.py`](scripts/render_readme.py).
 
 ### How to contribute
 
-Pull requests and issues are welcome. To add a prediction, append an object to `predictions.json` (copy an existing entry for the schema), then run:
+Pull requests and issues are welcome. To add a prediction, append an object to `data/predictions.json` (copy an existing entry for the schema), then run:
 
 ```bash
 python3 scripts/render_readme.py          # regenerate README.md

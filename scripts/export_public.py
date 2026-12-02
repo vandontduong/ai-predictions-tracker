@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Maintainer helper: build the public predictions.json from a private working file.
+"""Maintainer helper: build the public data/predictions.json from a private working file.
 
-Usage: python3 scripts/export_public.py SOURCE.json predictions.json
+Usage: python3 scripts/export_public.py SOURCE.json data/predictions.json
 Drops internal-only fields and keeps only the public schema.
 """
 import json, sys

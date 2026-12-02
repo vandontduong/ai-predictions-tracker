@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render README.md from predictions.json.
+"""Render README.md from data/predictions.json.
 
     python3 scripts/render_readme.py          # rewrite README.md
     python3 scripts/render_readme.py --check  # validate; exit 1 if README is stale
@@ -132,10 +132,10 @@ def render(data):
             "- **Grading:** items are reviewed monthly after their deadline. A grade needs a linked public source "
             "wherever one exists; self-reported milestones are flagged as such.",
             "- **Confidence:** only stated when the author gave one. Point estimates and \"median\" claims are noted as such.",
-            "- **Data:** everything is in [`predictions.json`](predictions.json); this README is generated from it by "
+            "- **Data:** everything is in [`data/predictions.json`](data/predictions.json); this README is generated from it by "
             "[`scripts/render_readme.py`](scripts/render_readme.py).", "",
             "### How to contribute", "",
-            "Pull requests and issues are welcome. To add a prediction, append an object to `predictions.json` "
+            "Pull requests and issues are welcome. To add a prediction, append an object to `data/predictions.json` "
             "(copy an existing entry for the schema), then run:", "",
             "```bash", "python3 scripts/render_readme.py          # regenerate README.md",
             "python3 scripts/render_readme.py --check  # validate schema and README freshness", "```", "",
@@ -146,7 +146,7 @@ def render(data):
 
 
 if __name__ == "__main__":
-    data = json.load(open(ROOT / "predictions.json"))
+    data = json.load(open(ROOT / "data" / "predictions.json"))
     text = render(data)
     readme = ROOT / "README.md"
     if "--check" in sys.argv:
