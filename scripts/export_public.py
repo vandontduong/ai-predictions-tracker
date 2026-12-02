@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Maintainer helper: build the public predictions.json from a private working file.
+
+Usage: python3 scripts/export_public.py SOURCE.json predictions.json
+Drops internal-only fields and keeps only the public schema.
+"""
+import json, sys
+
+SECTION = {
+    "AP-001": "density", "AP-002": "density", "AP-003": "density", "AP-005": "density",
+    "AP-004": "research", "AP-008": "research", "AP-009": "research", "AP-010": "research",
+    "AP-011": "research", "AP-014": "research",
+    "AP-012": "agi", "AP-013": "agi", "AP-015": "agi",
+    "AP-006": "worldmodels", "AP-007": "worldmodels",
+}
+FIELDS = ["id", "section", "person", "affiliation", "category", "theme", "claim", "quote",
+          "resolution_criteria", "date_made", "date_precision", "resolve_by", "stated_confidence",
+          "status", "status_note", "status_source_url", "source_title", "source_url",
+          "source_type", "last_checked"]
+
+src = json.load(open(sys.argv[1]))
+out = {"as_of": src["meta"]["as_of"], "predictions": []}
+for p in src["predictions"]:
+    q = dict(p, section=SECTION.get(p["id"], "other"))
+    q["status_note"] = q["status_note"].replace("Nearest upcoming deadline. Not graded yet. ", "")
+    out["predictions"].append({k: q[k] for k in FIELDS if q.get(k) is not None})
+json.dump(out, open(sys.argv[2], "w"), indent=2, ensure_ascii=False)
+open(sys.argv[2], "a").write("\n")
