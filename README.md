@@ -4,25 +4,6 @@ A curated, community-maintainable list of **dated, falsifiable predictions** abo
 
 *Last updated Dec 2, 2026.*
 
-### Background
-
-AI forecasts are everywhere, but they are rarely written down in a form that can be graded. This list keeps only claims that someone can later score as a hit or a miss, so it works as a calibration scoreboard rather than a collection of quotes. Where possible a link goes to the primary source.
-
-### Inclusion criteria
-
-An entry must have:
-
-1. **A named person or lab** speaking publicly, with a public primary source (their own blog, essay, paper, official post, or a recorded interview/transcript).
-2. **A concrete resolution condition**: something an outside observer can check.
-3. **A target date or window**, stated by the author or clearly implied by their wording.
-4. **A verbatim quote** and an honest note on whether a confidence level was stated.
-
-Vague claims ("AGI soon"), second-hand paraphrases and non-public material are not included. Entries are never edited after the fact to look better; resolved items keep the original wording.
-
-### Format
-
-Within each category, entries are listed in reverse chronological order by the date the prediction was made (newest first). Resolved predictions are moved to [Resolved predictions](#resolved-predictions).
-
 ### Scoreboard
 
 15 predictions tracked: **12 pending**, **1 hit**, **2 miss**, **0 partial**.
@@ -186,6 +167,19 @@ Dario Amodei, Anthropic (CEO).
 *Resolution:* HIT if, by about 2025-09-10, credible industry-wide measures show AI producing roughly 90% of code written. Anthropic-only figures do not count.  
 *Status:* Industry-wide figures were far lower in Sep 2025 (Microsoft ~20-30%, Google ~30% in Apr 2025). Anthropic later said Claude writes ~90% of code for most of its teams, but that is one company and disputed. Graders split between wrong and partly right.  
 [[Event transcript (CFR): CEO Speaker Series with Dario Amodei of Anthropic (Council on Foreign Relations)](https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic)] [[resolution source](https://www.itpro.com/technology/artificial-intelligence/anthropic-ceo-dario-amodei-ai-generated-code)]
+
+### Background & inclusion criteria
+
+AI forecasts are everywhere, but they are rarely written down in a form that can be graded. This list keeps only claims that someone can later score as a hit or a miss, so it works as a calibration scoreboard rather than a collection of quotes. Within each category, entries are listed newest first by the date made; resolved items move to [Resolved predictions](#resolved-predictions).
+
+An entry must have:
+
+1. **A named person or lab** speaking publicly, with a public primary source (their own blog, essay, paper, official post, or a recorded interview/transcript).
+2. **A concrete resolution condition**: something an outside observer can check.
+3. **A target date or window**, stated by the author or clearly implied by their wording.
+4. **A verbatim quote** and an honest note on whether a confidence level was stated.
+
+Vague claims ("AGI soon"), second-hand paraphrases and non-public material are not included. Entries are never edited after the fact to look better; resolved items keep the original wording.
 
 ### Methodology
 

@@ -84,22 +84,6 @@ def render(data):
            "made by neolab founders, frontier-lab leaders and independent researchers, each linked to the "
            "original blog post, essay, interview or talk where it was made.", "",
            f"*Last updated {fmt(data['as_of'])}.*", "",
-           "### Background", "",
-           "AI forecasts are everywhere, but they are rarely written down in a form that can be graded. "
-           "This list keeps only claims that someone can later score as a hit or a miss, so it works as a calibration "
-           "scoreboard rather than a collection of quotes. Where possible a link goes to the primary source.", "",
-           "### Inclusion criteria", "",
-           "An entry must have:", "",
-           "1. **A named person or lab** speaking publicly, with a public primary source (their own blog, essay, "
-           "paper, official post, or a recorded interview/transcript).",
-           "2. **A concrete resolution condition**: something an outside observer can check.",
-           "3. **A target date or window**, stated by the author or clearly implied by their wording.",
-           "4. **A verbatim quote** and an honest note on whether a confidence level was stated.", "",
-           "Vague claims (\"AGI soon\"), second-hand paraphrases and non-public material are not included. "
-           "Entries are never edited after the fact to look better; resolved items keep the original wording.", "",
-           "### Format", "",
-           "Within each category, entries are listed in reverse chronological order by the date the prediction was "
-           "made (newest first). Resolved predictions are moved to [Resolved predictions](#resolved-predictions).", "",
            "### Scoreboard", "",
            f"{len(preds)} predictions tracked: **{n('pending')} pending**, **{n('hit')} hit**, "
            f"**{n('miss')} miss**, **{n('partial')} partial**.", "",
@@ -124,7 +108,20 @@ def render(data):
             "explaining the call so you can disagree with it.", ""]
     for p in resolved:
         out.append(entry(p))
-    out += ["### Methodology", "",
+    out += ["### Background & inclusion criteria", "",
+            "AI forecasts are everywhere, but they are rarely written down in a form that can be graded. "
+            "This list keeps only claims that someone can later score as a hit or a miss, so it works as a calibration "
+            "scoreboard rather than a collection of quotes. Within each category, entries are listed newest first by "
+            "the date made; resolved items move to [Resolved predictions](#resolved-predictions).", "",
+            "An entry must have:", "",
+            "1. **A named person or lab** speaking publicly, with a public primary source (their own blog, essay, "
+            "paper, official post, or a recorded interview/transcript).",
+            "2. **A concrete resolution condition**: something an outside observer can check.",
+            "3. **A target date or window**, stated by the author or clearly implied by their wording.",
+            "4. **A verbatim quote** and an honest note on whether a confidence level was stated.", "",
+            "Vague claims (\"AGI soon\"), second-hand paraphrases and non-public material are not included. "
+            "Entries are never edited after the fact to look better; resolved items keep the original wording.", "",
+            "### Methodology", "",
             "- **Sources:** primary only. Where a quote comes from a podcast or interview, the link goes to the "
             "recording or its transcript.",
             "- **Dates:** `date made` is when the claim was published; `resolve by` is the author's date, or the end of "
