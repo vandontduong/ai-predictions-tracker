@@ -25,8 +25,11 @@ SECTIONS = [
 CATEGORIES = [("neolab", "Neolab founders"), ("frontier-lab", "Frontier-lab leaders"),
               ("independent-researcher", "Independent researchers")]
 REQUIRED = ["id", "section", "person", "affiliation", "category", "theme", "claim", "quote",
-            "resolution_criteria", "date_made", "resolve_by", "status", "source_title", "source_url"]
+            "resolution_criteria", "date_made", "resolve_by", "status", "source_title", "source_url", "grading_type"]
 STATUSES = ["pending", "hit", "miss", "partial"]
+GRADING = {"objective": "🎯 Objective", "interpretive": "🧭 Interpretive"}
+DASHBOARD = "https://vandontduong.github.io/ai-predictions-tracker/"
+PRIVATE_KEYS = {"internal_ref", "notes_private", "private_notes"}
 BADGE = {"pending": "⏳ Pending", "hit": "✅ Hit", "miss": "❌ Miss", "partial": "🟡 Partial"}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -71,18 +74,33 @@ def validate(preds):
         assert p["category"] in cats, f"{p['id']}: bad category"
         assert p["source_url"].startswith("http"), f"{p['id']}: bad url"
         assert p["resolve_by"] >= p["date_made"], f"{p['id']}: resolve_by before date_made"
+        assert p["grading_type"] in GRADING, f"{p['id']}: grading_type must be objective or interpretive"
+        sp = p.get("stated_probability")
+        if sp is not None:
+            assert isinstance(sp, (int, float)) and not isinstance(sp, bool) and 0 <= sp <= 1, \
+                f"{p['id']}: stated_probability must be a number in [0, 1]"
+        for k in ("market_url", "archive_url", "status_source_url"):
+            if p.get(k):
+                assert p[k].startswith("https://"), f"{p['id']}: bad {k}"
+        if p.get("archive_url"):
+            assert p["archive_url"].startswith("https://web.archive.org/web/"), f"{p['id']}: archive_url must be Wayback"
+        if p.get("market_url"):
+            assert p.get("market_label"), f"{p['id']}: market_url needs a market_label"
+        assert not (PRIVATE_KEYS & set(p)), f"{p['id']}: private field"
         blob = json.dumps(p)
-        assert "/workspace" not in blob and "internal_ref" not in blob, f"{p['id']}: private data"
+        assert "/workspace" not in blob and "/cursor/" not in blob and "internal_ref" not in blob \
+            and not re.search(r"\bP-\d+\b", blob), f"{p['id']}: private data"
         if p["status"] != "pending":
             assert p.get("status_note"), f"{p['id']}: graded entries need a status_note"
 
 
 def table_rows(items):
-    rows = ["| Resolves by | Person (Lab) | Prediction | Theme | Confidence | Status |",
-            "|---|---|---|---|---|---|"]
+    rows = ["| Resolves by | Person (Lab) | Prediction | Theme | Grading | Confidence | Status |",
+            "|---|---|---|---|---|---|---|"]
     for p in items:
         rows.append(f"| {fmt(p['resolve_by'])} | {esc(base_person(p))} ({esc(lab(p))}) | "
-                    f"[{esc(p['claim'])}]({p['source_url']}) | {esc(p['theme'])} | {esc(conf(p))} | "
+                    f"[{esc(p['claim'])}]({p['source_url']}) | {esc(p['theme'])} | {GRADING[p['grading_type']]} | "
+                    f"{esc(conf(p))} | "
                     f"{BADGE[p['status']]} |")
     return rows
 
@@ -90,7 +108,9 @@ def table_rows(items):
 def detail(p):
     meta = (f"**{base_person(p)}**, {p['affiliation']}  \n"
             f"Made {fmt(p['date_made'])} · resolves by {fmt(p['resolve_by'])} · "
-            f"stated confidence: {p.get('stated_confidence', 'none stated')} · {BADGE[p['status']]}")
+            f"stated confidence: {p.get('stated_confidence', 'none stated')} · {BADGE[p['status']]}  \n"
+            f"Grading: **{GRADING[p['grading_type']]}**"
+            + (f" · stated probability: **{p['stated_probability']:.2f}**" if p.get("stated_probability") is not None else ""))
     src = f"[{p['source_title']}]({p['source_url']})"
     if p.get("source_type"):
         src += f" ({p['source_type']})"
@@ -100,6 +120,10 @@ def detail(p):
              f"**Status:** {p['status_note']}", "", f"**Source:** {src}"]
     if p.get("status_source_url"):
         lines.append(f"  \n**Resolution source:** {p['status_source_url']}")
+    if p.get("archive_url"):
+        lines.append(f"  \n**Archived source:** [Wayback Machine snapshot]({p['archive_url']})")
+    if p.get("market_url"):
+        lines.append(f"  \n**Live tracker / market:** [{p['market_label']}]({p['market_url']})")
     lines += ["", "</details>", ""]
     return lines
 
@@ -108,13 +132,34 @@ def count(items):
     return OrderedDict((s, sum(1 for p in items if p["status"] == s)) for s in STATUSES)
 
 
+def calibration(items):
+    """Hit rate over hit/miss items; Brier score over hit/miss items with an explicit stated_probability."""
+    hm = [p for p in items if p["status"] in ("hit", "miss")]
+    hits = sum(1 for p in hm if p["status"] == "hit")
+    prob = [p for p in hm if p.get("stated_probability") is not None]
+    brier = (sum((p["stated_probability"] - (1 if p["status"] == "hit" else 0)) ** 2 for p in prob) / len(prob)
+             if prob else None)
+    return {"hit": hits, "graded": len(hm), "rate": hits / len(hm) if hm else None, "n_prob": len(prob), "brier": brier}
+
+
+def cal_text(k):
+    rate = f"{k['rate']:.0%} ({k['hit']}/{k['graded']})" if k["rate"] is not None else "—"
+    brier = (f"{k['brier']:.3f} (n={k['n_prob']})" if k["brier"] is not None
+             else "n=0 resolved probabilistic claims yet — auto-computes as items resolve")
+    return rate, brier
+
+
 def render(data):
     preds = data["predictions"]
     validate(preds)
     pending = sorted([p for p in preds if p["status"] == "pending"], key=lambda p: (p["resolve_by"], p["id"]))
     resolved = sorted([p for p in preds if p["status"] != "pending"], key=lambda p: p["resolve_by"], reverse=True)
     c = count(preds)
+    gt = {g: sum(1 for p in preds if p["grading_type"] == g) for g in GRADING}
+    rate, brier = cal_text(calibration(preds))
     out = ["# AI Predictions Tracker", "",
+           f"**[📊 Open the interactive dashboard →]({DASHBOARD})** "
+           "Filter by person, lab, theme, status and grading type.", "",
            "A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders and "
            "independent researchers. Every row links to the original blog post, essay, transcript or report where the "
            "claim was made, and is graded after its deadline.", "",
@@ -125,6 +170,13 @@ def render(data):
            "## Scoreboard", "",
            "| Total tracked | ⏳ Pending | ✅ Hit | ❌ Miss | 🟡 Partial |", "|:-:|:-:|:-:|:-:|:-:|",
            f"| **{len(preds)}** | **{c['pending']}** | **{c['hit']}** | **{c['miss']}** | **{c['partial']}** |", "",
+           "| 🎯 Objective | 🧭 Interpretive | With stated probability | Hit rate (hit / (hit + miss)) | Brier score |",
+           "|:-:|:-:|:-:|:-:|:-:|",
+           f"| {gt['objective']} | {gt['interpretive']} | "
+           f"{sum(1 for p in preds if p.get('stated_probability') is not None)} | {rate} | {brier} |", "",
+           "*Objective* entries resolve against a concrete external benchmark, ship date, formal ruling or bet terms; "
+           "*interpretive* entries need a judgment call. Brier score uses only resolved hit/miss items where the author "
+           "stated an explicit probability (lower is better; 0.25 = always saying 50%). Partial grades are excluded.", "",
            "| Who | Total | Pending | Hit | Miss | Partial |", "|---|:-:|:-:|:-:|:-:|:-:|"]
     for key, title in CATEGORIES:
         sub = [p for p in preds if p["category"] == key]
@@ -144,11 +196,16 @@ def render(data):
     ordered = sorted(groups.items(), key=lambda kv: (-len(kv[1]["items"]),
                      -sum(1 for p in kv[1]["items"] if p["status"] != "pending"), kv[0]))
     out += ["", "## Forecaster tally", "",
-            "| Person | Lab | Tracked | Pending | Hit | Miss | Partial |", "|---|---|:-:|:-:|:-:|:-:|:-:|"]
+            "| Person | Lab | Tracked | Pending | Hit | Miss | Partial | Hit rate | Brier |",
+            "|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|"]
     for name, g in ordered:
         k = count(g["items"])
+        cal = calibration(g["items"])
+        r = f"{cal['rate']:.0%}" if cal["rate"] is not None else "—"
+        b = f"{cal['brier']:.3f}" if cal["brier"] is not None else "—"
         out.append(f"| {esc(name)} | {esc(g['lab'])} | {len(g['items'])} | {k['pending']} | {k['hit']} | "
-                   f"{k['miss']} | {k['partial']} |")
+                   f"{k['miss']} | {k['partial']} | {r} | {b} |")
+    out += ["", f"**Calibration & Brier score (all forecasters):** hit rate {rate}; Brier {brier}."]
     out += ["", "## Full details", "",
             "Verbatim quotes, resolution criteria and status notes. Expand any prediction. "
             "Grouped by theme; newest first within each group.", ""]
@@ -168,6 +225,9 @@ def render(data):
             "3. **A target date or window**, stated by the author or clearly implied by their wording.",
             "4. **A verbatim quote** and an honest note on whether a confidence level was stated.", "",
             "Vague claims (\"AGI soon\"), second-hand paraphrases and non-public material are not included. "
+            "Each entry is tagged `objective` or `interpretive`, and `stated_probability` is filled only when the author "
+            "gave an explicit number (a stated median counts as 0.50). Where a verified live tracker or prediction market "
+            "exists it is linked as `market_url`, and sources carry a Wayback Machine `archive_url` when a snapshot exists. "
             "Resolved items keep their original wording. `Resolves by` is the author's date, or the end of the window they "
             "described. Items are reviewed monthly after their deadline; a grade carries a linked source wherever one exists, "
             "and self-reported milestones are flagged as such. Data lives in [`data/predictions.json`](data/predictions.json); "

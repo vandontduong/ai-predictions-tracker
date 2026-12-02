@@ -74,3 +74,26 @@ body:
       label: Stated confidence (optional)
       description: Only if the author gave one.
       placeholder: "~60%"
+  - type: dropdown
+    id: grading_type
+    attributes:
+      label: Grading type
+      description: Objective = resolves against a concrete benchmark, ship date, formal ruling or bet terms. Interpretive = needs a judgment call.
+      options:
+        - objective
+        - interpretive
+        - not sure
+    validations:
+      required: false
+  - type: input
+    id: stated_probability
+    attributes:
+      label: Stated probability (optional, 0-1)
+      description: Only if the author gave an explicit number (e.g. 0.6). Used for Brier scoring.
+      placeholder: "0.6"
+  - type: input
+    id: market_url
+    attributes:
+      label: Related market or tracker (optional)
+      description: A live Metaculus, Manifold, Polymarket, Kalshi, Epoch or METR page that tracks the same outcome.
+      placeholder: https://

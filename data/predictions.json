@@ -21,7 +21,12 @@
       "source_title": "Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)",
       "source_url": "https://www.conglu.co.uk/blog/millennium-prize-laptop/",
       "source_type": "Author's own blog post",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "objective",
+      "stated_probability": 0.6,
+      "market_url": "https://epoch.ai/eci",
+      "market_label": "Epoch Capabilities Index (live)",
+      "archive_url": null
     },
     {
       "id": "AP-002",
@@ -43,7 +48,12 @@
       "source_title": "Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)",
       "source_url": "https://www.conglu.co.uk/blog/millennium-prize-laptop/",
       "source_type": "Author's own blog post",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "objective",
+      "stated_probability": 0.55,
+      "market_url": "https://epoch.ai/eci",
+      "market_label": "Epoch Capabilities Index (live)",
+      "archive_url": null
     },
     {
       "id": "AP-003",
@@ -65,7 +75,12 @@
       "source_title": "Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)",
       "source_url": "https://www.conglu.co.uk/blog/millennium-prize-laptop/",
       "source_type": "Author's own blog post",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": 0.5,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": null
     },
     {
       "id": "AP-004",
@@ -86,7 +101,12 @@
       "source_title": "AI researchers debate how close we are to recursive self-improvement (Dwarkesh Podcast, with Schulman, Millidge, O'Neill)",
       "source_url": "https://www.dwarkesh.com/p/john-beren-charlie",
       "source_type": "Podcast transcript (host's published transcript)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261201163842/https://www.dwarkesh.com/p/john-beren-charlie"
     },
     {
       "id": "AP-005",
@@ -108,7 +128,12 @@
       "source_title": "Reflection AI raises $2B to be America's open frontier AI lab (TechCrunch)",
       "source_url": "https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/",
       "source_type": "Press report of an interview (the target date is TechCrunch's wording, not a direct quote). Reflection's own announcement post (reflection.ai/blog/building-frontier-open-intelligencence) gives no release date, so TechCrunch remains the best available source.",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "objective",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261128001716/https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/"
     },
     {
       "id": "AP-006",
@@ -130,7 +155,12 @@
       "source_title": "Fully autonomous robots are much closer than you think - Sergey Levine (Dwarkesh Podcast)",
       "source_url": "https://www.dwarkesh.com/p/sergey-levine",
       "source_type": "Podcast transcript (host's published transcript)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": 0.5,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20260905202441/https://www.dwarkesh.com/p/sergey-levine"
     },
     {
       "id": "AP-007",
@@ -151,7 +181,12 @@
       "source_title": "Debating Technology (World Economic Forum Annual Meeting 2025, official session transcript; LeCun with Dava Newman and Ina Turpen Fried)",
       "source_url": "https://www.weforum.org/podcasts/agenda-dialogues/episodes/debating-technology/",
       "source_type": "Official WEF session transcript (upgraded from the TechCrunch report, which is the same talk)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261007203856/https://www.weforum.org/podcasts/agenda-dialogues/episodes/debating-technology/"
     },
     {
       "id": "AP-008",
@@ -173,7 +208,12 @@
       "source_title": "Sam Altman on X (OpenAI's own page links this post as the goal's announcement); quote text also confirmed via OpenAI's Sep 2026 post",
       "source_url": "https://x.com/sama/status/1983584366547829073",
       "source_type": "Official X post (page itself not fetched; text confirmed through OpenAI's blog and a repost)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20260302053252/https://x.com/sama/status/1983584366547829073"
     },
     {
       "id": "AP-009",
@@ -195,7 +235,12 @@
       "source_title": "Research acceleration: The view inside OpenAI (OpenAI, Sep 6 2026) - restates the Oct 2025 goal",
       "source_url": "https://openai.com/index/research-acceleration-view-inside-openai/",
       "source_type": "Company blog post",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261201201306/https://openai.com/index/research-acceleration-view-inside-openai/"
     },
     {
       "id": "AP-010",
@@ -217,7 +262,12 @@
       "source_title": "CEO Speaker Series with Dario Amodei of Anthropic (Council on Foreign Relations)",
       "source_url": "https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic",
       "source_type": "Event transcript (CFR)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261011200015/https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic"
     },
     {
       "id": "AP-011",
@@ -238,7 +288,12 @@
       "source_title": "The day after AGI: Amodei and Hassabis at Davos 2026 (WEF Radio Davos transcript, speech-recognition generated)",
       "source_url": "https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/",
       "source_type": "Event transcript (WEF, auto-generated)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": "https://metr.org/time-horizons/",
+      "market_label": "METR task-completion time horizons (tracker; no longer actively updated)",
+      "archive_url": "https://web.archive.org/web/20261010220555/https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/"
     },
     {
       "id": "AP-012",
@@ -260,7 +315,12 @@
       "source_title": "Shane Legg (DeepMind Founder) - 2028 AGI, superhuman alignment, new architectures (Dwarkesh Podcast)",
       "source_url": "https://www.dwarkesh.com/p/shane-legg",
       "source_type": "Podcast transcript (host's published transcript)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": 0.5,
+      "market_url": "https://www.metaculus.com/questions/5121/date-of-artificial-general-intelligence/",
+      "market_label": "Metaculus: date of first general AI system",
+      "archive_url": "https://web.archive.org/web/20261104081831/https://www.dwarkesh.com/p/shane-legg"
     },
     {
       "id": "AP-013",
@@ -283,7 +343,12 @@
       "source_title": "The day after AGI: Amodei and Hassabis at Davos 2026 (WEF Radio Davos transcript)",
       "source_url": "https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/",
       "source_type": "Event transcript (WEF, auto-generated)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": 0.5,
+      "market_url": "https://www.metaculus.com/questions/5121/date-of-artificial-general-intelligence/",
+      "market_label": "Metaculus: date of first general AI system",
+      "archive_url": "https://web.archive.org/web/20261010220555/https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/"
     },
     {
       "id": "AP-014",
@@ -304,7 +369,12 @@
       "source_title": "Situational Awareness: I. From GPT-4 to AGI: Counting the OOMs (June 2024)",
       "source_url": "https://situational-awareness.ai/from-gpt-4-to-agi/",
       "source_type": "Public essay (situational-awareness.ai)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261125181910/https://situational-awareness.ai/from-gpt-4-to-agi/"
     },
     {
       "id": "AP-015",
@@ -325,7 +395,12 @@
       "source_title": "Where will AI be at the end of 2027? A bet (Gary Marcus and Miles Brundage)",
       "source_url": "https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027",
       "source_type": "Bet terms posted by both parties",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "objective",
+      "stated_probability": null,
+      "market_url": "https://manifold.markets/dreev/will-miles-brundage-win-his-bet-wit",
+      "market_label": "Manifold: Will Miles Brundage win his bet with Gary Marcus?",
+      "archive_url": "https://web.archive.org/web/20261123083916/https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027"
     },
     {
       "id": "AP-016",
@@ -347,7 +422,12 @@
       "source_title": "Dario Amodei: \"We are near the end of the exponential\" (Dwarkesh Podcast, host's published transcript)",
       "source_url": "https://www.dwarkesh.com/p/dario-amodei-2",
       "source_type": "Podcast transcript (host's published transcript)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": 0.5,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261121053715/https://www.dwarkesh.com/p/dario-amodei-2"
     },
     {
       "id": "AP-017",
@@ -368,7 +448,12 @@
       "source_title": "AI researchers debate how close we are to recursive self-improvement (Dwarkesh Podcast, with Schulman, Millidge, O'Neill)",
       "source_url": "https://www.dwarkesh.com/p/john-beren-charlie",
       "source_type": "Podcast transcript (host's published transcript)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261201163842/https://www.dwarkesh.com/p/john-beren-charlie"
     },
     {
       "id": "AP-018",
@@ -389,7 +474,12 @@
       "source_title": "Andrej Karpathy: AGI is still a decade away (Dwarkesh Podcast, host's published transcript)",
       "source_url": "https://www.dwarkesh.com/p/andrej-karpathy",
       "source_type": "Podcast transcript (host's published transcript)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261202074437/https://www.dwarkesh.com/p/andrej-karpathy"
     },
     {
       "id": "AP-019",
@@ -411,7 +501,12 @@
       "source_title": "Q2.5 2026 Timelines Update: Uplift and Revenue (AI Futures Project; Lifland, Kokotajlo, Halstead)",
       "source_url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift",
       "source_type": "Author's own blog post",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": 0.6,
+      "market_url": "https://metr.org/time-horizons/",
+      "market_label": "METR task-completion time horizons (tracker; no longer actively updated)",
+      "archive_url": "https://web.archive.org/web/20261125183819/https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
     },
     {
       "id": "AP-020",
@@ -432,7 +527,12 @@
       "source_title": "What will AI look like in 2030? (David Owen, Epoch AI)",
       "source_url": "https://epoch.ai/publications/what-will-ai-look-like-in-2030",
       "source_type": "Research report summary on the author's institute site",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "objective",
+      "stated_probability": null,
+      "market_url": "https://epoch.ai/data/gpu-clusters",
+      "market_label": "Epoch AI: GPU clusters database",
+      "archive_url": "https://web.archive.org/web/20261119191550/https://epoch.ai/publications/what-will-ai-look-like-in-2030"
     },
     {
       "id": "AP-021",
@@ -455,7 +555,12 @@
       "source_title": "Google's Jeff Dean on the Coming Era of Virtual Engineers (Sequoia Training Data, live at AI Ascent 2025)",
       "source_url": "https://sequoiacap.com/podcast/training-data-jeff-dean",
       "source_type": "Official podcast transcript (live Q&A answer)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20260810041546/https://sequoiacap.com/podcast/training-data-jeff-dean"
     },
     {
       "id": "AP-022",
@@ -476,7 +581,12 @@
       "source_title": "Jeff Dean: The 1% Rule for Building in AI (Y Combinator, interview with Diana Hu)",
       "source_url": "https://www.ycrootaccess.com/p/jeff-dean-the-1-rule-for-building",
       "source_type": "Interview on Y Combinator's own site (quote checked against a full transcript)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": null,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20261119192337/https://www.ycrootaccess.com/p/jeff-dean-the-1-rule-for-building"
     },
     {
       "id": "AP-023",
@@ -498,7 +608,12 @@
       "source_title": "TalkRL podcast transcript: Jeff Clune (E41)",
       "source_url": "https://www.talkrl.com/episodes/jeff-clune/transcript",
       "source_type": "Official podcast transcript",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "interpretive",
+      "stated_probability": 0.3,
+      "market_url": null,
+      "market_label": null,
+      "archive_url": "https://web.archive.org/web/20250124060930/https://www.talkrl.com/episodes/jeff-clune/transcript"
     },
     {
       "id": "AP-024",
@@ -520,7 +635,12 @@
       "source_title": "Why Vlad Tenev and Tudor Achim of Harmonic Think AI Is About to Change Math (Sequoia Training Data)",
       "source_url": "https://sequoiacap.com/podcast/training-data-harmonic",
       "source_type": "Official podcast transcript (lightning round)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "objective",
+      "stated_probability": null,
+      "market_url": "https://www.metaculus.com/questions/4923/will-the-next-millennium-prize-problem-be-solved-by-ai/",
+      "market_label": "Metaculus: Will the next Millennium Prize Problem be solved by AI?",
+      "archive_url": "https://web.archive.org/web/20261107133752/https://sequoiacap.com/podcast/training-data-harmonic"
     },
     {
       "id": "AP-025",
@@ -543,7 +663,12 @@
       "source_title": "Vlad Tenev and Tudor Achim on mathematical superintelligence (Summation with Auren Hoffman)",
       "source_url": "https://summation.buzzsprout.com/1783651/episodes/18896375-vlad-tenev-and-tudor-achim-on-mathematical-superintelligence-why-math-is-harder-than-code-for-llms-and-the-end-of-buggy-software",
       "source_type": "Podcast episode (quote taken from a third-party transcript at about 16:00)",
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "grading_type": "objective",
+      "stated_probability": null,
+      "market_url": "https://manifold.markets/DanielMittelman/will-an-ai-solve-a-millennium-probl",
+      "market_label": "Manifold: Will an AI solve a Millennium problem by EOY 2027?",
+      "archive_url": null
     }
   ]
 }

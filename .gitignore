@@ -1,4 +1,5 @@
 *.html
+!index.html
 out*.txt
 __pycache__/
 *.pyc

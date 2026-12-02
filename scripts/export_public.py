@@ -18,13 +18,16 @@ SECTION = {
 FIELDS = ["id", "section", "person", "affiliation", "category", "theme", "claim", "quote",
           "resolution_criteria", "date_made", "date_precision", "resolve_by", "stated_confidence", "confidence_short",
           "status", "status_note", "status_source_url", "source_title", "source_url",
-          "source_type", "last_checked"]
+          "source_type", "last_checked", "grading_type", "stated_probability", "market_url", "market_label",
+          "archive_url"]
+# Optional fields kept in the public file even when null, so the schema is explicit.
+OPTIONAL = {"stated_probability", "market_url", "market_label", "archive_url"}
 
 src = json.load(open(sys.argv[1]))
 out = {"as_of": src["meta"]["as_of"], "predictions": []}
 for p in src["predictions"]:
     q = dict(p, section=SECTION.get(p["id"], "other"))
     q["status_note"] = q["status_note"].replace("Nearest upcoming deadline. Not graded yet. ", "")
-    out["predictions"].append({k: q[k] for k in FIELDS if q.get(k) is not None})
+    out["predictions"].append({k: q.get(k) for k in FIELDS if q.get(k) is not None or k in OPTIONAL})
 json.dump(out, open(sys.argv[2], "w"), indent=2, ensure_ascii=False)
 open(sys.argv[2], "a").write("\n")

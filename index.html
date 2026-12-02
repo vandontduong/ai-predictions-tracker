@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Predictions Tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%232f4b7c%22/%3E%3C/svg%3E">
+<meta name="description" content="A scoreboard of dated, falsifiable AI predictions from neolab founders, frontier-lab leaders and independent researchers, linked to primary sources and graded after their deadlines.">
+<style>
+:root{
+  --bg:#f7f5f0;--paper:#fffdf8;--ink:#1d1c1a;--muted:#6b675f;--faint:#9a958b;--line:#e4dfd4;--soft:#efebe2;
+  --accent:#2f4b7c;--hit:#2e7d4f;--miss:#b03a2e;--partial:#b7791f;--pending:#6b675f;
+  --obj:#2f4b7c;--int:#7a4f9a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#151513;--paper:#1c1c19;--ink:#ece9e1;--muted:#a8a397;--faint:#77736a;--line:#2e2d29;--soft:#252521;
+  --accent:#8fb0e8;--hit:#6cc592;--miss:#ef8478;--partial:#e3b35c;--pending:#a8a397;--obj:#8fb0e8;--int:#c39be0;}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px}
+h1{font:600 34px/1.1 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:640px;margin:0}
+.hlinks{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:8px;text-decoration:none;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--faint)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meta{color:var(--faint);font-size:12.5px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:26px 0}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .lab{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .num{font:600 30px/1.15 var(--serif);margin-top:4px}
+.kpi .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.kpi .sub b{font-weight:600}
+.c-hit{color:var(--hit)}.c-miss{color:var(--miss)}.c-partial{color:var(--partial)}.c-obj{color:var(--obj)}.c-int{color:var(--int)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font:500 14px var(--sans);color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.filters{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.filters label{display:flex;flex-direction:column;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);gap:4px}
+input,select{font:14px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.count{font-size:13px;color:var(--muted);margin:6px 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.linkish{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;padding:0}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--soft)}
+tr.group td{background:var(--soft);font:600 13px var(--serif);letter-spacing:.02em;color:var(--ink);padding:8px 12px}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--soft)}
+tr.row:focus{outline:2px solid var(--accent);outline-offset:-2px}
+tr.row td.claim{font-family:var(--serif);font-size:15.5px;line-height:1.45}
+.who{font-weight:600}.lab2{color:var(--muted);font-size:12.5px}
+.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap;border:1px solid currentColor}
+.s-pending{color:var(--pending)}.s-hit{color:var(--hit)}.s-miss{color:var(--miss)}.s-partial{color:var(--partial)}
+.g-objective{color:var(--obj)}.g-interpretive{color:var(--int)}
+.conf{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.chev{color:var(--faint);transition:transform .15s}
+tr.open .chev{transform:rotate(90deg)}
+tr.detail td{background:var(--bg);padding:0}
+.panel{padding:18px 22px 20px;border-left:3px solid var(--accent)}
+.panel blockquote{margin:0 0 14px;padding:0 0 0 14px;border-left:2px solid var(--line);font:italic 16px/1.55 var(--serif)}
+.panel dl{display:grid;grid-template-columns:170px 1fr;gap:6px 16px;margin:0}
+.panel dt{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.panel dd{margin:0}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.note{color:var(--muted);font-size:13px;margin-top:12px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hidden{display:none}
+.err{background:var(--paper);border:1px solid var(--miss);color:var(--miss);padding:14px;border-radius:10px}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label.search{grid-column:1/-1}}
+@media (max-width:720px){
+  .wrap{padding:24px 14px 48px}h1{font-size:28px}
+  table.preds thead{display:none}
+  table.preds tr.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.preds tr.row td{border:0;padding:0}
+  table.preds tr.row td.claim{grid-column:1/-1;order:-1;margin-bottom:4px}
+  table.preds td.hide-sm{display:none}
+  .panel dl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>AI Predictions Tracker</h1>
+      <p class="lede">A scoreboard of dated, falsifiable AI predictions from neolab founders, frontier-lab leaders and independent researchers. Every entry links to its primary source and is graded after its deadline.</p>
+      <div class="meta" id="asof">Loading…</div>
+    </div>
+    <nav class="hlinks" aria-label="Project links">
+      <a class="btn" href="https://github.com/vandontduong/ai-predictions-tracker">GitHub repo</a>
+      <a class="btn" href="https://github.com/vandontduong/ai-predictions-tracker/blob/main/data/predictions.json">Raw data (JSON)</a>
+      <a class="btn primary" href="https://github.com/vandontduong/ai-predictions-tracker/issues/new?template=submit-prediction.yml">Submit a prediction</a>
+    </nav>
+  </header>
+
+  <div id="error" class="err hidden" role="alert"></div>
+  <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-preds" aria-selected="true" aria-controls="view-preds">Predictions</button>
+    <button class="tab" role="tab" id="tab-tally" aria-selected="false" aria-controls="view-tally">Forecaster tally</button>
+  </div>
+
+  <section id="view-preds" role="tabpanel" aria-labelledby="tab-preds">
+    <div class="filters">
+      <label class="search">Search<input id="q" type="search" placeholder="Person, lab, claim or quote…" autocomplete="off"></label>
+      <label>Status<select id="f-status">
+        <option value="all">All</option><option value="resolved">Resolved</option><option value="pending">Pending</option>
+        <option value="hit">Hit</option><option value="miss">Miss</option><option value="partial">Partial</option></select></label>
+      <label>Group<select id="f-cat">
+        <option value="all">All</option><option value="neolab">Neolab</option><option value="frontier-lab">Frontier lab</option>
+        <option value="independent-researcher">Independent</option></select></label>
+      <label>Theme<select id="f-sec"><option value="all">All</option></select></label>
+      <label>Grading<select id="f-grade">
+        <option value="all">All</option><option value="objective">Objective</option><option value="interpretive">Interpretive</option></select></label>
+      <label>Sort<select id="f-sort">
+        <option value="rb-asc">Resolve-by ↑</option><option value="rb-desc">Resolve-by ↓</option>
+        <option value="dm-desc">Date made (newest)</option><option value="dm-asc">Date made (oldest)</option></select></label>
+    </div>
+    <div class="count"><span id="count"></span><button class="linkish" id="reset" type="button">Reset filters</button></div>
+    <table class="preds">
+      <thead><tr><th style="width:18px"></th><th>Resolves by</th><th>Prediction</th><th>Person · Lab</th><th>Grading</th><th>Confidence</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note">Resolved predictions are listed first, then pending. Click a row for the verbatim quote, resolution criteria, sources, archive snapshot and any live tracker or market.</p>
+  </section>
+
+  <section id="view-tally" role="tabpanel" aria-labelledby="tab-tally" class="hidden">
+    <table>
+      <thead><tr><th>Person</th><th>Lab</th><th>Tracked</th><th>Pending</th><th>Hit</th><th>Miss</th><th>Partial</th><th>Hit rate</th><th>Brier</th></tr></thead>
+      <tbody id="tally"></tbody>
+    </table>
+    <p class="note">Hit rate = hit / (hit + miss). Brier score uses resolved hit/miss items where the author stated an explicit probability (lower is better; 0.25 is what always saying 50% earns). Partial grades are excluded from both.</p>
+  </section>
+
+  <footer>
+    <span>Data: <a href="https://github.com/vandontduong/ai-predictions-tracker/blob/main/data/predictions.json">data/predictions.json</a> · MIT license</span>
+    <span><a href="https://github.com/vandontduong/ai-predictions-tracker#inclusion-criteria--methodology">Inclusion criteria &amp; methodology</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SECTIONS = {
+    density: "Capability density & local research", scaling: "Compute, scaling & benchmarks",
+    research: "Autonomous AI research & coding", agi: "AGI / transformative AI timelines",
+    math: "AI for mathematics", worldmodels: "World models, robotics & new paradigms"
+  };
+  var STATUS = {pending: "Pending", hit: "Hit", miss: "Miss", partial: "Partial"};
+  var GRADE = {objective: "Objective", interpretive: "Interpretive"};
+  var CAT = {"neolab": "Neolab", "frontier-lab": "Frontier lab", "independent-researcher": "Independent"};
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var DATA = [], open = {};
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+    });
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? esc(u) : ""; }
+  function link(u, text) { var s = safeUrl(u); return s ? '<a href="' + s + '" target="_blank" rel="noopener">' + esc(text || u) + "</a>" : ""; }
+  function fmt(d) {
+    if (!d) return "—";
+    var p = String(d).split("-");
+    if (p.length === 1) return p[0];
+    if (p.length === 2) return MONTHS[+p[1] - 1] + " " + p[0];
+    return MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0];
+  }
+  function basePerson(p) { return p.person.replace(/\s*\(.*\)\s*$/, "").trim(); }
+  function lab(p) { return p.affiliation.split(/\s*[\(;]/)[0].trim(); }
+  function conf(p) {
+    if (p.confidence_short) return p.confidence_short;
+    var c = p.stated_confidence || "";
+    return !c || /^none stated/i.test(c) ? "—" : c;
+  }
+  function calibration(items) {
+    var hm = items.filter(function (p) { return p.status === "hit" || p.status === "miss"; });
+    var hits = hm.filter(function (p) { return p.status === "hit"; }).length;
+    var pr = hm.filter(function (p) { return typeof p.stated_probability === "number"; });
+    var brier = pr.length ? pr.reduce(function (s, p) {
+      var o = p.status === "hit" ? 1 : 0; return s + Math.pow(p.stated_probability - o, 2);
+    }, 0) / pr.length : null;
+    return {hits: hits, graded: hm.length, rate: hm.length ? hits / hm.length : null, n: pr.length, brier: brier};
+  }
+  function pct(x) { return Math.round(x * 100) + "%"; }
+
+  function kpis() {
+    var n = function (f) { return DATA.filter(f).length; };
+    var hit = n(function (p) { return p.status === "hit"; }), miss = n(function (p) { return p.status === "miss"; });
+    var partial = n(function (p) { return p.status === "partial"; }), pending = n(function (p) { return p.status === "pending"; });
+    var obj = n(function (p) { return p.grading_type === "objective"; }), intp = n(function (p) { return p.grading_type === "interpretive"; });
+    var withP = n(function (p) { return typeof p.stated_probability === "number"; });
+    var cal = calibration(DATA);
+    var cards = [
+      ["Total tracked", DATA.length, n(function (p) { return p.category === "neolab"; }) + " neolab · " +
+        n(function (p) { return p.category === "frontier-lab"; }) + " frontier · " + n(function (p) { return p.category === "independent-researcher"; }) + " independent"],
+      ["Resolved", hit + miss + partial, '<b class="c-hit">' + hit + " hit</b> · " + '<b class="c-miss">' + miss + " miss</b> · " + '<b class="c-partial">' + partial + " partial</b>"],
+      ["Pending", pending, "next due " + fmt((DATA.filter(function (p) { return p.status === "pending"; })
+        .map(function (p) { return p.resolve_by; }).sort()[0]) || "")],
+      ["Objective vs interpretive", obj + " / " + intp, '<b class="c-obj">' + obj + " objective</b> · " + '<b class="c-int">' + intp + " interpretive</b>"],
+      ["Calibration", cal.rate == null ? "—" : pct(cal.rate),
+        "hit rate (" + cal.hits + "/" + cal.graded + ") · Brier " + (cal.brier == null
+          ? "n/a: 0 resolved probabilistic claims yet (" + withP + " entries carry a stated probability)"
+          : cal.brier.toFixed(3) + " (n=" + cal.n + ")")]
+    ];
+    $("kpis").innerHTML = cards.map(function (c) {
+      return '<div class="kpi"><div class="lab">' + esc(c[0]) + '</div><div class="num">' + esc(c[1]) + '</div><div class="sub">' + c[2] + "</div></div>";
+    }).join("");
+  }
+
+  function matches(p) {
+    var q = $("q").value.trim().toLowerCase(), st = $("f-status").value, cat = $("f-cat").value;
+    var sec = $("f-sec").value, gr = $("f-grade").value;
+    if (st === "resolved" && p.status === "pending") return false;
+    if (st !== "all" && st !== "resolved" && p.status !== st) return false;
+    if (cat !== "all" && p.category !== cat) return false;
+    if (sec !== "all" && p.section !== sec) return false;
+    if (gr !== "all" && p.grading_type !== gr) return false;
+    if (q) {
+      var hay = [p.person, p.affiliation, p.claim, p.quote, p.theme, p.id].join(" ").toLowerCase();
+      if (q.split(/\s+/).some(function (t) { return hay.indexOf(t) === -1; })) return false;
+    }
+    return true;
+  }
+  function sorter() {
+    var s = $("f-sort").value, key = s.indexOf("rb") === 0 ? "resolve_by" : "date_made", dir = /desc$/.test(s) ? -1 : 1;
+    return function (a, b) { return (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : (a.id < b.id ? -1 : 1)) * dir; };
+  }
+
+  function detail(p) {
+    var rows = [
+      ["Person", esc(p.person) + " — " + esc(p.affiliation)],
+      ["Made · resolves by", esc(fmt(p.date_made)) + " · " + esc(fmt(p.resolve_by))],
+      ["Theme", esc(p.theme) + (SECTIONS[p.section] ? ' <span class="lab2">(' + esc(SECTIONS[p.section]) + ")</span>" : "")],
+      ["Grading type", '<span class="pill g-' + esc(p.grading_type) + '">' + esc(GRADE[p.grading_type] || p.grading_type) + "</span>"],
+      ["Stated confidence", esc(p.stated_confidence || "none stated") +
+        (typeof p.stated_probability === "number" ? " · probability used for Brier: <b>" + p.stated_probability.toFixed(2) + "</b>" : "")],
+      ["Resolution criteria", esc(p.resolution_criteria)],
+      ["Status", '<span class="pill s-' + esc(p.status) + '">' + esc(STATUS[p.status]) + "</span> " + esc(p.status_note || "")],
+      ["Primary source", link(p.source_url, p.source_title) + (p.source_type ? ' <span class="lab2">(' + esc(p.source_type) + ")</span>" : "")]
+    ];
+    if (p.status_source_url) rows.push(["Resolution source", link(p.status_source_url)]);
+    if (p.archive_url) rows.push(["Archived source", link(p.archive_url, "Wayback Machine snapshot")]);
+    if (p.market_url) rows.push(["Live tracker / market", link(p.market_url, p.market_label || p.market_url)]);
+    if (p.last_checked) rows.push(["Last checked", esc(fmt(p.last_checked))]);
+    return '<tr class="detail" id="d-' + esc(p.id) + '"><td colspan="7"><div class="panel"><blockquote>“' + esc(p.quote) + '”</blockquote><dl>' +
+      rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl></div></td></tr>";
+  }
+  function row(p) {
+    var isOpen = !!open[p.id];
+    return '<tr class="row' + (isOpen ? " open" : "") + '" tabindex="0" data-id="' + esc(p.id) + '" aria-expanded="' + isOpen + '">' +
+      '<td><span class="chev" aria-hidden="true">›</span></td>' +
+      '<td class="date">' + esc(fmt(p.resolve_by)) + "</td>" +
+      '<td class="claim">' + esc(p.claim) + "</td>" +
+      '<td><div class="who">' + esc(basePerson(p)) + '</div><div class="lab2">' + esc(lab(p)) + (lab(p) === CAT[p.category] ? "" : " · " + esc(CAT[p.category] || "")) + "</div></td>" +
+      '<td><span class="pill g-' + esc(p.grading_type) + '">' + esc(GRADE[p.grading_type] || "") + "</span></td>" +
+      '<td class="conf hide-sm">' + esc(conf(p)) + "</td>" +
+      '<td><span class="pill s-' + esc(p.status) + '">' + esc(STATUS[p.status]) + "</span></td></tr>" +
+      (isOpen ? detail(p) : "");
+  }
+  function renderTable() {
+    var items = DATA.filter(matches), cmp = sorter();
+    var resolved = items.filter(function (p) { return p.status !== "pending"; }).sort(cmp);
+    var pending = items.filter(function (p) { return p.status === "pending"; }).sort(cmp);
+    var html = "";
+    if (resolved.length) html += '<tr class="group"><td colspan="7">Resolved · ' + resolved.length + "</td></tr>" + resolved.map(row).join("");
+    if (pending.length) html += '<tr class="group"><td colspan="7">Pending · ' + pending.length + "</td></tr>" + pending.map(row).join("");
+    $("rows").innerHTML = html || '<tr><td colspan="7" class="empty">No predictions match these filters.</td></tr>';
+    $("count").textContent = "Showing " + items.length + " of " + DATA.length + " predictions";
+  }
+  function renderTally() {
+    var groups = {};
+    DATA.forEach(function (p) {
+      var k = basePerson(p); (groups[k] = groups[k] || {lab: lab(p), items: []}).items.push(p);
+    });
+    var names = Object.keys(groups).sort(function (a, b) {
+      var A = groups[a].items, B = groups[b].items;
+      var ra = A.filter(function (p) { return p.status !== "pending"; }).length, rb = B.filter(function (p) { return p.status !== "pending"; }).length;
+      return (B.length - A.length) || (rb - ra) || (a < b ? -1 : 1);
+    });
+    $("tally").innerHTML = names.map(function (n) {
+      var it = groups[n].items, c = calibration(it);
+      var k = function (s) { return it.filter(function (p) { return p.status === s; }).length; };
+      return "<tr><td class=\"who\">" + esc(n) + "</td><td>" + esc(groups[n].lab) + "</td><td>" + it.length + "</td><td>" + k("pending") +
+        '</td><td class="c-hit">' + k("hit") + '</td><td class="c-miss">' + k("miss") + '</td><td class="c-partial">' + k("partial") +
+        "</td><td>" + (c.rate == null ? "—" : pct(c.rate)) + "</td><td>" + (c.brier == null ? "—" : c.brier.toFixed(3)) + "</td></tr>";
+    }).join("");
+  }
+  function toggle(id) { open[id] = !open[id]; renderTable(); var r = document.querySelector('tr.row[data-id="' + id + '"]'); if (r) r.focus(); }
+
+  function wire() {
+    ["q", "f-status", "f-cat", "f-sec", "f-grade", "f-sort"].forEach(function (id) {
+      $(id).addEventListener(id === "q" ? "input" : "change", renderTable);
+    });
+    $("reset").addEventListener("click", function () {
+      $("q").value = ""; ["f-status", "f-cat", "f-sec", "f-grade"].forEach(function (id) { $(id).value = "all"; });
+      $("f-sort").value = "rb-asc"; renderTable();
+    });
+    $("rows").addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      var r = e.target.closest("tr.row"); if (r) toggle(r.getAttribute("data-id"));
+    });
+    $("rows").addEventListener("keydown", function (e) {
+      var r = e.target.closest && e.target.closest("tr.row");
+      if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(r.getAttribute("data-id")); }
+    });
+    [["tab-preds", "view-preds"], ["tab-tally", "view-tally"]].forEach(function (t, i, all) {
+      $(t[0]).addEventListener("click", function () {
+        all.forEach(function (u) { $(u[0]).setAttribute("aria-selected", u[0] === t[0]); $(u[1]).classList.toggle("hidden", u[0] !== t[0]); });
+      });
+    });
+  }
+
+  fetch("./data/predictions.json", {cache: "no-cache"}).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function (data) {
+    DATA = data.predictions || [];
+    $("asof").textContent = "Last updated " + fmt(data.as_of) + " · " + DATA.length + " predictions";
+    var used = {}; DATA.forEach(function (p) { used[p.section] = 1; });
+    Object.keys(SECTIONS).forEach(function (k) {
+      if (used[k]) { var o = document.createElement("option"); o.value = k; o.textContent = SECTIONS[k]; $("f-sec").appendChild(o); }
+    });
+    kpis(); wire(); renderTable(); renderTally();
+  }).catch(function (e) {
+    $("asof").textContent = "";
+    $("error").textContent = "Could not load data/predictions.json (" + e.message + "). If you opened this file directly, serve the folder over HTTP instead.";
+    $("error").classList.remove("hidden");
+  });
+})();
+</script>
+</body>
+</html>
