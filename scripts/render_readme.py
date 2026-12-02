@@ -38,6 +38,9 @@ GRADING = {"objective": "🎯 Objective", "interpretive": "🧭 Interpretive"}
 DASHBOARD = "https://vandontduong.github.io/ai-predictions-tracker/"
 PRIVATE_KEYS = {"internal_ref", "notes_private", "private_notes"}
 BADGE = {"pending": "⏳ Pending", "hit": "✅ Hit", "miss": "❌ Miss", "partial": "🟡 Partial"}
+# Goals / public targets (claim_type == "goal_or_hope") are tracked for accountability, not graded as forecasts.
+GOAL_BADGE = {"pending": "⏳ Pending", "hit": "✅ Target met", "miss": "❌ Missed target", "partial": "🟡 Partially met"}
+TYPE_LABEL = {"forecast": "Forecast", "goal_or_hope": "Goal / target", "conditional": "Conditional"}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 MIN_RATE_N = 10   # below this many binary-graded items, hit rates are shown as "h / n (too early)"
 MIN_BRIER_N = 10  # numeric Brier is suppressed until this many resolved hit/miss items with p != 0.5
@@ -60,6 +63,15 @@ def fmt(d):
     if len(parts) == 2:
         return f"{MONTHS[int(parts[1]) - 1]} {parts[0]}"
     return f"{MONTHS[int(parts[1]) - 1]} {int(parts[2])}, {parts[0]}"
+
+
+def is_goal(p):
+    return p["claim_type"] == "goal_or_hope"
+
+
+def badge(p):
+    """Status badge: Hit/Miss/Partial for forecasts, Target met/Missed target/Partially met for goals."""
+    return (GOAL_BADGE if is_goal(p) else BADGE)[p["status"]]
 
 
 def esc(t):
@@ -160,15 +172,15 @@ def validate(preds):
 
 
 def table_rows(items, verified=False):
-    head = "| Made | Resolves by | Person (Lab) | Prediction | Theme | Grading | Confidence | Status |"
-    rule = "|---|---|---|---|---|---|---|---|"
+    head = "| Made | Resolves by | Person (Lab) | Prediction | Type | Theme | Grading | Confidence | Status |"
+    rule = "|---|---|---|---|---|---|---|---|---|"
     if verified:
         head, rule = head + " Verification |", rule + "---|"
     rows = [head, rule]
     for p in items:
         r = (f"| {fmt(p['date_made'])} | {fmt(p['resolve_by'])} | {esc(base_person(p))} ({esc(lab(p))}) | "
-             f"[{esc(p['claim'])}]({p['source_url']}) | {esc(p['theme'])} | {GRADING[p['grading_type']]} | "
-             f"{esc(conf(p))} | {BADGE[p['status']]} |")
+             f"[{esc(p['claim'])}]({p['source_url']}) | {TYPE_LABEL[p['claim_type']]} | {esc(p['theme'])} | {GRADING[p['grading_type']]} | "
+             f"{esc(conf(p))} | {badge(p)} |")
         if verified:
             r += f" {VERIFICATION.get(p.get('verification'), '—')} |"
         rows.append(r)
@@ -185,8 +197,9 @@ def detail(p):
                   + (f" · graded {fmt(p['date_graded'])}" if p.get("date_graded") else ""))
     meta = (f"**{base_person(p)}**, {p['affiliation']}{said_as}  \n"
             f"Made {fmt(p['date_made'])} · resolves by {fmt(p['resolve_by'])} · added {fmt(p['date_added'])} · "
-            f"stated confidence: {p.get('stated_confidence') or 'none stated'} · {BADGE[p['status']]}{graded}  \n"
+            f"stated confidence: {p.get('stated_confidence') or 'none stated'} · {badge(p)}{graded}  \n"
             f"Grading: **{GRADING[p['grading_type']]}** · claim type: **{CLAIM_TYPES[p['claim_type']]}**"
+            + (" (scored separately from forecasts)" if is_goal(p) else "")
             + (f" · stated probability: **{p['stated_probability']:.2f}**" if p.get("stated_probability") is not None else ""))
     src = f"[{p['source_title']}]({p['source_url']})"
     if p.get("source_type"):
@@ -246,6 +259,26 @@ def calibration(items):
             "self_reported": sum(p.get("verification") == "self_reported" for p in graded)}
 
 
+def goal_summary(items):
+    """Goals / public targets: met / missed / partially met counts, independent-only vs incl. self-reported.
+
+    No hit rate is computed: these are tracked for accountability and kept out of the forecast hit rate.
+    """
+    goals = [p for p in items if is_goal(p)]
+    res = [p for p in goals if p["status"] != "pending"]
+    ind = [p for p in res if p.get("verification") == "independent"]
+    n = lambda xs, s: sum(1 for p in xs if p["status"] == s)  # noqa: E731
+    return {"total": len(goals), "pending": n(goals, "pending"), "resolved": len(res),
+            "met": n(res, "hit"), "missed": n(res, "miss"), "partial": n(res, "partial"),
+            "resolved_ind": len(ind), "met_ind": n(ind, "hit"), "missed_ind": n(ind, "miss"),
+            "self_reported": sum(1 for p in res if p.get("verification") == "self_reported")}
+
+
+def split_items(items):
+    """(forecasts, goals): forecasts are every claim_type other than goal_or_hope (forecast + conditional)."""
+    return [p for p in items if not is_goal(p)], [p for p in items if is_goal(p)]
+
+
 def rate_text(h, n):
     if not n:
         return "—"
@@ -276,7 +309,10 @@ def render(data):
     resolved = sorted([p for p in preds if p["status"] != "pending"], key=_resolve_key, reverse=True)
     c = count(preds)
     gt = {g: sum(1 for p in preds if p["grading_type"] == g) for g in GRADING}
-    k = calibration(preds)
+    forecasts, goals = split_items(preds)
+    k = calibration(forecasts)
+    gsum = goal_summary(preds)
+    cf, cg = count(forecasts), count(goals)
     rate_ind, rate_all, brier = cal_text(k)
     ct = {t: sum(1 for p in preds if p["claim_type"] == t) for t in CLAIM_TYPES}
     out = ["# AI Predictions Tracker", "",
@@ -291,29 +327,44 @@ def render(data):
            "[Forecaster tally](#forecaster-tally) · [Full details](#full-details) · "
            "[Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)", "",
            "## Scoreboard", "",
-           "| Total tracked | ⏳ Pending | ✅ Hit | ❌ Miss | 🟡 Partial |", "|:-:|:-:|:-:|:-:|:-:|",
-           f"| **{len(preds)}** | **{c['pending']}** | **{c['hit']}** | **{c['miss']}** | **{c['partial']}** |", "",
-           "| 🎯 Objective | 🧭 Interpretive | With stated probability | Hit rate, independent only | "
-           "Hit rate, incl. self-reported | Brier score |",
+           "**Forecasts** (formal predictions, including conditional ones) and **Goals / public targets** (stated company "
+           "goals, roadmap aims and hopes) are scored separately. See the methodology below.", "",
+           "| Total tracked | ⏳ Pending | Resolved forecasts | Resolved goals / targets |", "|:-:|:-:|:-:|:-:|",
+           f"| **{len(preds)}** | **{c['pending']}** | **{k['resolved']}** | **{gsum['resolved']}** |", "",
+           f"### Forecasts ({len(forecasts)} tracked, {cf['pending']} pending)", "",
+           "| ✅ Hit | ❌ Miss | 🟡 Partial | Hit rate, independent only | Hit rate, incl. self-reported | Brier score |",
            "|:-:|:-:|:-:|:-:|:-:|:-:|",
-           f"| {gt['objective']} | {gt['interpretive']} | "
-           f"{sum(1 for p in preds if p.get('stated_probability') is not None)} | {rate_ind} | {rate_all} | {brier} |", "",
-           f"**Resolved:** {k['resolved']} total · {k['prospective']} prospective (added before the outcome was known) · "
-           f"{k['resolved'] - k['prospective']} retrospective (backfilled after the fact) · "
-           f"{k['self_reported']} self-reported outcome{'s' if k['self_reported'] != 1 else ''}. "
-           f"**Claim types:** {ct['forecast']} forecasts · {ct['goal_or_hope']} goals or hopes · {ct['conditional']} conditional.", "",
+           f"| **{cf['hit']}** | **{cf['miss']}** | **{cf['partial']}** | {rate_ind} | {rate_all} | {brier} |", "",
+           f"### Goals / public targets ({gsum['total']} tracked, {gsum['pending']} pending)", "",
+           "| ✅ Target met | ❌ Missed target | 🟡 Partially met | Met / resolved, independent only | "
+           "Met / resolved, incl. self-reported |",
+           "|:-:|:-:|:-:|:-:|:-:|",
+           f"| **{gsum['met']}** | **{gsum['missed']}** | **{gsum['partial']}** | {gsum['met_ind']} / {gsum['resolved_ind']} | "
+           f"{gsum['met']} / {gsum['resolved']} |", "",
+           f"**Resolved:** {k['resolved'] + gsum['resolved']} total ({k['resolved']} forecasts, {gsum['resolved']} goals / targets) · "
+           f"{k['prospective'] + calibration(goals)['prospective']} prospective (added before the outcome was known) · "
+           f"{k['resolved'] + gsum['resolved'] - k['prospective'] - calibration(goals)['prospective']} retrospective "
+           f"(backfilled after the fact) · {k['self_reported'] + gsum['self_reported']} self-reported outcome"
+           f"{'s' if k['self_reported'] + gsum['self_reported'] != 1 else ''} "
+           f"({k['self_reported']} forecast, {gsum['self_reported']} goal / target). "
+           f"**Claim types:** {ct['forecast']} forecasts · {ct['conditional']} conditional · {ct['goal_or_hope']} goals or hopes. "
+           f"**Grading:** {gt['objective']} 🎯 objective · {gt['interpretive']} 🧭 interpretive · "
+           f"{sum(1 for p in preds if p.get('stated_probability') is not None)} with a stated probability.", "",
            "*Objective* entries resolve against a concrete external benchmark, ship date, formal ruling or bet terms; "
-           "*interpretive* entries need a judgment call. Hit rate is hit / (hit + miss); partial grades and calls stated "
-           f"below 50% are left out (those are scored only by Brier). Rates show as *h / n (too early)* until n ≥ {MIN_RATE_N}. "
+           "*interpretive* entries need a judgment call. The forecast hit rate is hit / (hit + miss); partial grades and "
+           f"calls stated below 50% are left out (those are scored only by Brier). Rates show as *h / n (too early)* until n ≥ {MIN_RATE_N}. "
            "The *independent only* rate counts outcomes confirmed by a third party; *incl. self-reported* also counts "
-           "outcomes confirmed only by the forecaster or their own company. Brier score uses resolved hit/miss items with an "
+           "outcomes confirmed only by the forecaster or their own company. Brier score uses resolved forecast hit/miss items with an "
            "explicit stated probability other than 50% (a 50% call scores 0.25 either way; lower is better) and is shown "
-           f"once n ≥ {MIN_BRIER_N}.", "",
-           "| Who | Total | Pending | Hit | Miss | Partial |", "|---|:-:|:-:|:-:|:-:|:-:|"]
+           f"once n ≥ {MIN_BRIER_N}. Goals / targets get no hit rate or Brier score.", "",
+           "| Who | Total | Pending | Forecast hit | Forecast miss | Forecast partial | Target met | Missed target | Partially met |",
+           "|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|"]
     for key, title in CATEGORIES:
         sub = [p for p in preds if p["category"] == key]
-        kk = count(sub)
-        out.append(f"| {title} | {len(sub)} | {kk['pending']} | {kk['hit']} | {kk['miss']} | {kk['partial']} |")
+        fs, gs = split_items(sub)
+        kf, kg = count(fs), count(gs)
+        out.append(f"| {title} | {len(sub)} | {kf['pending'] + kg['pending']} | {kf['hit']} | {kf['miss']} | "
+                   f"{kf['partial']} | {kg['hit']} | {kg['miss']} | {kg['partial']} |")
     out += ["", "## Resolved predictions", "",
             "Most recently due first. *Made* is when the prediction was said or published; *Resolves by* is the grading "
             "deadline; *Verification* says whether a third party confirmed the outcome. Grades are judgment calls; the note "
@@ -330,18 +381,22 @@ def render(data):
     ordered = sorted(groups.items(), key=lambda kv: (-len(kv[1]["items"]),
                      -sum(1 for p in kv[1]["items"] if p["status"] != "pending"), kv[0]))
     out += ["", "## Forecaster tally", "",
-            "Hit rate here includes self-reported outcomes and uses the same exclusions as the scoreboard.", "",
-            "| Person | Lab | Tracked | Pending | Hit | Miss | Partial | Hit rate | Brier |",
-            "|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|"]
+            "Forecast hit / miss / partial and the forecast hit rate are kept apart from goal / target outcomes "
+            "(*Target met*, *Missed target*, *Partially met*), so a missed roadmap target never counts against a person's "
+            "forecast record. The forecast hit rate includes self-reported outcomes and uses the same exclusions as the scoreboard.", "",
+            "| Person | Lab | Tracked | Pending | Forecast hit | Forecast miss | Forecast partial | Forecast hit rate | "
+            "Target met | Missed target | Partially met | Brier (forecasts) |",
+            "|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|"]
     for name, g in ordered:
-        kk = count(g["items"])
-        cal = calibration(g["items"])
+        fs, gs = split_items(g["items"])
+        kf, kg = count(fs), count(gs)
+        cal = calibration(fs)
         r = f"{cal['hit']}/{cal['graded']}" if cal["graded"] else "—"
         b = f"{cal['brier']:.3f}" if cal["brier_shown"] else "—"
-        out.append(f"| {esc(name)} | {esc(g['lab'])} | {len(g['items'])} | {kk['pending']} | {kk['hit']} | "
-                   f"{kk['miss']} | {kk['partial']} | {r} | {b} |")
-    out += ["", f"**Calibration (all forecasters):** hit rate {rate_ind} independent only, {rate_all} incl. self-reported; "
-            f"Brier {brier}."]
+        out.append(f"| {esc(name)} | {esc(g['lab'])} | {len(g['items'])} | {kf['pending'] + kg['pending']} | {kf['hit']} | "
+                   f"{kf['miss']} | {kf['partial']} | {r} | {kg['hit']} | {kg['miss']} | {kg['partial']} | {b} |")
+    out += ["", f"**Calibration (forecasts only, all forecasters):** hit rate {rate_ind} independent only, {rate_all} "
+            f"incl. self-reported; Brier {brier}. Goals / targets: {gsum['met']} met, {gsum['missed']} missed, {gsum['partial']} partially met."]
     out += ["", "## Full details", "",
             "Verbatim quotes, resolution criteria and status notes. Expand any prediction. "
             "Grouped by theme; newest first within each group.", ""]
@@ -372,6 +427,12 @@ def render(data):
             "public benchmark or record), `self_reported` (only the forecaster or their own company) or `disputed`. "
             "A self-reported outcome is not downgraded to partial; it is counted in the *incl. self-reported* hit rate and "
             "left out of the *independent only* rate.", "",
+            "**Forecasts vs. goals / public targets.** Formal forecasts (`forecast`, and `conditional` claims that hold "
+            "only under a stated condition) are graded **Hit**, **Miss** or **Partial** and feed the hit rate and Brier score. "
+            "Goals, roadmap aims and hedged or second-hand paraphrases of a company's release target (`goal_or_hope`) are "
+            "tracked for accountability but not graded on the same curve: a resolved goal is labelled **Target met**, "
+            "**Missed target** or **Partially met**, and is counted separately in the scoreboard and forecaster tally. "
+            "The underlying `status` values (`hit`, `miss`, `partial`, `pending`) are unchanged.", "",
             "**Other fields.** `claim_type` separates real forecasts (`forecast`) from stated company goals or hopes "
             "(`goal_or_hope`, e.g. \"we have set internal goals\", \"hopefully\") and claims that hold only under a stated "
             "condition (`conditional`). `affiliation_at_prediction` records who the speaker represented when they said it, "

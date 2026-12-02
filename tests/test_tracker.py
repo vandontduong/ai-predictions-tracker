@@ -122,6 +122,73 @@ class TestStats(unittest.TestCase):
         self.assertEqual(rr.fmt("2026-03-07"), "Mar 7, 2026")
 
 
+class TestForecastGoalSplit(unittest.TestCase):
+    def goal(self, status, verification="independent", pid="AP-960"):
+        p = graded(status, verification, pid=pid)
+        p["claim_type"] = "goal_or_hope"
+        return p
+
+    def forecast(self, status, verification="independent", pid="AP-970"):
+        p = graded(status, verification, pid=pid)
+        p["claim_type"] = "forecast"
+        return p
+
+    def test_badges(self):
+        self.assertEqual(rr.badge(self.goal("hit")), "✅ Target met")
+        self.assertEqual(rr.badge(self.goal("miss")), "❌ Missed target")
+        self.assertEqual(rr.badge(self.goal("partial")), "🟡 Partially met")
+        self.assertEqual(rr.badge(self.goal("pending")), "⏳ Pending")
+        self.assertEqual(rr.badge(self.forecast("hit")), "✅ Hit")
+        self.assertEqual(rr.badge(self.forecast("miss")), "❌ Miss")
+        self.assertEqual(rr.badge(self.forecast("partial")), "🟡 Partial")
+        c = self.forecast("miss")
+        c["claim_type"] = "conditional"
+        self.assertEqual(rr.badge(c), "❌ Miss")
+
+    def test_split_items_and_goal_summary(self):
+        items = [self.forecast("hit", "self_reported", "AP-971"), self.forecast("miss", pid="AP-972"),
+                 self.goal("hit", pid="AP-961"), self.goal("hit", "self_reported", "AP-962"),
+                 self.goal("miss", pid="AP-963"), self.goal("pending", None, "AP-964")]
+        items[-1].update(status="pending", verification=None)
+        fs, gs = rr.split_items(items)
+        self.assertEqual((len(fs), len(gs)), (2, 4))
+        g = rr.goal_summary(items)
+        self.assertEqual((g["met"], g["missed"], g["partial"], g["pending"]), (2, 1, 0, 1))
+        self.assertEqual((g["met_ind"], g["resolved_ind"], g["self_reported"]), (1, 2, 1))
+        # a missed goal never enters the forecast hit rate
+        k = rr.calibration(fs)
+        self.assertEqual((k["hit"], k["graded"]), (1, 2))
+
+    def test_live_counts(self):
+        preds = DATA["predictions"]
+        fs, gs = rr.split_items(preds)
+        self.assertEqual(len(fs) + len(gs), len(preds))
+        self.assertTrue(all(p["claim_type"] != "goal_or_hope" for p in fs))
+        self.assertTrue(all(p["claim_type"] == "goal_or_hope" for p in gs))
+        k, g = rr.calibration(fs), rr.goal_summary(preds)
+        self.assertEqual(k["resolved"], sum(1 for p in fs if p["status"] != "pending"))
+        self.assertEqual(g["resolved"], sum(1 for p in gs if p["status"] != "pending"))
+
+    def test_readme_renders_split(self):
+        text = rr.render(DATA)
+        for needle in ("### Forecasts (", "### Goals / public targets (", "Target met", "Missed target",
+                       "Forecast hit rate", "Forecasts vs. goals / public targets"):
+            self.assertIn(needle, text)
+        resolved = text.split("## Resolved predictions")[1].split("## Pending predictions")[0]
+        for line in resolved.splitlines():
+            if "| Goal / target |" in line:
+                self.assertNotRegex(line, r"✅ Hit|❌ Miss \||🟡 Partial")
+                self.assertRegex(line, r"Target met|Missed target|Partially met")
+            elif "| Forecast |" in line or "| Conditional |" in line:
+                self.assertNotRegex(line, r"Target met|Missed target|Partially met")
+
+    def test_dashboard_labels_goals(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for needle in ("Target met", "Missed target", "Partially met", 'id="f-type"', "Resolved goals / public targets",
+                       "Resolved forecasts", "Calibration (forecasts only)"):
+            self.assertIn(needle, html)
+
+
 class TestRender(unittest.TestCase):
     def test_readme_is_fresh(self):
         self.assertEqual(rr.render(DATA), (ROOT / "README.md").read_text(encoding="utf-8"))

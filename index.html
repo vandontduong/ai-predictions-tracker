@@ -41,7 +41,7 @@ h1{font:600 34px/1.1 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
 .btn:hover{border-color:var(--faint)}
 .btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .meta{color:var(--faint);font-size:12.5px;margin-top:10px}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:26px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
 .kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .kpi .lab{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .kpi .num{font:600 30px/1.15 var(--serif);margin-top:4px}
@@ -51,7 +51,7 @@ h1{font:600 34px/1.1 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font:500 14px var(--sans);color:var(--muted);cursor:pointer}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-.filters{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.filters{display:grid;grid-template-columns:2fr repeat(6,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .filters label{display:flex;flex-direction:column;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);gap:4px}
 input,select{font:14px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
@@ -86,6 +86,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .err{background:var(--paper);border:1px solid var(--miss);color:var(--miss);padding:14px;border-radius:10px}
 .pid{font:600 11.5px var(--mono);color:var(--muted);margin-right:6px;white-space:nowrap}
 .badge{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+.badge.goal{border-color:var(--int);color:var(--int)}
+.badge.cond{border-color:var(--obj);color:var(--obj)}
 .badge.due{border-color:var(--partial);color:var(--partial)}
 .badge.overdue{border-color:var(--miss);color:var(--miss)}
 .panel .ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
@@ -94,6 +96,9 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .copy:hover{border-color:var(--faint)}
 .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
 .scroll-x table{min-width:640px}
+.scroll-x table.tally{min-width:980px}
+th.grp{text-align:center;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+td.sep{border-left:1px solid var(--line)}
 a.kpi:hover{border-color:var(--faint)}
 .kpi .num small.early{font:500 13px var(--sans);color:var(--muted);margin-left:4px}
 .tl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 6px}
@@ -148,11 +153,14 @@ tr.flash td{animation:flash 1.6s ease-out}
       <label class="search">Search<input id="q" type="search" placeholder="Person, lab, claim or quote…" autocomplete="off"></label>
       <label>Status<select id="f-status">
         <option value="all">All</option><option value="resolved">Resolved</option><option value="pending">Pending</option>
-        <option value="hit">Hit</option><option value="miss">Miss</option><option value="partial">Partial</option></select></label>
+        <option value="hit">Hit / target met</option><option value="miss">Miss / missed target</option><option value="partial">Partial / partially met</option></select></label>
       <label>Group<select id="f-cat">
         <option value="all">All</option><option value="neolab">Neolab</option><option value="frontier-lab">Frontier lab</option>
         <option value="industry">Industry</option><option value="independent-researcher">Independent</option></select></label>
       <label>Theme<select id="f-sec"><option value="all">All</option></select></label>
+      <label>Type<select id="f-type">
+        <option value="all">All types</option><option value="forecasts">All forecasts</option><option value="forecast">Forecast</option>
+        <option value="conditional">Conditional</option><option value="goal_or_hope">Goal / target</option></select></label>
       <label>Grading<select id="f-grade">
         <option value="all">All</option><option value="objective">Objective</option><option value="interpretive">Interpretive</option></select></label>
       <label>Sort<select id="f-sort">
@@ -164,13 +172,13 @@ tr.flash td{animation:flash 1.6s ease-out}
       <thead><tr><th style="width:18px"></th><th>Made</th><th>Resolves by</th><th>Prediction</th><th>Person · Lab</th><th>Grading</th><th>Confidence</th><th>Status</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <p class="note"><b>Made</b> is when the prediction was said or published; <b>Resolves by</b> is the grading deadline. Resolved predictions are listed first, then pending. Click a row for the verbatim quote, resolution criteria, verification, sources, archive snapshot and any live tracker or market. Every prediction has a shareable link such as <a href="#AP-021">#AP-021</a>.</p>
+    <p class="note"><b>Made</b> is when the prediction was said or published; <b>Resolves by</b> is the grading deadline. Resolved predictions are listed first, then pending. Formal forecasts are graded Hit / Miss / Partial; goals and public targets are labelled Target met / Missed target / Partially met and scored separately (see <a href="https://github.com/vandontduong/ai-predictions-tracker#inclusion-criteria--methodology">methodology</a>). Click a row for the verbatim quote, resolution criteria, verification, sources, archive snapshot and any live tracker or market. Every prediction has a shareable link such as <a href="#AP-021">#AP-021</a>.</p>
   </section>
 
   <section id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline" class="hidden">
     <div class="tl-legend" aria-hidden="true">
-      <span><i style="background:var(--pending);opacity:.55"></i>Pending</span><span><i style="background:var(--hit)"></i>Hit</span>
-      <span><i style="background:var(--miss)"></i>Miss</span><span><i style="background:var(--partial)"></i>Partial</span>
+      <span><i style="background:var(--pending);opacity:.55"></i>Pending</span><span><i style="background:var(--hit)"></i>Hit / target met</span>
+      <span><i style="background:var(--miss)"></i>Miss / missed target</span><span><i style="background:var(--partial)"></i>Partial / partially met</span>
       <span><i style="background:var(--accent);width:2px;height:12px"></i>Today</span>
     </div>
     <div class="tl-wrap"><svg id="timeline" role="img" aria-labelledby="tl-title"><title id="tl-title">Timeline of predictions from date made to resolve-by date</title></svg></div>
@@ -178,11 +186,14 @@ tr.flash td{animation:flash 1.6s ease-out}
   </section>
 
   <section id="view-tally" role="tabpanel" aria-labelledby="tab-tally" class="hidden">
-    <div class="scroll-x"><table>
-      <thead><tr><th>Person</th><th>Lab</th><th>Tracked</th><th>Pending</th><th>Hit</th><th>Miss</th><th>Partial</th><th>Hit rate</th><th>Brier</th></tr></thead>
+    <div class="scroll-x"><table class="tally">
+      <thead>
+        <tr><th colspan="4"></th><th class="grp" colspan="4">Forecasts</th><th class="grp" colspan="3">Goals / public targets</th><th></th></tr>
+        <tr><th>Person</th><th>Lab</th><th>Tracked</th><th>Pending</th><th>Hit</th><th>Miss</th><th>Partial</th><th>Hit rate</th><th>Target met</th><th>Missed target</th><th>Partially met</th><th>Brier</th></tr>
+      </thead>
       <tbody id="tally"></tbody>
     </table></div>
-    <p class="note">Hit rate = hit / (hit + miss), including self-reported outcomes; partial grades and calls stated below 50% are left out. Brier score uses resolved hit/miss items with an explicit probability other than 50% and is shown once at least 10 exist (lower is better).</p>
+    <p class="note"><b>Forecasts</b> (formal and conditional predictions) and <b>goals / public targets</b> (stated goals, roadmap aims and hopes) are tallied separately, so a missed roadmap target never counts against a person's forecast hit rate. Hit rate = hit / (hit + miss) over forecasts, including self-reported outcomes; partial grades and calls stated below 50% are left out. Goals get no hit rate. Brier score uses resolved forecast hit/miss items with an explicit probability other than 50% and is shown once at least 10 exist (lower is better).</p>
   </section>
 
   <footer>
@@ -200,13 +211,21 @@ tr.flash td{animation:flash 1.6s ease-out}
     math: "AI for mathematics", worldmodels: "World models, robotics & new paradigms"
   };
   var STATUS = {pending: "Pending", hit: "Hit", miss: "Miss", partial: "Partial"};
+  // Goals / public targets (claim_type goal_or_hope) are tracked for accountability, not graded as forecasts.
+  var GOAL_STATUS = {pending: "Pending", hit: "Target met", miss: "Missed target", partial: "Partially met"};
+  function isGoal(p) { return p.claim_type === "goal_or_hope"; }
+  function statusLabel(p) { return (isGoal(p) ? GOAL_STATUS : STATUS)[p.status] || p.status; }
+  function typeBadge(p) {
+    return isGoal(p) ? ' <span class="badge goal" title="Goal or public target: scored separately from forecasts">Goal / target</span>'
+      : p.claim_type === "conditional" ? ' <span class="badge cond" title="Holds only if a stated condition is met">Conditional</span>' : "";
+  }
   var GRADE = {objective: "Objective", interpretive: "Interpretive"};
   var CAT = {"neolab": "Neolab", "frontier-lab": "Frontier lab", "industry": "Industry", "independent-researcher": "Independent"};
   var VERIF = {independent: "Independently verified", self_reported: "Self-reported", disputed: "Disputed"};
-  var CTYPE = {forecast: "Forecast", goal_or_hope: "Goal or hope", conditional: "Conditional"};
+  var CTYPE = {forecast: "Forecast", goal_or_hope: "Goal / target", conditional: "Conditional"};
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var MIN_RATE_N = 10, MIN_BRIER_N = 10, DUE_DAYS = 90, DAY = 864e5;
-  var FILTERS = {q: "q", status: "f-status", cat: "f-cat", sec: "f-sec", grade: "f-grade", sort: "f-sort"};
+  var FILTERS = {q: "q", status: "f-status", type: "f-type", cat: "f-cat", sec: "f-sec", grade: "f-grade", sort: "f-sort"};
   var TABS = [["tab-preds", "view-preds", "predictions"], ["tab-timeline", "view-timeline", "timeline"], ["tab-tally", "view-tally", "tally"]];
   var DATA = [], open = {}, AS_OF = "", TODAY_RATIO = 0;
   var TODAY = (function () { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); })();
@@ -266,37 +285,56 @@ tr.flash td{animation:flash 1.6s ease-out}
     return "";
   }
 
+  function goalSummary(items) {
+    var res = items.filter(function (p) { return isGoal(p) && p.status !== "pending"; });
+    var ind = res.filter(function (p) { return p.verification === "independent"; });
+    var c = function (xs, s) { return xs.filter(function (p) { return p.status === s; }).length; };
+    return {resolved: res.length, met: c(res, "hit"), missed: c(res, "miss"), partial: c(res, "partial"),
+      resolvedInd: ind.length, metInd: c(ind, "hit"), missedInd: c(ind, "miss"),
+      selfReported: res.filter(function (p) { return p.verification === "self_reported"; }).length};
+  }
+
   function kpis() {
     var n = function (f) { return DATA.filter(f).length; };
-    var hit = n(function (p) { return p.status === "hit"; }), miss = n(function (p) { return p.status === "miss"; });
-    var partial = n(function (p) { return p.status === "partial"; }), pending = n(function (p) { return p.status === "pending"; });
+    var forecasts = DATA.filter(function (p) { return !isGoal(p); }), goals = DATA.filter(isGoal);
+    var pending = n(function (p) { return p.status === "pending"; });
     var obj = n(function (p) { return p.grading_type === "objective"; }), intp = n(function (p) { return p.grading_type === "interpretive"; });
     var withP = n(function (p) { return typeof p.stated_probability === "number"; });
     var due = n(function (p) { return p.status === "pending" && daysLeft(p) >= 0 && daysLeft(p) <= DUE_DAYS; });
-    var c = calibration(DATA);
+    var cnt = function (xs, s) { return xs.filter(function (p) { return p.status === s; }).length; };
+    var c = calibration(forecasts), g = goalSummary(DATA);
+    var fh = cnt(forecasts, "hit"), fm = cnt(forecasts, "miss"), fp = cnt(forecasts, "partial");
+    var gh = cnt(goals, "hit"), gm = cnt(goals, "miss"), gp = cnt(goals, "partial");
+    var fRes = fh + fm + fp, gRes = gh + gm + gp;
     var cards = [
-      ["Total tracked", DATA.length, n(function (p) { return p.category === "neolab"; }) + " neolab · " +
+      ["Total tracked", DATA.length, forecasts.length + " forecasts · " + goals.length + " goals / targets<br>" +
+        n(function (p) { return p.category === "neolab"; }) + " neolab · " +
         n(function (p) { return p.category === "frontier-lab"; }) + " frontier · " + n(function (p) { return p.category === "industry"; }) + " industry · " +
-        n(function (p) { return p.category === "independent-researcher"; }) + " independent", "", "all"],
-      ["Resolved", hit + miss + partial, '<b class="c-hit">' + hit + " hit</b> · " + '<b class="c-miss">' + miss + " miss</b> · " +
-        '<b class="c-partial">' + partial + " partial</b><br>" + c.prospective + " prospective · " + (c.resolved - c.prospective) + " retrospective", "", "resolved"],
+        n(function (p) { return p.category === "independent-researcher"; }) + " independent", "", "all", ""],
+      ["Resolved forecasts", fRes, '<b class="c-hit">' + fh + " hit</b> · " + '<b class="c-miss">' + fm + " miss</b> · " +
+        '<b class="c-partial">' + fp + " partial</b><br>" + c.selfReported + " self-reported · " + (fRes - c.selfReported) + " independent", "", "resolved", "forecasts"],
+      ["Resolved goals / public targets", gRes, '<b class="c-hit">' + gh + " target met</b> · " + '<b class="c-miss">' + gm + " missed</b> · " +
+        '<b class="c-partial">' + gp + " partial</b><br>" + g.selfReported + " self-reported · " + (gRes - g.selfReported) + " independent", "", "resolved", "goal_or_hope"],
       ["Pending", pending, "next due " + fmt((DATA.filter(function (p) { return p.status === "pending"; })
-        .map(function (p) { return p.resolve_by; }).sort()[0]) || "") + " · " + due + " due within " + DUE_DAYS + " days", "", "pending"],
-      ["Objective vs interpretive", obj + " / " + intp, '<b class="c-obj">' + obj + " objective</b> · " + '<b class="c-int">' + intp + " interpretive</b>", "", ""],
-      ["Calibration", esc(rateText(c.hitsInd, c.gradedInd)).replace(" (too early)", ' <small class="early">(too early)</small>'),
+        .map(function (p) { return p.resolve_by; }).sort()[0]) || "") + " · " + due + " due within " + DUE_DAYS + " days", "", "pending", ""],
+      ["Objective vs interpretive", obj + " / " + intp, '<b class="c-obj">' + obj + " objective</b> · " + '<b class="c-int">' + intp + " interpretive</b>", "", "", ""],
+      ["Calibration (forecasts only)", esc(rateText(c.hitsInd, c.gradedInd)).replace(" (too early)", ' <small class="early">(too early)</small>'),
         "hit rate, independently verified · " + esc(rateText(c.hits, c.graded)) + " incl. " + c.selfReported + " self-reported · Brier " +
-        esc(brierText(c)) + " · " + withP + " with a stated probability", "cal", ""]
+        esc(brierText(c)) + " · " + withP + " with a stated probability<br>Goals / targets: " + g.metInd + " of " + g.resolvedInd +
+        " met, independent only · " + g.met + " of " + g.resolved + " incl. self-reported (no hit rate)", "cal", "", ""]
     ];
     $("kpis").innerHTML = cards.map(function (k) {
       var inner = '<div class="lab">' + esc(k[0]) + '</div><div class="num">' + (k[3] === "cal" ? k[1] : esc(k[1])) + '</div><div class="sub">' + k[2] + "</div>";
-      return k[4] ? '<a class="kpi ' + k[3] + '" href="?status=' + k[4] + '" data-status="' + k[4] + '" style="color:inherit;text-decoration:none">' + inner + "</a>"
+      return k[4] ? '<a class="kpi ' + k[3] + '" href="?status=' + k[4] + (k[5] ? "&type=" + k[5] : "") + '" data-status="' + k[4] + '" data-type="' + (k[5] || "all") + '" style="color:inherit;text-decoration:none">' + inner + "</a>"
         : '<div class="kpi ' + k[3] + '">' + inner + "</div>";
     }).join("");
   }
 
   function matches(p) {
     var q = $("q").value.trim().toLowerCase(), st = $("f-status").value, cat = $("f-cat").value;
-    var sec = $("f-sec").value, gr = $("f-grade").value;
+    var sec = $("f-sec").value, gr = $("f-grade").value, ty = $("f-type").value;
+    if (ty === "forecasts" && isGoal(p)) return false;
+    if (ty !== "all" && ty !== "forecasts" && p.claim_type !== ty) return false;
     if (st === "resolved" && p.status === "pending") return false;
     if (st !== "all" && st !== "resolved" && p.status !== st) return false;
     if (cat !== "all" && p.category !== cat) return false;
@@ -322,12 +360,12 @@ tr.flash td{animation:flash 1.6s ease-out}
       ["Made", esc(fmt(p.date_made))],
       ["Resolves by", esc(fmt(p.resolve_by)) + countdown(p)],
       ["Theme", esc(p.theme) + (SECTIONS[p.section] ? ' <span class="lab2">(' + esc(SECTIONS[p.section]) + ")</span>" : "")],
-      ["Claim type", esc(CTYPE[p.claim_type] || p.claim_type || "—")],
+      ["Claim type", esc(CTYPE[p.claim_type] || p.claim_type || "—") + (isGoal(p) ? ' <span class="lab2">(scored separately from forecasts)</span>' : "")],
       ["Grading type", '<span class="pill g-' + esc(p.grading_type) + '">' + esc(GRADE[p.grading_type] || p.grading_type) + "</span>"],
       ["Stated confidence", esc(p.stated_confidence || "none stated") +
         (typeof p.stated_probability === "number" ? " · stated probability: <b>" + p.stated_probability.toFixed(2) + "</b>" : "")],
       ["Resolution criteria", esc(p.resolution_criteria)],
-      ["Status", '<span class="pill s-' + esc(p.status) + '">' + esc(STATUS[p.status]) + "</span> " + esc(p.status_note || "")]
+      ["Status", '<span class="pill s-' + esc(p.status) + '">' + esc(statusLabel(p)) + "</span> " + esc(p.status_note || "")]
     ];
     if (p.status !== "pending") rows.push(["Verification", esc(VERIF[p.verification] || "—") + (p.date_graded ? ' <span class="lab2">· graded ' + esc(fmt(p.date_graded)) + "</span>" : "")]);
     rows.push(["Primary source", link(p.source_url, p.source_title) + (p.source_type ? ' <span class="lab2">(' + esc(p.source_type) + ")</span>" : "")]);
@@ -346,11 +384,11 @@ tr.flash td{animation:flash 1.6s ease-out}
       '<td class="hide-sm"><span class="chev" aria-hidden="true">›</span></td>' +
       '<td class="date hide-sm"><span class="lab2">' + esc(fmt(p.date_made)) + "</span></td>" +
       '<td class="date">' + esc(fmt(p.resolve_by)) + countdown(p) + "</td>" +
-      '<td class="claim"><span class="pid">' + esc(p.id) + "</span>" + esc(p.claim) + "</td>" +
+      '<td class="claim"><span class="pid">' + esc(p.id) + "</span>" + esc(p.claim) + typeBadge(p) + "</td>" +
       '<td><div class="who">' + esc(basePerson(p)) + '</div><div class="lab2">' + esc(lab(p)) + (lab(p) === CAT[p.category] ? "" : " · " + esc(CAT[p.category] || "")) + "</div></td>" +
       '<td><span class="pill g-' + esc(p.grading_type) + '">' + esc(GRADE[p.grading_type] || "") + "</span></td>" +
       '<td class="conf hide-sm">' + esc(conf(p)) + "</td>" +
-      '<td><span class="pill s-' + esc(p.status) + '">' + esc(STATUS[p.status]) + "</span>" +
+      '<td><span class="pill s-' + esc(p.status) + '">' + esc(statusLabel(p)) + "</span>" +
       (p.verification === "self_reported" ? ' <span class="lab2">self-reported</span>' : "") + "</td></tr>" +
       (isOpen ? detail(p) : "");
   }
@@ -375,11 +413,12 @@ tr.flash td{animation:flash 1.6s ease-out}
       return (B.length - A.length) || (rb - ra) || (a < b ? -1 : 1);
     });
     $("tally").innerHTML = names.map(function (n) {
-      var it = groups[n].items, c = calibration(it);
-      var k = function (s) { return it.filter(function (p) { return p.status === s; }).length; };
-      return "<tr><td class=\"who\">" + esc(n) + "</td><td>" + esc(groups[n].lab) + "</td><td>" + it.length + "</td><td>" + k("pending") +
-        '</td><td class="c-hit">' + k("hit") + '</td><td class="c-miss">' + k("miss") + '</td><td class="c-partial">' + k("partial") +
-        "</td><td>" + (c.graded ? c.hits + "/" + c.graded : "—") + "</td><td>" + (c.brierShown ? c.brier.toFixed(3) : "—") + "</td></tr>";
+      var it = groups[n].items, fs = it.filter(function (p) { return !isGoal(p); }), gs = it.filter(isGoal), c = calibration(fs);
+      var k = function (xs, s) { return xs.filter(function (p) { return p.status === s; }).length; };
+      return "<tr><td class=\"who\">" + esc(n) + "</td><td>" + esc(groups[n].lab) + "</td><td>" + it.length + "</td><td>" + (k(fs, "pending") + k(gs, "pending")) +
+        '</td><td class="c-hit sep">' + k(fs, "hit") + '</td><td class="c-miss">' + k(fs, "miss") + '</td><td class="c-partial">' + k(fs, "partial") +
+        "</td><td>" + (c.graded ? c.hits + "/" + c.graded : "—") + '</td><td class="c-hit sep">' + k(gs, "hit") + '</td><td class="c-miss">' + k(gs, "miss") +
+        '</td><td class="c-partial">' + k(gs, "partial") + '</td><td class="sep">' + (c.brierShown ? c.brier.toFixed(3) : "—") + "</td></tr>";
     }).join("");
   }
 
@@ -401,7 +440,7 @@ tr.flash td{animation:flash 1.6s ease-out}
       g.forEach(function (p) {
         var a = x(ms(p.date_made)), b = Math.max(x(ms(p.resolve_by)), a + 3), d = daysLeft(p);
         var label = p.id + " · " + basePerson(p);
-        var tip = p.id + " — " + basePerson(p) + ": " + p.claim + " (made " + fmt(p.date_made) + ", resolves " + fmt(p.resolve_by) + ", " + STATUS[p.status] +
+        var tip = p.id + " — " + basePerson(p) + ": " + p.claim + " (made " + fmt(p.date_made) + ", resolves " + fmt(p.resolve_by) + ", " + statusLabel(p) +
           (p.status === "pending" && d >= 0 ? ", " + d + " days left" : "") + ")";
         parts.push('<a class="bar" href="#' + esc(p.id) + '" data-id="' + esc(p.id) + '" tabindex="0" aria-label="' + esc(tip) + '"><title>' + esc(tip) + "</title>" +
           '<text x="' + (L - 8) + '" y="' + (y + 11) + '" font-size="11" text-anchor="end" fill="var(--muted)">' + esc(label.length > 30 ? label.slice(0, 29) + "…" : label) + "</text>" +
@@ -470,7 +509,7 @@ tr.flash td{animation:flash 1.6s ease-out}
     var m = /^#(AP-\d{3})$/i.exec(location.hash || ""), id = m && m[1].toUpperCase();
     var p = id && DATA.filter(function (x) { return x.id === id; })[0];
     if (!p) return;
-    if (!matches(p)) { $("q").value = ""; ["f-status", "f-cat", "f-sec", "f-grade"].forEach(function (k) { $(k).value = "all"; }); }
+    if (!matches(p)) { $("q").value = ""; ["f-status", "f-type", "f-cat", "f-sec", "f-grade"].forEach(function (k) { $(k).value = "all"; }); }
     showTab("predictions", false);
     open[id] = true; renderTable();
     var r = document.getElementById(id);
@@ -490,11 +529,11 @@ tr.flash td{animation:flash 1.6s ease-out}
   }
 
   function wire() {
-    ["q", "f-status", "f-cat", "f-sec", "f-grade", "f-sort"].forEach(function (id) {
+    ["q", "f-status", "f-type", "f-cat", "f-sec", "f-grade", "f-sort"].forEach(function (id) {
       $(id).addEventListener(id === "q" ? "input" : "change", function () { renderTable(); syncUrl(); });
     });
     $("reset").addEventListener("click", function () {
-      $("q").value = ""; ["f-status", "f-cat", "f-sec", "f-grade"].forEach(function (id) { $(id).value = "all"; });
+      $("q").value = ""; ["f-status", "f-type", "f-cat", "f-sec", "f-grade"].forEach(function (id) { $(id).value = "all"; });
       $("f-sort").value = "rb-asc"; open = {}; renderTable(); syncUrl();
     });
     $("rows").addEventListener("click", function (e) {
@@ -509,7 +548,7 @@ tr.flash td{animation:flash 1.6s ease-out}
     });
     $("kpis").addEventListener("click", function (e) {
       var a = e.target.closest("a.kpi"); if (!a) return;
-      e.preventDefault(); $("f-status").value = a.getAttribute("data-status"); showTab("predictions", false); renderTable(); syncUrl();
+      e.preventDefault(); $("f-status").value = a.getAttribute("data-status"); $("f-type").value = a.getAttribute("data-type") || "all"; showTab("predictions", false); renderTable(); syncUrl();
       $("view-preds").scrollIntoView({block: "start"});
     });
     TABS.forEach(function (t, i) {
