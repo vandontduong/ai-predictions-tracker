@@ -5,8 +5,10 @@ Usage: python3 scripts/export_public.py SOURCE.json data/predictions.json
 
 Keeps only the public schema (see schema/predictions.schema.json) and drops internal-only
 fields. Every source record must carry its own `section`; there is no ID-based fallback.
+IDs listed in data/excluded.json are skipped so archived entries are not re-added.
 """
 import json
+import pathlib
 import sys
 
 SECTIONS = {"density", "scaling", "research", "agi", "math", "worldmodels"}
@@ -20,15 +22,31 @@ OPTIONAL = {"stated_probability", "market_url", "market_label", "archive_url", "
 STALE_PREFIX = "Nearest upcoming deadline. Not graded yet. "
 
 
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+EXCLUDED_PATH = ROOT / "data" / "excluded.json"
+
+
+def load_excluded_ids(path=EXCLUDED_PATH):
+    """IDs archived in data/excluded.json; export skips these so they are not re-added."""
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {item["id"] for item in data.get("excluded", []) if isinstance(item, dict) and item.get("id")}
+
+
 class ExportError(ValueError):
     pass
 
 
-def export(src):
+def export(src, excluded_ids=None):
     errors = []
+    excluded = set(excluded_ids or ())
     out = {"as_of": src["meta"]["as_of"], "predictions": []}
     for p in src["predictions"]:
         pid = p.get("id", "?")
+        if pid in excluded:
+            continue
         if p.get("section") not in SECTIONS:
             errors.append(f"{pid}: section {p.get('section')!r} is missing or not one of {sorted(SECTIONS)}")
             continue
@@ -47,14 +65,20 @@ def main(argv):
         sys.exit(__doc__)
     with open(argv[1], encoding="utf-8") as f:
         src = json.load(f)
+    excluded = load_excluded_ids()
     try:
-        out = export(src)
+        out = export(src, excluded_ids=excluded)
     except ExportError as e:
         sys.exit(f"export failed:\n{e}")
+    src_ids = [p.get("id") for p in src.get("predictions", [])]
+    skipped = [i for i in src_ids if i in excluded]
     with open(argv[2], "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print(f"Wrote {len(out['predictions'])} predictions to {argv[2]}")
+    msg = f"Wrote {len(out['predictions'])} predictions to {argv[2]}"
+    if skipped:
+        msg += f" (skipped excluded: {', '.join(skipped)})"
+    print(msg)
 
 
 if __name__ == "__main__":

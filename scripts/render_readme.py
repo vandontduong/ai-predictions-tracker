@@ -320,8 +320,8 @@ def render(data):
            "Filter by person, lab, theme, status and grading type, see a timeline, and link straight to any prediction "
            f"(for example [`#AP-021`]({DASHBOARD}#AP-021)).", "",
            "A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders, industry "
-           "leaders and independent researchers. Every row links to the original blog post, essay, transcript or report where the "
-           "claim was made, and is graded after its deadline.", "",
+           "leaders and independent researchers. Every row links to a primary source (a blog post, essay, transcript, "
+           "video, earnings call or X post) with a direct quote for both the claim and the timeframe, and is graded after its deadline.", "",
            f"*Last updated {fmt(data['as_of'])}.* "
            "[Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · "
            "[Forecaster tally](#forecaster-tally) · [Full details](#full-details) · "
@@ -412,11 +412,13 @@ def render(data):
             "AI forecasts are everywhere but rarely written in a form that can be graded. This list keeps only claims that "
             "someone can later score as a hit or a miss. An entry must have:", "",
             "1. **A named person or lab** speaking publicly, with a public primary source (their own blog, essay, paper, "
-            "official post, or a recorded interview or transcript). Where only a press report exists, the entry says so.",
+            "official post, recorded interview or transcript, video, earnings call, or X post).",
             "2. **A concrete resolution condition** that an outside observer can check.",
             "3. **A target date or window**, stated by the author or clearly implied by their wording.",
-            "4. **A verbatim quote** and an honest note on whether a confidence level was stated.", "",
-            "Vague claims (\"AGI soon\"), second-hand paraphrases and non-public material are not included. "
+            "4. **A direct primary quote** for both the claim and the timeframe (from a transcript, video, essay, blog, "
+            "earnings call, or X post), and an honest note on whether a confidence level was stated. Unquoted press "
+            "paraphrases are not enough, even when a fragment of the claim is quoted.", "",
+            "Vague claims (\"AGI soon\"), unquoted press paraphrases, second-hand restatements and non-public material are not included. "
             "Each entry is tagged `objective` or `interpretive`, and `stated_probability` is filled only when the author "
             "gave an explicit number (a stated median counts as 0.50). Where a verified live tracker or prediction market "
             "exists it is linked as `market_url`, and sources carry a Wayback Machine `archive_url` when a snapshot exists. "
@@ -440,16 +442,21 @@ def render(data):
             "when it was graded, so a resolved entry counts as *prospective* only if it was logged before its outcome was "
             "known. Every entry joined on or before Dec 2, 2026, so all current grades are retrospective.", "",
             "Data lives in [`data/predictions.json`](data/predictions.json) and follows "
-            "[`schema/predictions.schema.json`](schema/predictions.schema.json); this README is generated from it by "
-            "[`scripts/render_readme.py`](scripts/render_readme.py).", "",
+            "[`schema/predictions.schema.json`](schema/predictions.schema.json). Entries archived because they lacked a "
+            "direct primary quote for the claim or the timeframe are listed in [`data/excluded.json`](data/excluded.json) "
+            "and are not re-added unless a direct primary quote surfaces. This README is generated from the live data by "
+            "[`scripts/render_readme.py`](scripts/render_readme.py). New or edited entries must also pass "
+            "[`scripts/validate_predictions.py`](scripts/validate_predictions.py).", "",
             "## How to contribute", "",
             "Open a [prediction submission issue](../../issues/new?template=submit-prediction.yml), or send a pull request "
             "that appends an object to `data/predictions.json` (copy an existing entry for the schema) and then runs:", "",
-            "```bash", "python3 scripts/render_readme.py          # regenerate README.md",
+            "```bash", "python3 scripts/validate_predictions.py  # schema, quotes, URLs, dates, excluded IDs",
+            "python3 scripts/render_readme.py          # regenerate README.md",
             "python3 scripts/render_readme.py --check  # validate schema and README freshness",
             "python3 -m unittest discover -s tests     # unit tests", "```", "",
-            "CI runs the check and the tests on every pull request, and a weekly job checks links, Wayback snapshots and "
-            "overdue pending items. To propose a grade, open an issue with the evidence link.", "",
+            "CI runs the validator, the README check and the tests on every pull request and on every push to `main`, "
+            "and a weekly job checks links, Wayback snapshots and overdue pending items. To propose a grade, open an issue "
+            "with the evidence link.", "",
             "## License", "", "[MIT](LICENSE)", ""]
     return "\n".join(out)
 

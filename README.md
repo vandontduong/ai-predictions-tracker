@@ -2,9 +2,9 @@
 
 **[📊 Open the interactive dashboard →](https://vandontduong.github.io/ai-predictions-tracker/)** Filter by person, lab, theme, status and grading type, see a timeline, and link straight to any prediction (for example [`#AP-021`](https://vandontduong.github.io/ai-predictions-tracker/#AP-021)).
 
-A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders, industry leaders and independent researchers. Every row links to the original blog post, essay, transcript or report where the claim was made, and is graded after its deadline.
+A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders, industry leaders and independent researchers. Every row links to a primary source (a blog post, essay, transcript, video, earnings call or X post) with a direct quote for both the claim and the timeframe, and is graded after its deadline.
 
-*Last updated Dec 2, 2026.* [Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
+*Last updated Dec 3, 2026.* [Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
 
 ## Scoreboard
 
@@ -12,28 +12,28 @@ A scoreboard of **dated, falsifiable AI predictions** from neolab founders, fron
 
 | Total tracked | ⏳ Pending | Resolved forecasts | Resolved goals / targets |
 |:-:|:-:|:-:|:-:|
-| **42** | **34** | **5** | **3** |
+| **40** | **33** | **5** | **2** |
 
-### Forecasts (36 tracked, 31 pending)
+### Forecasts (35 tracked, 30 pending)
 
 | ✅ Hit | ❌ Miss | 🟡 Partial | Hit rate, independent only | Hit rate, incl. self-reported | Brier score |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **1** | **4** | **0** | 0 / 4 (too early) | 1 / 5 (too early) | n=0 (shown at n≥10 non-0.5) |
 
-### Goals / public targets (6 tracked, 3 pending)
+### Goals / public targets (5 tracked, 3 pending)
 
 | ✅ Target met | ❌ Missed target | 🟡 Partially met | Met / resolved, independent only | Met / resolved, incl. self-reported |
 |:-:|:-:|:-:|:-:|:-:|
-| **2** | **1** | **0** | 1 / 2 | 2 / 3 |
+| **2** | **0** | **0** | 1 / 1 | 2 / 2 |
 
-**Resolved:** 8 total (5 forecasts, 3 goals / targets) · 0 prospective (added before the outcome was known) · 8 retrospective (backfilled after the fact) · 2 self-reported outcomes (1 forecast, 1 goal / target). **Claim types:** 34 forecasts · 2 conditional · 6 goals or hopes. **Grading:** 7 🎯 objective · 35 🧭 interpretive · 9 with a stated probability.
+**Resolved:** 7 total (5 forecasts, 2 goals / targets) · 0 prospective (added before the outcome was known) · 7 retrospective (backfilled after the fact) · 2 self-reported outcomes (1 forecast, 1 goal / target). **Claim types:** 33 forecasts · 2 conditional · 5 goals or hopes. **Grading:** 6 🎯 objective · 34 🧭 interpretive · 9 with a stated probability.
 
 *Objective* entries resolve against a concrete external benchmark, ship date, formal ruling or bet terms; *interpretive* entries need a judgment call. The forecast hit rate is hit / (hit + miss); partial grades and calls stated below 50% are left out (those are scored only by Brier). Rates show as *h / n (too early)* until n ≥ 10. The *independent only* rate counts outcomes confirmed by a third party; *incl. self-reported* also counts outcomes confirmed only by the forecaster or their own company. Brier score uses resolved forecast hit/miss items with an explicit stated probability other than 50% (a 50% call scores 0.25 either way; lower is better) and is shown once n ≥ 10. Goals / targets get no hit rate or Brier score.
 
 | Who | Total | Pending | Forecast hit | Forecast miss | Forecast partial | Target met | Missed target | Partially met |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Neolab founders | 14 | 12 | 1 | 0 | 0 | 0 | 1 | 0 |
-| Frontier-lab leaders | 12 | 8 | 0 | 3 | 0 | 1 | 0 | 0 |
+| Neolab founders | 13 | 12 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Frontier-lab leaders | 11 | 7 | 0 | 3 | 0 | 1 | 0 | 0 |
 | Industry leaders | 9 | 8 | 0 | 0 | 0 | 1 | 0 | 0 |
 | Independent researchers | 7 | 6 | 0 | 1 | 0 | 0 | 0 | 0 |
 
@@ -46,7 +46,6 @@ Most recently due first. *Made* is when the prediction was said or published; *R
 | Nov 2025 | Dec 31, 2027 | Sundar Pichai (Google and Alphabet) | [Hopefully, in 2027, Google will have a TPU (its AI chip) somewhere in space.](https://www.youtube.com/watch?v=iFqDyWFuw1c) | Goal / target | Compute & infrastructure | 🎯 Objective | hopefully | ✅ Target met | independently verified |
 | Oct 28, 2025 | Sep 30, 2026 | Sam Altman (OpenAI) | [OpenAI's internal goal: an automated AI research intern, running on hundreds of thousands of GPUs, by September 2026 (Altman: 'we may totally fail at this goal').](https://x.com/sama/status/1983584366547829073) | Goal / target | Automated AI research | 🧭 Interpretive | — | ✅ Target met | self-reported |
 | May 2025 | Jun 30, 2026 | Jeff Dean (Discovery Loop) | [An AI system operating 24/7 at the level of a junior engineer is probably possible 'in the next year-ish' (said May 2025; the tracker reads that as a mid-2026 deadline).](https://sequoiacap.com/podcast/training-data-jeff-dean) | Forecast | Software-engineering automation | 🧭 Interpretive | probably | ✅ Hit | self-reported |
-| Oct 9, 2025 | Mar 31, 2026 | Misha Laskin (Reflection AI) | [Reflection releases its first frontier open-weight language model in early 2026 (aimed at the Oct 2025 $2B raise).](https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/) | Goal / target | Open & small models | 🎯 Objective | — | ❌ Missed target | independently verified |
 | Jan 10, 2025 | Dec 31, 2025 | Mark Zuckerberg (Meta) | [Probably in 2025, Meta and the other companies working on this will have an AI that can effectively be a mid-level software engineer that writes code.](https://epublications.marquette.edu/cgi/viewcontent.cgi?article=3057&context=zuckerberg_files_transcripts) | Forecast | Software-engineering automation | 🧭 Interpretive | probably | ❌ Miss | independently verified |
 | Apr 8, 2024 | Dec 31, 2025 | Elon Musk (xAI) | [AI smarter than any single human will exist around the end of 2025.](https://www.youtube.com/watch?v=_rQBZ3vKRA0) | Forecast | AGI timeline | 🧭 Interpretive | guess | ❌ Miss | independently verified |
 | Mar 10, 2025 | Sep 10, 2025 | Dario Amodei (Anthropic) | [AI will be writing 90% of code within three to six months of March 2025, and may be writing essentially all code within twelve months.](https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic) | Forecast | Software-engineering automation | 🧭 Interpretive | — | ❌ Miss | independently verified |
@@ -72,7 +71,6 @@ Sorted by resolve-by date, nearest first. *Made* is when it was said; *Resolves 
 | Dec 12, 2024 | Dec 31, 2027 | Hock Tan (Broadcom) | [In Broadcom's fiscal 2027, the serviceable market for AI XPUs and networking at its three hyperscale customers will be $60-90 billion, as each deploys a million-XPU cluster.](https://www.fool.com/earnings/call-transcripts/2024/12/12/broadcom-avgo-q4-2024-earnings-call-transcript/) | Forecast | Compute & infrastructure | 🧭 Interpretive | expect | ⏳ Pending |
 | Oct 28, 2025 | Mar 31, 2028 | Sam Altman (OpenAI) | [OpenAI's internal goal: a true automated AI researcher by March 2028 (Altman: 'we may totally fail at this goal').](https://x.com/sama/status/1983584366547829073) | Goal / target | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
 | Sep 11, 2026 | Sep 11, 2028 | John Schulman (Thinking Machines Lab) | [Asked when AI researchers get roughly a 10x productivity uplift (the host's framing), Schulman said about two years from Sep 2026.](https://www.dwarkesh.com/p/john-beren-charlie) | Forecast | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
-| Dec 2, 2025 | Dec 2, 2028 | Jared Kaplan (Anthropic) | [Within two to three years of December 2025 (by about December 2028), AI systems will be capable of doing most white-collar work.](https://www.theguardian.com/technology/ng-interactive/2025/dec/02/jared-kaplan-artificial-intelligence-train-itself) | Forecast | Automation of work | 🧭 Interpretive | — | ⏳ Pending |
 | Oct 26, 2023 | Dec 31, 2028 | Shane Legg (Google DeepMind) | [50% chance of AGI by 2028. AGI is defined as meeting human performance across the full breadth of cognitive tasks.](https://www.dwarkesh.com/p/shane-legg) | Forecast | AGI timeline | 🧭 Interpretive | 50% | ⏳ Pending |
 | Sep 24, 2024 | Dec 31, 2028 | Vlad Tenev (Harmonic) | [A Millennium Prize problem is solved by a human and AI together by 2028 (fully AI by about 2029; Navier–Stokes possibly in 2026, Riemann hypothesis in 2029).](https://sequoiacap.com/podcast/training-data-harmonic) | Forecast | AI for mathematics | 🧭 Interpretive | — | ⏳ Pending |
 | Mar 24, 2026 | Dec 31, 2028 | Tudor Achim (Harmonic) | [The first Millennium Prize problem will be solved with AI by 2028, possibly in 2027.](https://summation.buzzsprout.com/1783651/episodes/18896375-vlad-tenev-and-tudor-achim-on-mathematical-superintelligence-why-math-is-harder-than-code-for-llms-and-the-end-of-buggy-software) | Forecast | AI for mathematics | 🧭 Interpretive | definitely | ⏳ Pending |
@@ -108,7 +106,6 @@ Forecast hit / miss / partial and the forecast hit rate are kept apart from goal
 | Sam Altman | OpenAI | 2 | 1 | 0 | 0 | 0 | — | 1 | 0 | 0 | — |
 | John Schulman | Thinking Machines Lab | 2 | 2 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Geoffrey Hinton | University of Toronto | 1 | 0 | 0 | 1 | 0 | 0/1 | 0 | 0 | 0 | — |
-| Misha Laskin | Reflection AI | 1 | 0 | 0 | 0 | 0 | — | 0 | 1 | 0 | — |
 | Sundar Pichai | Google and Alphabet | 1 | 0 | 0 | 0 | 0 | — | 1 | 0 | 0 | — |
 | Andrej Karpathy | Eureka Labs | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Brendan Halstead | AI Futures Project | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
@@ -119,7 +116,6 @@ Forecast hit / miss / partial and the forecast hit rate are kept apart from goal
 | Francois Chollet | Ndea and ARC Prize Foundation | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Gary Marcus | Independent | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Hock Tan | Broadcom | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
-| Jared Kaplan | Anthropic | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Jeff Clune | Recursive | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Leopold Aschenbrenner | Independent | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Lisa Su | AMD | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
@@ -131,7 +127,7 @@ Forecast hit / miss / partial and the forecast hit rate are kept apart from goal
 | Vlad Tenev | Harmonic | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Yann LeCun | AMI Labs | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 
-**Calibration (forecasts only, all forecasters):** hit rate 0 / 4 (too early) independent only, 1 / 5 (too early) incl. self-reported; Brier n=0 (shown at n≥10 non-0.5). Goals / targets: 2 met, 1 missed, 0 partially met.
+**Calibration (forecasts only, all forecasters):** hit rate 0 / 4 (too early) independent only, 1 / 5 (too early) incl. self-reported; Brier n=0 (shown at n≥10 non-0.5). Goals / targets: 2 met, 0 missed, 0 partially met.
 
 ## Full details
 
@@ -193,27 +189,6 @@ Grading: **🎯 Objective** · claim type: **Forecast** · stated probability: *
 **Source:** [Millennium Prize-Scale AI Research on a Laptop (Cong Lu, Nov 2026)](https://www.conglu.co.uk/blog/millennium-prize-laptop/) (Author's own blog post)
   
 **Live tracker / market:** [Epoch Capabilities Index (live)](https://epoch.ai/eci)
-
-</details>
-
-<details>
-<summary><b>AP-005</b> · Misha Laskin: Reflection releases its first frontier open-weight language model in early 2026 (aimed at the Oct 2025 $2B raise).</summary>
-
-**Misha Laskin**, Reflection AI (co-founder and CEO)  
-Made Oct 9, 2025 · resolves by Mar 31, 2026 · added Dec 2, 2026 · stated confidence: none stated (stated target) · ❌ Missed target · verification: **independently verified** · graded Dec 2, 2026  
-Grading: **🎯 Objective** · claim type: **Goal or hope** (scored separately from forecasts)
-
-> (TechCrunch's wording, from its interview with Laskin) the first of which the company is aiming to release early next year.
-
-**Resolution criteria:** HIT if the first Reflection frontier model (weights) is publicly released by 2026-03-31 (the reading of 'early next year'). Still a MISS under a generous 2026-06-30 cutoff.
-
-**Status:** Beam was previewed on 2026-10-05 and its weights were released on 2026-10-16 under Apache 2.0, about 6.5 months after the target. Reflection says its next model is already in training.
-
-**Source:** [Reflection AI raises $2B to be America's open frontier AI lab (TechCrunch)](https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/) (Press report of an interview (the target date is TechCrunch's wording, not a direct quote). Reflection's own announcement post (reflection.ai/blog/building-frontier-open-intelligencence) gives no release date, so TechCrunch remains the best available source.)
-  
-**Resolution source:** https://reflection.ai/blog/beam-is-available
-  
-**Archived source:** [Wayback Machine snapshot](https://web.archive.org/web/20261128001716/https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek/)
 
 </details>
 
@@ -708,23 +683,6 @@ Grading: **🧭 Interpretive** · claim type: **Forecast** · stated probability
 </details>
 
 <details>
-<summary><b>AP-033</b> · Jared Kaplan: Within two to three years of December 2025 (by about December 2028), AI systems will be capable of doing most white-collar work.</summary>
-
-**Jared Kaplan**, Anthropic (co-founder and chief scientist)  
-Made Dec 2, 2025 · resolves by Dec 2, 2028 · added Dec 2, 2026 · stated confidence: none stated · ⏳ Pending  
-Grading: **🧭 Interpretive** · claim type: **Forecast**
-
-> AI systems will be capable of doing "most white-collar work" in two to three years.
-
-**Resolution criteria:** HIT if, by 2028-12-02, public evidence (task evaluations across occupations, such as broad professional-work benchmarks, or documented deployment) shows AI systems able to do the majority of white-collar job tasks at a professional standard. This is about capability, not adoption or job losses. 'Most white-collar work' is loose, so grading is interpretive.
-
-**Status:** Not yet resolved. Only the phrase 'most white-collar work' is a direct quote; the 'two to three years' window is the Guardian's paraphrase of what he said in the interview. In the same interview he said humanity would likely have to decide between 2027 and 2030 whether to let AI train its own successors (not tracked: it is a decision point, not a testable outcome).
-
-**Source:** ['The biggest decision yet': Jared Kaplan on allowing AI to train itself (The Guardian, interview by Robert Booth, Dec 2 2025)](https://www.theguardian.com/technology/ng-interactive/2025/dec/02/jared-kaplan-artificial-intelligence-train-itself) (Press interview (The Guardian); no full transcript published, so the timeframe is the paper's paraphrase around a quoted phrase)
-
-</details>
-
-<details>
 <summary><b>AP-015</b> · Gary Marcus: By the end of 2027, AI systems will not be able to perform 8 of 10 listed AGI-flavored tasks. Marcus stakes $2,000 against Brundage's $20,000.</summary>
 
 **Gary Marcus**, Independent (author and cognitive scientist); counterparty is an independent AI policy researcher  
@@ -995,12 +953,12 @@ Grading: **🧭 Interpretive** · claim type: **Forecast**
 
 AI forecasts are everywhere but rarely written in a form that can be graded. This list keeps only claims that someone can later score as a hit or a miss. An entry must have:
 
-1. **A named person or lab** speaking publicly, with a public primary source (their own blog, essay, paper, official post, or a recorded interview or transcript). Where only a press report exists, the entry says so.
+1. **A named person or lab** speaking publicly, with a public primary source (their own blog, essay, paper, official post, recorded interview or transcript, video, earnings call, or X post).
 2. **A concrete resolution condition** that an outside observer can check.
 3. **A target date or window**, stated by the author or clearly implied by their wording.
-4. **A verbatim quote** and an honest note on whether a confidence level was stated.
+4. **A direct primary quote** for both the claim and the timeframe (from a transcript, video, essay, blog, earnings call, or X post), and an honest note on whether a confidence level was stated. Unquoted press paraphrases are not enough, even when a fragment of the claim is quoted.
 
-Vague claims ("AGI soon"), second-hand paraphrases and non-public material are not included. Each entry is tagged `objective` or `interpretive`, and `stated_probability` is filled only when the author gave an explicit number (a stated median counts as 0.50). Where a verified live tracker or prediction market exists it is linked as `market_url`, and sources carry a Wayback Machine `archive_url` when a snapshot exists. Resolved items keep their original wording. `Resolves by` is the author's date, or the end of the window they described. Items are reviewed monthly after their deadline, and a grade carries a linked source wherever one exists.
+Vague claims ("AGI soon"), unquoted press paraphrases, second-hand restatements and non-public material are not included. Each entry is tagged `objective` or `interpretive`, and `stated_probability` is filled only when the author gave an explicit number (a stated median counts as 0.50). Where a verified live tracker or prediction market exists it is linked as `market_url`, and sources carry a Wayback Machine `archive_url` when a snapshot exists. Resolved items keep their original wording. `Resolves by` is the author's date, or the end of the window they described. Items are reviewed monthly after their deadline, and a grade carries a linked source wherever one exists.
 
 **Outcome vs. verification.** `status` records what happened (`hit`, `miss`, or `partial` when a multi-part claim was only partly met). `verification` records who confirmed it: `independent` (a third party, public benchmark or record), `self_reported` (only the forecaster or their own company) or `disputed`. A self-reported outcome is not downgraded to partial; it is counted in the *incl. self-reported* hit rate and left out of the *independent only* rate.
 
@@ -1008,19 +966,20 @@ Vague claims ("AGI soon"), second-hand paraphrases and non-public material are n
 
 **Other fields.** `claim_type` separates real forecasts (`forecast`) from stated company goals or hopes (`goal_or_hope`, e.g. "we have set internal goals", "hopefully") and claims that hold only under a stated condition (`conditional`). `affiliation_at_prediction` records who the speaker represented when they said it, while `affiliation` is their current role. `date_added` is when the entry joined the tracker and `date_graded` when it was graded, so a resolved entry counts as *prospective* only if it was logged before its outcome was known. Every entry joined on or before Dec 2, 2026, so all current grades are retrospective.
 
-Data lives in [`data/predictions.json`](data/predictions.json) and follows [`schema/predictions.schema.json`](schema/predictions.schema.json); this README is generated from it by [`scripts/render_readme.py`](scripts/render_readme.py).
+Data lives in [`data/predictions.json`](data/predictions.json) and follows [`schema/predictions.schema.json`](schema/predictions.schema.json). Entries archived because they lacked a direct primary quote for the claim or the timeframe are listed in [`data/excluded.json`](data/excluded.json) and are not re-added unless a direct primary quote surfaces. This README is generated from the live data by [`scripts/render_readme.py`](scripts/render_readme.py). New or edited entries must also pass [`scripts/validate_predictions.py`](scripts/validate_predictions.py).
 
 ## How to contribute
 
 Open a [prediction submission issue](../../issues/new?template=submit-prediction.yml), or send a pull request that appends an object to `data/predictions.json` (copy an existing entry for the schema) and then runs:
 
 ```bash
+python3 scripts/validate_predictions.py  # schema, quotes, URLs, dates, excluded IDs
 python3 scripts/render_readme.py          # regenerate README.md
 python3 scripts/render_readme.py --check  # validate schema and README freshness
 python3 -m unittest discover -s tests     # unit tests
 ```
 
-CI runs the check and the tests on every pull request, and a weekly job checks links, Wayback snapshots and overdue pending items. To propose a grade, open an issue with the evidence link.
+CI runs the validator, the README check and the tests on every pull request and on every push to `main`, and a weekly job checks links, Wayback snapshots and overdue pending items. To propose a grade, open an issue with the evidence link.
 
 ## License
 

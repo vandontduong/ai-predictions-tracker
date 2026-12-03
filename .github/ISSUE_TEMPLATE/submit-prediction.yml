@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing. Entries need a named person, a verbatim quote, a public primary source, a concrete resolution condition and a target date. Vague claims ("AGI soon") and second-hand paraphrases are not accepted.
+        Thanks for contributing. Entries need a named person, a direct primary quote for both the claim and the timeframe, a public primary source (transcript, video, essay, blog, earnings call, or X post), a concrete resolution condition and a target date. Vague claims ("AGI soon") and unquoted press paraphrases are not accepted.
   - type: input
     id: person
     attributes:
@@ -78,7 +78,7 @@ body:
     id: quote
     attributes:
       label: Verbatim quote
-      description: Exact words from the primary source.
+      description: Exact words from the primary source, covering both the claim and the timeframe. Unquoted press paraphrases are not accepted.
     validations:
       required: true
   - type: input
@@ -101,7 +101,7 @@ body:
     id: source_url
     attributes:
       label: Primary source URL
-      description: The author's own post, official transcript, paper or recording. Press reports are accepted only if no primary source exists.
+      description: The author's own post, official transcript, paper, recording, earnings call or X post. Unquoted press paraphrases are not accepted, even if a fragment of the claim is quoted.
       placeholder: https://
     validations:
       required: true

@@ -16,9 +16,9 @@ jobs:
           python-version: "3.x"
       - name: Install test dependency
         run: python3 -m pip install --quiet jsonschema
+      - name: Validate predictions (schema, quotes, URLs, dates, exclusions)
+        run: python3 scripts/validate_predictions.py
       - name: Validate data and confirm README is up to date
         run: python3 scripts/render_readme.py --check
-      - name: Validate data against JSON Schema
-        run: python3 -c "import json, jsonschema; jsonschema.validate(json.load(open('data/predictions.json')), json.load(open('schema/predictions.schema.json'))); print('schema OK')"
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v

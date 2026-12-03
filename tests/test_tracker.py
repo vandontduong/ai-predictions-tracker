@@ -13,13 +13,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import export_public  # noqa: E402
 import link_check  # noqa: E402
 import render_readme as rr  # noqa: E402
+import validate_predictions as vp  # noqa: E402
 
 DATA = json.loads((ROOT / "data" / "predictions.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "schema" / "predictions.schema.json").read_text(encoding="utf-8"))
 HAVE_JSONSCHEMA = importlib.util.find_spec("jsonschema") is not None
-PUBLIC_FILES = ["README.md", "index.html", "data/predictions.json", "schema/predictions.schema.json",
+PUBLIC_FILES = ["README.md", "index.html", "data/predictions.json", "data/excluded.json",
+                "schema/predictions.schema.json",
                 ".github/ISSUE_TEMPLATE/submit-prediction.yml", ".github/workflows/check.yml",
-                ".github/workflows/link-check.yml", "scripts/link_check.py"]
+                ".github/workflows/link-check.yml", "scripts/link_check.py",
+                "scripts/validate_predictions.py"]
 
 
 def entry(**kw):
@@ -273,6 +276,101 @@ class TestLinkCheck(unittest.TestCase):
 
     def test_month_precision_deadline(self):
         self.assertEqual(link_check.date_key("2027-01"), "2027-01-01")
+
+
+
+
+class TestExcludedArchive(unittest.TestCase):
+    def test_excluded_json_is_valid_and_disjoint(self):
+        path = ROOT / "data" / "excluded.json"
+        self.assertTrue(path.exists(), "data/excluded.json is missing")
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        self.assertIn("updated", doc)
+        self.assertIn("inclusion_rule", doc)
+        self.assertIsInstance(doc.get("excluded"), list)
+        ids = [item["id"] for item in doc["excluded"]]
+        self.assertEqual(ids, ["AP-005", "AP-033"])
+        live = {p["id"] for p in DATA["predictions"]}
+        self.assertTrue(set(ids).isdisjoint(live), "excluded IDs must not appear in data/predictions.json")
+        self.assertEqual(rr.privacy_issues(path.read_text(encoding="utf-8")), [])
+        for item in doc["excluded"]:
+            self.assertEqual(item.get("date_excluded"), "2026-12-03")
+            self.assertEqual(item.get("exclusion_reason"), "No direct primary quote for timeframe")
+            self.assertTrue(item.get("exclusion_note"))
+            self.assertNotIn("internal_ref", item)
+
+
+class TestValidatePredictions(unittest.TestCase):
+    def live(self, **kw):
+        p = copy.deepcopy(DATA["predictions"][0])
+        p.update(kw)
+        return p
+
+    def issues_for(self, p, excluded=None):
+        data = {"as_of": DATA["as_of"], "predictions": [p]}
+        excl = excluded if excluded is not None else {"excluded": []}
+        # Skip the live schema file's array-of-all-entries context; still schema-check this payload.
+        schema = SCHEMA if HAVE_JSONSCHEMA else None
+        return vp.validate_dataset(data, excluded=excl, schema=schema)
+
+    def test_live_data_passes(self):
+        self.assertEqual(len(DATA["predictions"]), 40)
+        issues = vp.validate_dataset(DATA)
+        self.assertEqual(issues, [], issues)
+
+    def test_cli_ok(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_predictions.py")],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("40 entries", r.stdout)
+
+    def test_empty_quote(self):
+        issues = self.issues_for(self.live(quote="   "))
+        self.assertTrue(any("quote is missing or empty" in i for i in issues), issues)
+
+    def test_parenthetical_nonquote(self):
+        issues = self.issues_for(self.live(quote="(The company expects to ship this next year.)"))
+        self.assertTrue(any("parenthetical non-quote" in i for i in issues), issues)
+
+    def test_press_paraphrase_marker(self):
+        issues = self.issues_for(self.live(quote="According to the report, the model will ship in 2027."))
+        self.assertTrue(any("press-paraphrase marker" in i for i in issues), issues)
+
+    def test_missing_resolve_by(self):
+        p = self.live()
+        p["resolve_by"] = ""
+        issues = self.issues_for(p)
+        self.assertTrue(any("missing resolve_by" in i or "resolve_by must be YYYY-MM-DD" in i for i in issues), issues)
+
+    def test_invalid_source_url(self):
+        issues = self.issues_for(self.live(source_url="http://example.com/claim"))
+        self.assertTrue(any("source_url must be https" in i for i in issues), issues)
+
+    def test_aggregator_source_url(self):
+        issues = self.issues_for(self.live(source_url="https://news.google.com/articles/foo"))
+        self.assertTrue(any("press aggregator" in i for i in issues), issues)
+
+    def test_excluded_id_reintroduction(self):
+        issues = self.issues_for(self.live(id="AP-005"), excluded={"excluded": [{"id": "AP-005"}]})
+        self.assertTrue(any("excluded.json" in i for i in issues), issues)
+
+    def test_leading_editorial_parenthetical(self):
+        issues = self.issues_for(self.live(
+            quote="(TechCrunch's wording, from its interview) the first model ships early next year."
+        ))
+        self.assertTrue(any("parenthetical" in i or "paraphrase" in i for i in issues), issues)
+
+    def test_bracket_repair_in_real_quote_is_ok(self):
+        # AP-025-style editorial insertion of a missed word must not be flagged.
+        issues = self.issues_for(self.live(quote="[I] think definitely by 2028, we'll have it, possibly 2027."))
+        quote_issues = [i for i in issues if "quote" in i or "parenthetical" in i or "paraphrase" in i]
+        self.assertEqual(quote_issues, [], quote_issues)
+
+    def test_export_skips_excluded_ids(self):
+        src = {"meta": {"as_of": "2026-12-03"}, "predictions": [self.live(id="AP-005"), self.live(id="AP-100")]}
+        # Give the second row a unique id already set; first would be re-introduced.
+        out = export_public.export(src, excluded_ids={"AP-005"})
+        self.assertEqual([p["id"] for p in out["predictions"]], ["AP-100"])
 
 
 if __name__ == "__main__":
