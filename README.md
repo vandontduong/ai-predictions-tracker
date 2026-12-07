@@ -4,7 +4,7 @@
 
 A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders, industry leaders and independent researchers. Every row links to a primary source (a blog post, essay, transcript, video, earnings call or X post) with a direct quote for both the claim and the timeframe, and is graded after its deadline.
 
-*Last updated Dec 3, 2026.* [Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
+*Last updated Dec 8, 2026.* [Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
 
 ## Scoreboard
 
@@ -12,29 +12,29 @@ A scoreboard of **dated, falsifiable AI predictions** from neolab founders, fron
 
 | Total tracked | ⏳ Pending | Resolved forecasts | Resolved goals / targets |
 |:-:|:-:|:-:|:-:|
-| **40** | **33** | **5** | **2** |
+| **42** | **35** | **5** | **2** |
 
-### Forecasts (35 tracked, 30 pending)
+### Forecasts (36 tracked, 31 pending)
 
 | ✅ Hit | ❌ Miss | 🟡 Partial | Hit rate, independent only | Hit rate, incl. self-reported | Brier score |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **1** | **4** | **0** | 0 / 4 (too early) | 1 / 5 (too early) | n=0 (shown at n≥10 non-0.5) |
 
-### Goals / public targets (5 tracked, 3 pending)
+### Goals / public targets (6 tracked, 4 pending)
 
 | ✅ Target met | ❌ Missed target | 🟡 Partially met | Met / resolved, independent only | Met / resolved, incl. self-reported |
 |:-:|:-:|:-:|:-:|:-:|
 | **2** | **0** | **0** | 1 / 1 | 2 / 2 |
 
-**Resolved:** 7 total (5 forecasts, 2 goals / targets) · 0 prospective (added before the outcome was known) · 7 retrospective (backfilled after the fact) · 2 self-reported outcomes (1 forecast, 1 goal / target). **Claim types:** 33 forecasts · 2 conditional · 5 goals or hopes. **Grading:** 6 🎯 objective · 34 🧭 interpretive · 9 with a stated probability.
+**Resolved:** 7 total (5 forecasts, 2 goals / targets) · 0 prospective (added before the outcome was known) · 7 retrospective (backfilled after the fact) · 2 self-reported outcomes (1 forecast, 1 goal / target). **Claim types:** 34 forecasts · 2 conditional · 6 goals or hopes. **Grading:** 7 🎯 objective · 35 🧭 interpretive · 9 with a stated probability.
 
 *Objective* entries resolve against a concrete external benchmark, ship date, formal ruling or bet terms; *interpretive* entries need a judgment call. The forecast hit rate is hit / (hit + miss); partial grades and calls stated below 50% are left out (those are scored only by Brier). Rates show as *h / n (too early)* until n ≥ 10. The *independent only* rate counts outcomes confirmed by a third party; *incl. self-reported* also counts outcomes confirmed only by the forecaster or their own company. Brier score uses resolved forecast hit/miss items with an explicit stated probability other than 50% (a 50% call scores 0.25 either way; lower is better) and is shown once n ≥ 10. Goals / targets get no hit rate or Brier score.
 
 | Who | Total | Pending | Forecast hit | Forecast miss | Forecast partial | Target met | Missed target | Partially met |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Neolab founders | 13 | 12 | 1 | 0 | 0 | 0 | 0 | 0 |
-| Frontier-lab leaders | 11 | 7 | 0 | 3 | 0 | 1 | 0 | 0 |
-| Industry leaders | 9 | 8 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Frontier-lab leaders | 12 | 8 | 0 | 3 | 0 | 1 | 0 | 0 |
+| Industry leaders | 10 | 9 | 0 | 0 | 0 | 1 | 0 | 0 |
 | Independent researchers | 7 | 6 | 0 | 1 | 0 | 0 | 0 | 0 |
 
 ## Resolved predictions
@@ -63,12 +63,14 @@ Sorted by resolve-by date, nearest first. *Made* is when it was said; *Resolves 
 | Jan 2026 | Jan 31, 2027 | Dario Amodei (Anthropic) | [Within roughly 6-12 months of Jan 2026, models will do most, maybe all, of what software engineers do end to end.](https://www.weforum.org/podcasts/radio-davos/episodes/ai-agi-dario-amodei-demis-hassabis/) | Forecast | Software-engineering automation | 🧭 Interpretive | — | ⏳ Pending |
 | Feb 26, 2026 | Feb 26, 2027 | Michael Truell (Cursor) | [By about February 2027 (a year after the post), the vast majority of development work will be done by agents that work on their own, like the cloud agents that already made over a third of Cursor's merged pull requests.](https://cursor.com/blog/third-era) | Forecast | Software-engineering automation | 🧭 Interpretive | think | ⏳ Pending |
 | Nov 2026 | May 31, 2027 | Cong Lu (Recursive) | [An open-weight model (any size) matches OpenAI's GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of May 2027.](https://www.conglu.co.uk/blog/millennium-prize-laptop/) | Forecast | Open & small models | 🎯 Objective | ~60% | ⏳ Pending |
+| Dec 3, 2026 | Jun 30, 2027 | Elon Musk (Tesla) | [Tesla's AI5 chip will hopefully reach volume production in Q2 2027 (by 2027-06-30), which Musk called 'the expectation'.](https://www.youtube.com/watch?v=HuN0vGI3xok) | Goal / target | Compute & infrastructure | 🎯 Objective | hopefully | ⏳ Pending |
 | Nov 2026 | Dec 31, 2027 | Cong Lu (Recursive) | [An open-weight model small enough to run on a 48 GB laptop matches GPT-6.2 Astra on Epoch AI's Capabilities Index by the end of 2027.](https://www.conglu.co.uk/blog/millennium-prize-laptop/) | Forecast | Open & small models | 🎯 Objective | ~55% | ⏳ Pending |
 | Jun 2024 | Dec 31, 2027 | Leopold Aschenbrenner (Independent) | [By 2027, models will be able to do the work of an AI researcher or engineer ('AGI by 2027 is strikingly plausible').](https://situational-awareness.ai/from-gpt-4-to-agi/) | Forecast | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
 | Dec 30, 2024 | Dec 31, 2027 | Gary Marcus (Independent) | [By the end of 2027, AI systems will not be able to perform 8 of 10 listed AGI-flavored tasks. Marcus stakes $2,000 against Brundage's $20,000.](https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027) | Forecast | AGI timeline | 🎯 Objective | — | ⏳ Pending |
 | Jul 25, 2026 | Dec 31, 2027 | Jeff Dean (Discovery Loop) | [In 2027 there will be a lot more automation of ML systems themselves: systems improving their own capabilities through automated problem decomposition and tight automatic experiment loops (his 'bold prediction' for 2027).](https://www.ycrootaccess.com/p/jeff-dean-the-1-rule-for-building) | Forecast | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
 | Jan 22, 2026 | Dec 31, 2027 | Elon Musk (xAI) | [We might have AI smarter than any human by the end of 2026, and no later than 2027; and probably by 2030 or 2031, AI smarter than all of humanity collectively.](https://www.weforum.org/podcasts/meet-the-leader/episodes/conversation-with-elon-musk-davos-2026) | Forecast | AGI timeline | 🧭 Interpretive | might / no later than 2027 | ⏳ Pending |
 | Dec 12, 2024 | Dec 31, 2027 | Hock Tan (Broadcom) | [In Broadcom's fiscal 2027, the serviceable market for AI XPUs and networking at its three hyperscale customers will be $60-90 billion, as each deploys a million-XPU cluster.](https://www.fool.com/earnings/call-transcripts/2024/12/12/broadcom-avgo-q4-2024-earnings-call-transcript/) | Forecast | Compute & infrastructure | 🧭 Interpretive | expect | ⏳ Pending |
+| Nov 27, 2026 | Dec 31, 2027 | Ege Erdil (Google DeepMind) | [By the end of 2027, AI systems will probably be able to download an arbitrary Steam game they were not trained on and play it through to the end the way a human would.](https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil) | Forecast | Automation of work | 🧭 Interpretive | probably | ⏳ Pending |
 | Oct 28, 2025 | Mar 31, 2028 | Sam Altman (OpenAI) | [OpenAI's internal goal: a true automated AI researcher by March 2028 (Altman: 'we may totally fail at this goal').](https://x.com/sama/status/1983584366547829073) | Goal / target | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
 | Sep 11, 2026 | Sep 11, 2028 | John Schulman (Thinking Machines Lab) | [Asked when AI researchers get roughly a 10x productivity uplift (the host's framing), Schulman said about two years from Sep 2026.](https://www.dwarkesh.com/p/john-beren-charlie) | Forecast | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
 | Oct 26, 2023 | Dec 31, 2028 | Shane Legg (Google DeepMind) | [50% chance of AGI by 2028. AGI is defined as meeting human performance across the full breadth of cognitive tasks.](https://www.dwarkesh.com/p/shane-legg) | Forecast | AGI timeline | 🧭 Interpretive | 50% | ⏳ Pending |
@@ -98,9 +100,9 @@ Forecast hit / miss / partial and the forecast hit rate are kept apart from goal
 | Person | Lab | Tracked | Pending | Forecast hit | Forecast miss | Forecast partial | Forecast hit rate | Target met | Missed target | Partially met | Brier (forecasts) |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Dario Amodei | Anthropic | 3 | 2 | 0 | 1 | 0 | 0/1 | 0 | 0 | 0 | — |
+| Elon Musk | xAI | 3 | 2 | 0 | 1 | 0 | 0/1 | 0 | 0 | 0 | — |
 | Cong Lu | Recursive | 3 | 3 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Jensen Huang | NVIDIA | 3 | 3 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
-| Elon Musk | xAI | 2 | 1 | 0 | 1 | 0 | 0/1 | 0 | 0 | 0 | — |
 | Jeff Dean | Discovery Loop | 2 | 1 | 1 | 0 | 0 | 1/1 | 0 | 0 | 0 | — |
 | Mark Zuckerberg | Meta | 2 | 1 | 0 | 1 | 0 | 0/1 | 0 | 0 | 0 | — |
 | Sam Altman | OpenAI | 2 | 1 | 0 | 0 | 0 | — | 1 | 0 | 0 | — |
@@ -113,6 +115,7 @@ Forecast hit / miss / partial and the forecast hit rate are kept apart from goal
 | C.C. Wei | TSMC | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | David Owen | Epoch AI | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Demis Hassabis | Google DeepMind | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
+| Ege Erdil | Google DeepMind | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Francois Chollet | Ndea and ARC Prize Foundation | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Gary Marcus | Independent | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Hock Tan | Broadcom | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
@@ -195,6 +198,25 @@ Grading: **🎯 Objective** · claim type: **Forecast** · stated probability: *
 ### Compute, Scaling & Benchmarks
 
 *Trend-based forecasts of compute, cost and benchmark progress.*
+
+<details>
+<summary><b>AP-044</b> · Elon Musk: Tesla's AI5 chip will hopefully reach volume production in Q2 2027 (by 2027-06-30), which Musk called 'the expectation'.</summary>
+
+**Elon Musk**, Tesla (CEO), SpaceX (CEO) and xAI (founder) (said as: Tesla (CEO), speaking at Tesla's 2026 annual shareholder meeting)  
+Made Dec 3, 2026 · resolves by Jun 30, 2027 · added Dec 8, 2026 · stated confidence: 'hopefully ... That's the expectation' · ⏳ Pending  
+Grading: **🎯 Objective** · claim type: **Goal or hope** (scored separately from forecasts)
+
+> And then we've got our AI5 chip, which hopefully reaches volume production in Q2 next year. That's the expectation. And that'll provide a lot more intelligence to the Optimus robot.
+
+**Resolution criteria:** HIT if, by 2027-06-30, AI5 is confirmed to be in volume production (series production for shipping products, not engineering samples or a first test chip). Confirmation by a foundry partner, a teardown or credible reporting counts as independent; Tesla's own statement alone counts as self-reported. MISS if volume production has not been confirmed by 2027-06-30.
+
+**Status:** Not yet resolved. A stated company target, so it is scored as a goal, not a forecast. In the same remarks Musk said he expects 'a very useful robot and one that is made at scale in roughly Q4 of next year'; that line has no measurable threshold, so it is not tracked.
+
+**Source:** [2026 Annual Shareholder Meeting (Tesla's official webcast, Giga Texas, Dec 3 2026; about 35:51 in the full replay)](https://www.youtube.com/watch?v=HuN0vGI3xok) (Official company webcast video (quote checked against three independent transcripts: Remount, TeslaNorth and Stockanalysis))
+  
+**Archived source:** [Wayback Machine snapshot](https://web.archive.org/web/20261207102749/https://www.youtube.com/watch?v=HuN0vGI3xok)
+
+</details>
 
 <details>
 <summary><b>AP-037</b> · C.C. Wei: TSMC's revenue from AI accelerators will grow at a compound annual rate in the mid-to-high 50s percent from 2024 to 2029.</summary>
@@ -582,6 +604,25 @@ Grading: **🧭 Interpretive** · claim type: **Forecast**
 *Dated probability estimates and public bets on general capability.*
 
 <details>
+<summary><b>AP-043</b> · Ege Erdil: By the end of 2027, AI systems will probably be able to download an arbitrary Steam game they were not trained on and play it through to the end the way a human would.</summary>
+
+**Ege Erdil**, Google DeepMind (researcher) (said as: Google DeepMind (researcher), as introduced on the podcast)  
+Made Nov 27, 2026 · resolves by Dec 31, 2027 · added Dec 8, 2026 · stated confidence: 'probably' · ⏳ Pending  
+Grading: **🧭 Interpretive** · claim type: **Forecast**
+
+> Next year, you will probably be able to get systems that can download an arbitrary random computer game off of Steam and play it the way that a human would and just complete it. Not a game they were trained to play, but an arbitrary game. ... [Dwarkesh Patel: Even GTA VI or something?] End of 2027, probably yes.
+
+**Resolution criteria:** HIT if, by 2027-12-31, a publicly documented AI system plays commercially released Steam games it was not trained on, picked at random or by third parties rather than by the system's developer, from the screen with ordinary keyboard, mouse or controller input, and reaches each game's ending, shown in a public evaluation or independent demonstration covering several such games. Runs on a few hand-picked or trained-on games do not count. MISS otherwise. Judging what counts as 'arbitrary' and 'complete' needs some interpretation, so grading is interpretive.
+
+**Status:** Not yet resolved. Said in the episode's 'Predictions for 2027' segment, where Erdil also expected robots doing simple physical tasks at reasonable speed by the end of 2027; his median for full automation of everything is about 2040.
+
+**Source:** [AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil (Dwarkesh Podcast, Nov 27 2026)](https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil) (Podcast transcript (host's published transcript))
+  
+**Archived source:** [Wayback Machine snapshot](https://web.archive.org/web/20261203220922/https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil)
+
+</details>
+
+<details>
 <summary><b>AP-017</b> · John Schulman: An AI that dominates top human experts across every kind of computer-based work, including tasks that take a human three years, arrives in 3-4 years from Sep 2026.</summary>
 
 **John Schulman**, Thinking Machines Lab (chief scientist)  
@@ -863,7 +904,7 @@ Grading: **🧭 Interpretive** · claim type: **Forecast**
 
 **Resolution criteria:** HIT if, by 2026-12-31, AI tools used under human supervision make contributions to published or formally verified math research on par with a human co-author, as judged by working mathematicians other than Tao. 'Trustworthy co-author' is loose, so grading is interpretive.
 
-**Status:** Due at the end of December 2026; not graded yet. Tao said in February 2026 that it arrived 'almost exactly' on schedule, at about the level of a junior human co-author, and told Dwarkesh Patel in March 2026 he was 'pretty pleased'. That is his own assessment, so under the tracker's self-grade rule it will need outside evidence (such as 2026's AI-assisted, Lean-verified results) to count as a hit.
+**Status:** Due at the end of December 2026; not graded yet. Tao said in February 2026 that it arrived 'almost exactly' on schedule, at about the level of a junior human co-author, and told Dwarkesh Patel in March 2026 he was 'pretty pleased'; that is his own assessment, so it is not used for grading. Outside evidence since then: in an October 2026 arXiv preprint, Josh Alman and Virginia Vassilevska Williams wrote that Claude 'discovered the algorithm' behind their 3SUM and APSP result and verified the main results in Lean, and on 2026-11-21 the Lean FRO and Mathlib Initiative certified Levent Alpöge's Lean proof of the Riemann Hypothesis, which he says he found working with Claude. It will be graded after the deadline.
 
 **Source:** [Embracing change and resetting expectations (Terence Tao, Microsoft AI Anthology, Jun 12 2023)](https://unlocked.microsoft.com/ai-anthology/terence-tao/) (Author's own essay)
   

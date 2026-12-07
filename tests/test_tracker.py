@@ -314,7 +314,7 @@ class TestValidatePredictions(unittest.TestCase):
         return vp.validate_dataset(data, excluded=excl, schema=schema)
 
     def test_live_data_passes(self):
-        self.assertEqual(len(DATA["predictions"]), 40)
+        self.assertEqual(len(DATA["predictions"]), 42)
         issues = vp.validate_dataset(DATA)
         self.assertEqual(issues, [], issues)
 
@@ -322,7 +322,7 @@ class TestValidatePredictions(unittest.TestCase):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_predictions.py")],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("40 entries", r.stdout)
+        self.assertIn("42 entries", r.stdout)
 
     def test_empty_quote(self):
         issues = self.issues_for(self.live(quote="   "))
