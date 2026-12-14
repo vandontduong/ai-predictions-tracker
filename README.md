@@ -4,7 +4,7 @@
 
 A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders, industry leaders and independent researchers. Every row links to a primary source (a blog post, essay, transcript, video, earnings call or X post) with a direct quote for both the claim and the timeframe, and is graded after its deadline.
 
-*Last updated Dec 8, 2026.* [Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
+*Last updated Dec 14, 2026.* [Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
 
 ## Scoreboard
 
@@ -12,9 +12,9 @@ A scoreboard of **dated, falsifiable AI predictions** from neolab founders, fron
 
 | Total tracked | ⏳ Pending | Resolved forecasts | Resolved goals / targets |
 |:-:|:-:|:-:|:-:|
-| **42** | **35** | **5** | **2** |
+| **44** | **37** | **5** | **2** |
 
-### Forecasts (36 tracked, 31 pending)
+### Forecasts (38 tracked, 33 pending)
 
 | ✅ Hit | ❌ Miss | 🟡 Partial | Hit rate, independent only | Hit rate, incl. self-reported | Brier score |
 |:-:|:-:|:-:|:-:|:-:|:-:|
@@ -26,7 +26,7 @@ A scoreboard of **dated, falsifiable AI predictions** from neolab founders, fron
 |:-:|:-:|:-:|:-:|:-:|
 | **2** | **0** | **0** | 1 / 1 | 2 / 2 |
 
-**Resolved:** 7 total (5 forecasts, 2 goals / targets) · 0 prospective (added before the outcome was known) · 7 retrospective (backfilled after the fact) · 2 self-reported outcomes (1 forecast, 1 goal / target). **Claim types:** 34 forecasts · 2 conditional · 6 goals or hopes. **Grading:** 7 🎯 objective · 35 🧭 interpretive · 9 with a stated probability.
+**Resolved:** 7 total (5 forecasts, 2 goals / targets) · 0 prospective (added before the outcome was known) · 7 retrospective (backfilled after the fact) · 2 self-reported outcomes (1 forecast, 1 goal / target). **Claim types:** 36 forecasts · 2 conditional · 6 goals or hopes. **Grading:** 8 🎯 objective · 36 🧭 interpretive · 10 with a stated probability.
 
 *Objective* entries resolve against a concrete external benchmark, ship date, formal ruling or bet terms; *interpretive* entries need a judgment call. The forecast hit rate is hit / (hit + miss); partial grades and calls stated below 50% are left out (those are scored only by Brier). Rates show as *h / n (too early)* until n ≥ 10. The *independent only* rate counts outcomes confirmed by a third party; *incl. self-reported* also counts outcomes confirmed only by the forecaster or their own company. Brier score uses resolved forecast hit/miss items with an explicit stated probability other than 50% (a 50% call scores 0.25 either way; lower is better) and is shown once n ≥ 10. Goals / targets get no hit rate or Brier score.
 
@@ -34,8 +34,8 @@ A scoreboard of **dated, falsifiable AI predictions** from neolab founders, fron
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Neolab founders | 13 | 12 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Frontier-lab leaders | 12 | 8 | 0 | 3 | 0 | 1 | 0 | 0 |
-| Industry leaders | 10 | 9 | 0 | 0 | 0 | 1 | 0 | 0 |
-| Independent researchers | 7 | 6 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Industry leaders | 11 | 10 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Independent researchers | 8 | 7 | 0 | 1 | 0 | 0 | 0 | 0 |
 
 ## Resolved predictions
 
@@ -71,12 +71,14 @@ Sorted by resolve-by date, nearest first. *Made* is when it was said; *Resolves 
 | Jan 22, 2026 | Dec 31, 2027 | Elon Musk (xAI) | [We might have AI smarter than any human by the end of 2026, and no later than 2027; and probably by 2030 or 2031, AI smarter than all of humanity collectively.](https://www.weforum.org/podcasts/meet-the-leader/episodes/conversation-with-elon-musk-davos-2026) | Forecast | AGI timeline | 🧭 Interpretive | might / no later than 2027 | ⏳ Pending |
 | Dec 12, 2024 | Dec 31, 2027 | Hock Tan (Broadcom) | [In Broadcom's fiscal 2027, the serviceable market for AI XPUs and networking at its three hyperscale customers will be $60-90 billion, as each deploys a million-XPU cluster.](https://www.fool.com/earnings/call-transcripts/2024/12/12/broadcom-avgo-q4-2024-earnings-call-transcript/) | Forecast | Compute & infrastructure | 🧭 Interpretive | expect | ⏳ Pending |
 | Nov 27, 2026 | Dec 31, 2027 | Ege Erdil (Google DeepMind) | [By the end of 2027, AI systems will probably be able to download an arbitrary Steam game they were not trained on and play it through to the end the way a human would.](https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil) | Forecast | Automation of work | 🧭 Interpretive | probably | ⏳ Pending |
+| Dec 9, 2026 | Dec 31, 2027 | Hock Tan (Broadcom) | [Broadcom's AI revenue for fiscal 2027 will be $125 billion (guidance raised from $115 billion on the Dec 9 2026 call).](https://www.fool.com/earnings/call-transcripts/2026/12/10/broadcom-avgo-q4-2026-earnings-call-transcript/) | Forecast | Compute & infrastructure | 🎯 Objective | guidance | ⏳ Pending |
 | Oct 28, 2025 | Mar 31, 2028 | Sam Altman (OpenAI) | [OpenAI's internal goal: a true automated AI researcher by March 2028 (Altman: 'we may totally fail at this goal').](https://x.com/sama/status/1983584366547829073) | Goal / target | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
 | Sep 11, 2026 | Sep 11, 2028 | John Schulman (Thinking Machines Lab) | [Asked when AI researchers get roughly a 10x productivity uplift (the host's framing), Schulman said about two years from Sep 2026.](https://www.dwarkesh.com/p/john-beren-charlie) | Forecast | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
 | Oct 26, 2023 | Dec 31, 2028 | Shane Legg (Google DeepMind) | [50% chance of AGI by 2028. AGI is defined as meeting human performance across the full breadth of cognitive tasks.](https://www.dwarkesh.com/p/shane-legg) | Forecast | AGI timeline | 🧭 Interpretive | 50% | ⏳ Pending |
 | Sep 24, 2024 | Dec 31, 2028 | Vlad Tenev (Harmonic) | [A Millennium Prize problem is solved by a human and AI together by 2028 (fully AI by about 2029; Navier–Stokes possibly in 2026, Riemann hypothesis in 2029).](https://sequoiacap.com/podcast/training-data-harmonic) | Forecast | AI for mathematics | 🧭 Interpretive | — | ⏳ Pending |
 | Mar 24, 2026 | Dec 31, 2028 | Tudor Achim (Harmonic) | [The first Millennium Prize problem will be solved with AI by 2028, possibly in 2027.](https://summation.buzzsprout.com/1783651/episodes/18896375-vlad-tenev-and-tudor-achim-on-mathematical-superintelligence-why-math-is-harder-than-code-for-llms-and-the-end-of-buggy-software) | Forecast | AI for mathematics | 🧭 Interpretive | definitely | ⏳ Pending |
 | Jun 12, 2025 | Dec 31, 2028 | Lisa Su (AMD) | [The data center AI accelerator market will exceed $500 billion in 2028.](https://www.amd.com/en/corporate/events/advancing-ai/2025/keynote-2025.html) | Forecast | Compute & infrastructure | 🧭 Interpretive | firm forecast | ⏳ Pending |
+| Dec 1, 2026 | Dec 31, 2028 | Daniel Kokotajlo (AI Futures Project) | [50% chance that AI research is fully automated by the end of 2028.](https://lexfridman.com/daniel-kokotajlo-transcript) | Forecast | Automated AI research | 🧭 Interpretive | 50% | ⏳ Pending |
 | Jan 30, 2025 | Jan 30, 2029 | Brett Adcock (Figure AI) | [Figure believes there is a path to shipping 100,000 humanoid robots across its two commercial customers over the next four years (by January 2029).](https://x.com/adcock_brett/status/1885070495185592359) | Goal / target | Robotics & embodied AI | 🎯 Objective | path to | ⏳ Pending |
 | Feb 13, 2026 | Feb 13, 2029 | Dario Amodei (Anthropic) | [A 'country of geniuses in a data center' arrives within about 1-2 years (maybe 1-3) of Feb 2026, which he calls a 50/50 hunch; he puts 95-99% on it within 10 years.](https://www.dwarkesh.com/p/dario-amodei-2) | Forecast | AGI timeline | 🧭 Interpretive | ~50% (1-2 yrs); 90% (10 yrs) | ⏳ Pending |
 | Mar 1, 2024 | Mar 1, 2029 | Jensen Huang (NVIDIA) | [Huang's guess: within five years of March 2024, AI will do well on every test humans take (math, reasoning, history, biology, medical and bar exams, SAT, MCAT and the like), if AGI is defined as passing human tests.](https://www.youtube.com/watch?v=cEg8cOx7UZk) | Conditional | AGI timeline | 🧭 Interpretive | guess | ⏳ Pending |
@@ -106,6 +108,7 @@ Forecast hit / miss / partial and the forecast hit rate are kept apart from goal
 | Jeff Dean | Discovery Loop | 2 | 1 | 1 | 0 | 0 | 1/1 | 0 | 0 | 0 | — |
 | Mark Zuckerberg | Meta | 2 | 1 | 0 | 1 | 0 | 0/1 | 0 | 0 | 0 | — |
 | Sam Altman | OpenAI | 2 | 1 | 0 | 0 | 0 | — | 1 | 0 | 0 | — |
+| Hock Tan | Broadcom | 2 | 2 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | John Schulman | Thinking Machines Lab | 2 | 2 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Geoffrey Hinton | University of Toronto | 1 | 0 | 0 | 1 | 0 | 0/1 | 0 | 0 | 0 | — |
 | Sundar Pichai | Google and Alphabet | 1 | 0 | 0 | 0 | 0 | — | 1 | 0 | 0 | — |
@@ -113,12 +116,12 @@ Forecast hit / miss / partial and the forecast hit rate are kept apart from goal
 | Brendan Halstead | AI Futures Project | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Brett Adcock | Figure AI | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | C.C. Wei | TSMC | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
+| Daniel Kokotajlo | AI Futures Project | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | David Owen | Epoch AI | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Demis Hassabis | Google DeepMind | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Ege Erdil | Google DeepMind | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Francois Chollet | Ndea and ARC Prize Foundation | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Gary Marcus | Independent | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
-| Hock Tan | Broadcom | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Jeff Clune | Recursive | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Leopold Aschenbrenner | Independent | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Lisa Su | AMD | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
@@ -198,6 +201,25 @@ Grading: **🎯 Objective** · claim type: **Forecast** · stated probability: *
 ### Compute, Scaling & Benchmarks
 
 *Trend-based forecasts of compute, cost and benchmark progress.*
+
+<details>
+<summary><b>AP-046</b> · Hock Tan: Broadcom's AI revenue for fiscal 2027 will be $125 billion (guidance raised from $115 billion on the Dec 9 2026 call).</summary>
+
+**Hock Tan**, Broadcom (president and CEO)  
+Made Dec 9, 2026 · resolves by Dec 31, 2027 · added Dec 14, 2026 · stated confidence: company guidance · ⏳ Pending  
+Grading: **🎯 Objective** · claim type: **Forecast**
+
+> And for full fiscal year 2027, we are raising our AI revenue guidance to $125 billion, up from our prior guidance of $115 billion.
+
+**Resolution criteria:** HIT if Broadcom's reported AI revenue for fiscal 2027 (the year ending around early November 2027, as stated in its Q4 fiscal 2027 results) is $125 billion or more. MISS if it is below $125 billion. Graded from Broadcom's own reported results, so verification is self_reported unless the figure appears in its audited 10-K.
+
+**Status:** Not yet resolved; Broadcom reports fiscal 2027 results around mid-December 2027. On the same call Tan guided Q1 fiscal 2027 AI revenue to $26 billion.
+
+**Source:** [Broadcom Q4 fiscal 2026 earnings call transcript (Dec 9 2026)](https://www.fool.com/earnings/call-transcripts/2026/12/10/broadcom-avgo-q4-2026-earnings-call-transcript/) (Earnings call transcript (Motley Fool's published transcript of the official call))
+  
+**Archived source:** [Wayback Machine snapshot](https://web.archive.org/web/20261211012616/https://www.fool.com/earnings/call-transcripts/2026/12/10/broadcom-avgo-q4-2026-earnings-call-transcript/)
+
+</details>
 
 <details>
 <summary><b>AP-044</b> · Elon Musk: Tesla's AI5 chip will hopefully reach volume production in Q2 2027 (by 2027-06-30), which Musk called 'the expectation'.</summary>
@@ -320,6 +342,25 @@ Grading: **🧭 Interpretive** · claim type: **Forecast**
 ### Autonomous AI Research & Coding
 
 *AI-written code, software-engineering automation, agents and automated AI researchers.*
+
+<details>
+<summary><b>AP-045</b> · Daniel Kokotajlo: 50% chance that AI research is fully automated by the end of 2028.</summary>
+
+**Daniel Kokotajlo**, AI Futures Project (executive director) (said as: AI Futures Project (executive director; lead author of AI 2027))  
+Made Dec 1, 2026 · resolves by Dec 31, 2028 · added Dec 14, 2026 · stated confidence: 50% · ⏳ Pending  
+Grading: **🧭 Interpretive** · claim type: **Forecast** · stated probability: **0.50**
+
+> Like right now, I would say fifty percent chance by end of twenty twenty-eight that we have full automation of AI research.
+
+**Resolution criteria:** HIT if, by 2028-12-31, at least one AI developer runs its AI research end to end with AI systems (choosing research directions, running experiments and implementing results) such that human researchers are no longer needed for the work, as shown by public statements from the developer plus independent evaluation or reporting. AI agents that speed up human-led research do not count. MISS otherwise. Needs a judgment call.
+
+**Status:** Not yet resolved. In the same interview Kokotajlo gave November 2027 as his last public median for an automated coder and said people he talks to at the labs expect full automation sooner than he does.
+
+**Source:** [Lex Fridman Podcast #506 with Daniel Kokotajlo: Threat of Superintelligent AI and the Future of Human Civilization (Dec 1 2026; about 1:09:42)](https://lexfridman.com/daniel-kokotajlo-transcript) (Podcast transcript (host's published transcript))
+  
+**Archived source:** [Wayback Machine snapshot](https://web.archive.org/web/20261211054116/https://lexfridman.com/daniel-kokotajlo-transcript)
+
+</details>
 
 <details>
 <summary><b>AP-004</b> · John Schulman: Asked when AI researchers get roughly a 10x productivity uplift (the host's framing), Schulman said about two years from Sep 2026.</summary>
