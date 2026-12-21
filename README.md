@@ -4,7 +4,7 @@
 
 A scoreboard of **dated, falsifiable AI predictions** from neolab founders, frontier-lab leaders, industry leaders and independent researchers. Every row links to a primary source (a blog post, essay, transcript, video, earnings call or X post) with a direct quote for both the claim and the timeframe, and is graded after its deadline.
 
-*Last updated Dec 14, 2026.* [Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
+*Last updated Dec 21, 2026.* [Scoreboard](#scoreboard) · [Resolved](#resolved-predictions) · [Pending](#pending-predictions) · [Forecaster tally](#forecaster-tally) · [Full details](#full-details) · [Criteria & methodology](#inclusion-criteria--methodology) · [Contribute](#how-to-contribute)
 
 ## Scoreboard
 
@@ -12,9 +12,9 @@ A scoreboard of **dated, falsifiable AI predictions** from neolab founders, fron
 
 | Total tracked | ⏳ Pending | Resolved forecasts | Resolved goals / targets |
 |:-:|:-:|:-:|:-:|
-| **44** | **37** | **5** | **2** |
+| **45** | **38** | **5** | **2** |
 
-### Forecasts (38 tracked, 33 pending)
+### Forecasts (39 tracked, 34 pending)
 
 | ✅ Hit | ❌ Miss | 🟡 Partial | Hit rate, independent only | Hit rate, incl. self-reported | Brier score |
 |:-:|:-:|:-:|:-:|:-:|:-:|
@@ -26,7 +26,7 @@ A scoreboard of **dated, falsifiable AI predictions** from neolab founders, fron
 |:-:|:-:|:-:|:-:|:-:|
 | **2** | **0** | **0** | 1 / 1 | 2 / 2 |
 
-**Resolved:** 7 total (5 forecasts, 2 goals / targets) · 0 prospective (added before the outcome was known) · 7 retrospective (backfilled after the fact) · 2 self-reported outcomes (1 forecast, 1 goal / target). **Claim types:** 36 forecasts · 2 conditional · 6 goals or hopes. **Grading:** 8 🎯 objective · 36 🧭 interpretive · 10 with a stated probability.
+**Resolved:** 7 total (5 forecasts, 2 goals / targets) · 0 prospective (added before the outcome was known) · 7 retrospective (backfilled after the fact) · 2 self-reported outcomes (1 forecast, 1 goal / target). **Claim types:** 37 forecasts · 2 conditional · 6 goals or hopes. **Grading:** 8 🎯 objective · 37 🧭 interpretive · 10 with a stated probability.
 
 *Objective* entries resolve against a concrete external benchmark, ship date, formal ruling or bet terms; *interpretive* entries need a judgment call. The forecast hit rate is hit / (hit + miss); partial grades and calls stated below 50% are left out (those are scored only by Brier). Rates show as *h / n (too early)* until n ≥ 10. The *independent only* rate counts outcomes confirmed by a third party; *incl. self-reported* also counts outcomes confirmed only by the forecaster or their own company. Brier score uses resolved forecast hit/miss items with an explicit stated probability other than 50% (a 50% call scores 0.25 either way; lower is better) and is shown once n ≥ 10. Goals / targets get no hit rate or Brier score.
 
@@ -34,7 +34,7 @@ A scoreboard of **dated, falsifiable AI predictions** from neolab founders, fron
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Neolab founders | 13 | 12 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Frontier-lab leaders | 12 | 8 | 0 | 3 | 0 | 1 | 0 | 0 |
-| Industry leaders | 11 | 10 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Industry leaders | 12 | 11 | 0 | 0 | 0 | 1 | 0 | 0 |
 | Independent researchers | 8 | 7 | 0 | 1 | 0 | 0 | 0 | 0 |
 
 ## Resolved predictions
@@ -72,6 +72,7 @@ Sorted by resolve-by date, nearest first. *Made* is when it was said; *Resolves 
 | Dec 12, 2024 | Dec 31, 2027 | Hock Tan (Broadcom) | [In Broadcom's fiscal 2027, the serviceable market for AI XPUs and networking at its three hyperscale customers will be $60-90 billion, as each deploys a million-XPU cluster.](https://www.fool.com/earnings/call-transcripts/2024/12/12/broadcom-avgo-q4-2024-earnings-call-transcript/) | Forecast | Compute & infrastructure | 🧭 Interpretive | expect | ⏳ Pending |
 | Nov 27, 2026 | Dec 31, 2027 | Ege Erdil (Google DeepMind) | [By the end of 2027, AI systems will probably be able to download an arbitrary Steam game they were not trained on and play it through to the end the way a human would.](https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil) | Forecast | Automation of work | 🧭 Interpretive | probably | ⏳ Pending |
 | Dec 9, 2026 | Dec 31, 2027 | Hock Tan (Broadcom) | [Broadcom's AI revenue for fiscal 2027 will be $125 billion (guidance raised from $115 billion on the Dec 9 2026 call).](https://www.fool.com/earnings/call-transcripts/2026/12/10/broadcom-avgo-q4-2026-earnings-call-transcript/) | Forecast | Compute & infrastructure | 🎯 Objective | guidance | ⏳ Pending |
+| Dec 17, 2026 | Dec 31, 2027 | Sanjay Mehrotra (Micron Technology) | [Micron expects the industry HBM total addressable market to triple year-over-year in calendar 2027, approaching $200 billion.](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf) | Forecast | Compute & infrastructure | 🧭 Interpretive | expect | ⏳ Pending |
 | Oct 28, 2025 | Mar 31, 2028 | Sam Altman (OpenAI) | [OpenAI's internal goal: a true automated AI researcher by March 2028 (Altman: 'we may totally fail at this goal').](https://x.com/sama/status/1983584366547829073) | Goal / target | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
 | Sep 11, 2026 | Sep 11, 2028 | John Schulman (Thinking Machines Lab) | [Asked when AI researchers get roughly a 10x productivity uplift (the host's framing), Schulman said about two years from Sep 2026.](https://www.dwarkesh.com/p/john-beren-charlie) | Forecast | Automated AI research | 🧭 Interpretive | — | ⏳ Pending |
 | Oct 26, 2023 | Dec 31, 2028 | Shane Legg (Google DeepMind) | [50% chance of AGI by 2028. AGI is defined as meeting human performance across the full breadth of cognitive tasks.](https://www.dwarkesh.com/p/shane-legg) | Forecast | AGI timeline | 🧭 Interpretive | 50% | ⏳ Pending |
@@ -126,6 +127,7 @@ Forecast hit / miss / partial and the forecast hit rate are kept apart from goal
 | Leopold Aschenbrenner | Independent | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Lisa Su | AMD | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Michael Truell | Cursor | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
+| Sanjay Mehrotra | Micron Technology | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Sergey Levine | Physical Intelligence | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Shane Legg | Google DeepMind | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
 | Terence Tao | UCLA | 1 | 1 | 0 | 0 | 0 | — | 0 | 0 | 0 | — |
@@ -201,6 +203,25 @@ Grading: **🎯 Objective** · claim type: **Forecast** · stated probability: *
 ### Compute, Scaling & Benchmarks
 
 *Trend-based forecasts of compute, cost and benchmark progress.*
+
+<details>
+<summary><b>AP-047</b> · Sanjay Mehrotra: Micron expects the industry HBM total addressable market to triple year-over-year in calendar 2027, approaching $200 billion.</summary>
+
+**Sanjay Mehrotra**, Micron Technology (chairman, president and CEO)  
+Made Dec 17, 2026 · resolves by Dec 31, 2027 · added Dec 21, 2026 · stated confidence: 'we expect' · ⏳ Pending  
+Grading: **🧭 Interpretive** · claim type: **Forecast**
+
+> In HBM, we expect the industry TAM to triple year-over-year in calendar 2027, approaching $200 billion.
+
+**Resolution criteria:** HIT if calendar 2027 global HBM industry revenue/TAM, as reported by major memory-market trackers (e.g., TrendForce, Omdia, Yole) or summed from SK Hynix, Samsung, and Micron full-year disclosures, reaches at least $180 billion ('approaching $200 billion') and at least 2.5x calendar 2026 global HBM revenue ('triple year-over-year'). MISS if calendar 2027 global HBM TAM is below $180 billion or grows by less than 2.5x YoY. Market totals depend on whose estimate is used, so grading is interpretive.
+
+**Status:** Not yet resolved; graded once calendar 2027 HBM industry revenue figures are out (early 2028). On the same call Mehrotra said Micron is sold out of HBM for calendar 2027 with pricing and volumes finalized.
+
+**Source:** [Micron Technology Fiscal Q1 2027 Earnings Call Prepared Remarks (Dec 17 2026)](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf) (Official earnings call prepared remarks (Micron investor relations PDF))
+  
+**Archived source:** [Wayback Machine snapshot](https://web.archive.org/web/20261219045948/https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf)
+
+</details>
 
 <details>
 <summary><b>AP-046</b> · Hock Tan: Broadcom's AI revenue for fiscal 2027 will be $125 billion (guidance raised from $115 billion on the Dec 9 2026 call).</summary>
